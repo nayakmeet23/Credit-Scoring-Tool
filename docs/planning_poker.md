@@ -2,9 +2,9 @@
 
 All 36 user stories were estimated by the four members on point.poker (cards 1, 2, 3, 5, 8, 13). Each row is one round: everyone voted at the same time, the votes were revealed, and when they differed the highest and lowest voters explained their reasoning before the next round. The screenshot of every round is in `docs/planning_poker/` (named `US-xx-roundN.png`).
 
-36 stories, 53 rounds: 22 agreed in round 1, 11 in round 2 and 3 (US-06, US-18, US-33) in round 3. Agreed totals: Meet 39, Kashish 39, Shivleela 39, Sai 39 (52 points per sprint).
+36 stories, 53 rounds: 22 agreed in round 1, 11 in round 2 and 3 (US-06, US-18, US-33) in round 3. Agreed totals: Meet 39, Kashish 39, Shivleela 39, Deekshith Sai 39 (52 points per sprint).
 
-| Story | Owner | Round | Meet | Kashish | Shivleela | Sai | Agreed |
+| Story | Owner | Round | Meet | Kashish | Shivleela | Deekshith Sai | Agreed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | US-01 | Meet | 1 | 3 | 3 | 3 | 3 | **3** |
 | US-02 | Meet | 1 | 3 | 5 | 8 | 5 | - |
@@ -46,24 +46,24 @@ All 36 user stories were estimated by the four members on point.poker (cards 1, 
 | US-25 | Shivleela | 1 | 3 | 3 | 3 | 3 | **3** |
 | US-26 | Shivleela | 1 | 5 | 5 | 5 | 5 | **5** |
 | US-27 | Shivleela | 1 | 5 | 5 | 5 | 5 | **5** |
-| US-28 | Sai | 1 | 5 | 5 | 5 | 5 | **5** |
-| US-29 | Sai | 1 | 3 | 3 | 3 | 3 | **3** |
-| US-30 | Sai | 1 | 3 | 5 | 8 | 5 | - |
-| US-30 | Sai | 2 | 5 | 5 | 5 | 5 | **5** |
-| US-31 | Sai | 1 | 3 | 5 | 8 | 5 | - |
-| US-31 | Sai | 2 | 5 | 5 | 5 | 5 | **5** |
-| US-32 | Sai | 1 | 3 | 3 | 3 | 3 | **3** |
-| US-33 | Sai | 1 | 3 | 5 | 8 | 13 | - |
-| US-33 | Sai | 2 | 5 | 5 | 8 | 5 | - |
-| US-33 | Sai | 3 | 5 | 5 | 5 | 5 | **5** |
-| US-34 | Sai | 1 | 3 | 3 | 3 | 3 | **3** |
-| US-35 | Sai | 1 | 5 | 5 | 5 | 5 | **5** |
-| US-36 | Sai | 1 | 5 | 5 | 5 | 5 | **5** |
+| US-28 | Deekshith Sai | 1 | 5 | 5 | 5 | 5 | **5** |
+| US-29 | Deekshith Sai | 1 | 3 | 3 | 3 | 3 | **3** |
+| US-30 | Deekshith Sai | 1 | 3 | 5 | 8 | 5 | - |
+| US-30 | Deekshith Sai | 2 | 5 | 5 | 5 | 5 | **5** |
+| US-31 | Deekshith Sai | 1 | 3 | 5 | 8 | 5 | - |
+| US-31 | Deekshith Sai | 2 | 5 | 5 | 5 | 5 | **5** |
+| US-32 | Deekshith Sai | 1 | 3 | 3 | 3 | 3 | **3** |
+| US-33 | Deekshith Sai | 1 | 3 | 5 | 8 | 13 | - |
+| US-33 | Deekshith Sai | 2 | 5 | 5 | 8 | 5 | - |
+| US-33 | Deekshith Sai | 3 | 5 | 5 | 5 | 5 | **5** |
+| US-34 | Deekshith Sai | 1 | 3 | 3 | 3 | 3 | **3** |
+| US-35 | Deekshith Sai | 1 | 5 | 5 | 5 | 5 | **5** |
+| US-36 | Deekshith Sai | 1 | 5 | 5 | 5 | 5 | **5** |
 
 ## Discussion notes: US-33 (apply_manual_override), the widest spread
 
 | Round | Highest | Lowest | Reasons |
 |---|---|---|---|
-| 1 | Sai, 13 | Meet, 3 | Sai: the responsibility of overriding automated decisions and recording reasons for audit. Meet: at first saw it as a simple update to an existing decision. The team discussed keeping the original automated outcome, applying a controlled override and recording a clear reason. |
+| 1 | Deekshith Sai, 13 | Meet, 3 | Deekshith Sai: the responsibility of overriding automated decisions and recording reasons for audit. Meet: at first saw it as a simple update to an existing decision. The team discussed keeping the original automated outcome, applying a controlled override and recording a clear reason. |
 | 2 | Shivleela, 8 | Meet, 5 | Shivleela: audit information and override conditions add complexity. Meet: the existing decision structure can be reused, so less new work. The team agreed the override is a controlled operation with a recorded reason, not a rebuild of the decision engine. |
 | 3 | all 5 | all 5 | Agreed: 5 points. |

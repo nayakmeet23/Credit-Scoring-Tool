@@ -16,7 +16,7 @@ At the end of each sprint: close its milestone, move its cards to Done and tag t
 
 ## 1. One-off set-up (Meet, Sprint 0)
 
-1. **Access.** Under Settings > Collaborators, add Kashish, Shivleela and Sai, plus the professor's and every TA's GitHub id (the brief requires this).
+1. **Access.** Under Settings > Collaborators, add Kashish, Shivleela and Deekshith Sai, plus the professor's and every TA's GitHub id (the brief requires this).
 2. **Backbone commit.** Commit the backbone (empty functions, test helpers, text menu, documentation scaffolding) on `main` and push it.
 3. **Issues, sprints and branches.** With the GitHub CLI installed and logged in (`gh auth login`), run this from the repository folder:
    ```
