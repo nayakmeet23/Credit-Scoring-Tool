@@ -1,0 +1,4 @@
+coverage>=5.0
+z3-solver>=4.8    # optional: symbolic execution path conditions are re-checked by z3
+# Pynguin (random + mutation test generation) is only needed to RE-GENERATE the
+# generated test files; it needs Python 3.10:  pip install pynguin

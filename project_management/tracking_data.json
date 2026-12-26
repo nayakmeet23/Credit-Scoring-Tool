@@ -1,0 +1,57 @@
+{
+  "_instructions": [
+    "Fill this in as the project runs - it is the team's REAL tracking data.",
+    "remaining_by_day: story points still open at the END of each sprint day (day 0 = sprint start).",
+    "Leave null for days that have not happened yet.",
+    "completed_points: points of stories that met the Definition of Done in that sprint.",
+    "actual_hours: total hours the whole team logged in that sprint (from your time log).",
+    "Then run:  python project_management/measurement.py"
+  ],
+  "hourly_rate_gbp": 15.0,
+  "planned_hours_per_member_per_sprint": 15,
+  "team_size": 4,
+  "sprints": [
+    {
+      "sprint": 1,
+      "name": "Inputs and validation",
+      "start": "2026-12-27",
+      "days": 2,
+      "planned_points": 52,
+      "remaining_by_day": [
+        52,
+        null,
+        null
+      ],
+      "completed_points": null,
+      "actual_hours": null
+    },
+    {
+      "sprint": 2,
+      "name": "Core scoring factors",
+      "start": "2026-12-29",
+      "days": 2,
+      "planned_points": 52,
+      "remaining_by_day": [
+        52,
+        null,
+        null
+      ],
+      "completed_points": null,
+      "actual_hours": null
+    },
+    {
+      "sprint": 3,
+      "name": "Decisions, persistence and reporting",
+      "start": "2026-12-31",
+      "days": 2,
+      "planned_points": 52,
+      "remaining_by_day": [
+        52,
+        null,
+        null
+      ],
+      "completed_points": null,
+      "actual_hours": null
+    }
+  ]
+}

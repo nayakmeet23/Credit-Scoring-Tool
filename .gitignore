@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.coverage
+.coverage.*
+reports/.coverage*
+reports/html/
+htmlcov/
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/shelf/
+venv/
+.venv/
+.DS_Store

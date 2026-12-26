@@ -1,0 +1,368 @@
+{
+  "project": "Credit Scoring Tool",
+  "members": {
+    "mkn12": "Meet Nayak",
+    "kdn5": "Kashish Nihlani",
+    "sk1188": "Shivleela Kadamanchi",
+    "sdgc1": "Sai Deekshith Goud Chenagani"
+  },
+  "sprints": {
+    "0": {
+      "name": "Sprint 0 - Setup and backbone",
+      "start": "2026-12-26",
+      "end": "2026-12-26"
+    },
+    "1": {
+      "name": "Sprint 1 - Inputs and validation",
+      "start": "2026-12-27",
+      "end": "2026-12-28"
+    },
+    "2": {
+      "name": "Sprint 2 - Core scoring factors",
+      "start": "2026-12-29",
+      "end": "2026-12-30"
+    },
+    "3": {
+      "name": "Sprint 3 - Decisions, persistence and reporting",
+      "start": "2026-12-31",
+      "end": "2027-01-01"
+    },
+    "4": {
+      "name": "Sprint 4 - Integration and release",
+      "start": "2027-01-02",
+      "end": "2027-01-03"
+    }
+  },
+  "stories": [
+    {
+      "id": "US-01",
+      "member": "mkn12",
+      "sprint": 1,
+      "points": 3,
+      "function": "credit_scoring/applicant.py::ApplicantManager::validate_applicant_age",
+      "story": "As a loan officer, I want the applicant's age checked against the loan term, so that we never lend to minors or past age 75 at maturity."
+    },
+    {
+      "id": "US-02",
+      "member": "mkn12",
+      "sprint": 1,
+      "points": 5,
+      "function": "credit_scoring/applicant.py::ApplicantManager::normalise_uk_postcode",
+      "story": "As a loan officer, I want UK postcodes validated and stored in a standard format, so that addresses can be matched reliably."
+    },
+    {
+      "id": "US-03",
+      "member": "mkn12",
+      "sprint": 1,
+      "points": 5,
+      "function": "credit_scoring/applicant.py::ApplicantManager::validate_email",
+      "story": "As an applicant, I want my e-mail address checked when I register, so that I receive my decision letter."
+    },
+    {
+      "id": "US-04",
+      "member": "mkn12",
+      "sprint": 2,
+      "points": 2,
+      "function": "credit_scoring/applicant.py::ApplicantManager::generate_applicant_id",
+      "story": "As a loan officer, I want every applicant to get a readable unique id, so that I can find their file quickly."
+    },
+    {
+      "id": "US-05",
+      "member": "mkn12",
+      "sprint": 2,
+      "points": 3,
+      "function": "credit_scoring/applicant.py::ApplicantManager::score_residential_stability",
+      "story": "As a credit analyst, I want residential stability scored, so that settled applicants are recognised in the score."
+    },
+    {
+      "id": "US-06",
+      "member": "mkn12",
+      "sprint": 2,
+      "points": 8,
+      "function": "credit_scoring/applicant.py::ApplicantManager::register_applicant",
+      "story": "As a loan officer, I want to register a new applicant with all checks applied, so that only valid, unique applicants enter the system."
+    },
+    {
+      "id": "US-07",
+      "member": "mkn12",
+      "sprint": 3,
+      "points": 3,
+      "function": "credit_scoring/applicant.py::ApplicantManager::save_applicants",
+      "story": "As a loan officer, I want applicant records saved to a text file, so that no data is lost when the tool closes."
+    },
+    {
+      "id": "US-08",
+      "member": "mkn12",
+      "sprint": 3,
+      "points": 5,
+      "function": "credit_scoring/applicant.py::ApplicantManager::load_applicants",
+      "story": "As a loan officer, I want saved applicants loaded at start-up, with corrupted files detected, so that I can continue my work safely."
+    },
+    {
+      "id": "US-09",
+      "member": "mkn12",
+      "sprint": 3,
+      "points": 5,
+      "function": "credit_scoring/applicant.py::ApplicantManager::update_applicant_details",
+      "story": "As a loan officer, I want to update an applicant's contact and residence details, so that records stay accurate."
+    },
+    {
+      "id": "US-10",
+      "member": "kdn5",
+      "sprint": 1,
+      "points": 5,
+      "function": "credit_scoring/credit_history.py::CreditHistoryScorer::calculate_payment_history_score",
+      "story": "As a credit analyst, I want the repayment record scored, so that reliable payers are rewarded."
+    },
+    {
+      "id": "US-11",
+      "member": "kdn5",
+      "sprint": 1,
+      "points": 3,
+      "function": "credit_scoring/credit_history.py::CreditHistoryScorer::calculate_credit_utilisation",
+      "story": "As a credit analyst, I want credit utilisation calculated from balances and limits, so that over-reliance on credit is visible."
+    },
+    {
+      "id": "US-12",
+      "member": "kdn5",
+      "sprint": 1,
+      "points": 5,
+      "function": "credit_scoring/credit_history.py::CreditHistoryScorer::score_credit_utilisation",
+      "story": "As a credit analyst, I want utilisation converted into points by band, so that it can feed the credit history score."
+    },
+    {
+      "id": "US-13",
+      "member": "kdn5",
+      "sprint": 2,
+      "points": 5,
+      "function": "credit_scoring/credit_history.py::CreditHistoryScorer::score_credit_history_length",
+      "story": "As a credit analyst, I want the length of credit history scored, so that thin files are treated with care."
+    },
+    {
+      "id": "US-14",
+      "member": "kdn5",
+      "sprint": 2,
+      "points": 3,
+      "function": "credit_scoring/credit_history.py::CreditHistoryScorer::calculate_enquiry_penalty",
+      "story": "As a risk manager, I want recent hard searches penalised, so that credit-hungry behaviour lowers the score."
+    },
+    {
+      "id": "US-15",
+      "member": "kdn5",
+      "sprint": 2,
+      "points": 5,
+      "function": "credit_scoring/credit_history.py::CreditHistoryScorer::assess_default_record",
+      "story": "As a risk manager, I want defaults and CCJs classified by severity, so that serious adverse history is handled correctly."
+    },
+    {
+      "id": "US-16",
+      "member": "kdn5",
+      "sprint": 3,
+      "points": 2,
+      "function": "credit_scoring/credit_history.py::CreditHistoryScorer::check_bankruptcy_status",
+      "story": "As a risk manager, I want bankruptcy records checked, so that we never lend to undischarged bankrupts."
+    },
+    {
+      "id": "US-17",
+      "member": "kdn5",
+      "sprint": 3,
+      "points": 3,
+      "function": "credit_scoring/credit_history.py::CreditHistoryScorer::calculate_account_mix_score",
+      "story": "As a credit analyst, I want the mix of credit types scored, so that experience with different credit products is recognised."
+    },
+    {
+      "id": "US-18",
+      "member": "kdn5",
+      "sprint": 3,
+      "points": 8,
+      "function": "credit_scoring/credit_history.py::CreditHistoryScorer::calculate_credit_history_score",
+      "story": "As a credit analyst, I want all credit history factors combined into one score, so that the decision engine has a single history input."
+    },
+    {
+      "id": "US-19",
+      "member": "sk1188",
+      "sprint": 1,
+      "points": 3,
+      "function": "credit_scoring/affordability.py::AffordabilityCalculator::validate_annual_income",
+      "story": "As an underwriter, I want declared income checked against employment status, so that suspicious incomes are flagged for verification."
+    },
+    {
+      "id": "US-20",
+      "member": "sk1188",
+      "sprint": 1,
+      "points": 5,
+      "function": "credit_scoring/affordability.py::AffordabilityCalculator::calculate_monthly_net_income",
+      "story": "As an underwriter, I want monthly take-home pay estimated from gross salary using UK tax bands, so that affordability uses real income."
+    },
+    {
+      "id": "US-21",
+      "member": "sk1188",
+      "sprint": 1,
+      "points": 5,
+      "function": "credit_scoring/affordability.py::AffordabilityCalculator::score_employment_stability",
+      "story": "As a credit analyst, I want employment stability scored, so that secure income is reflected in the score."
+    },
+    {
+      "id": "US-22",
+      "member": "sk1188",
+      "sprint": 2,
+      "points": 5,
+      "function": "credit_scoring/affordability.py::AffordabilityCalculator::calculate_debt_to_income_ratio",
+      "story": "As an underwriter, I want the debt-to-income ratio calculated, so that over-indebted applicants are identified."
+    },
+    {
+      "id": "US-23",
+      "member": "sk1188",
+      "sprint": 2,
+      "points": 3,
+      "function": "credit_scoring/affordability.py::AffordabilityCalculator::score_debt_to_income",
+      "story": "As a credit analyst, I want the debt-to-income ratio converted into points, so that it feeds the overall score."
+    },
+    {
+      "id": "US-24",
+      "member": "sk1188",
+      "sprint": 2,
+      "points": 5,
+      "function": "credit_scoring/affordability.py::AffordabilityCalculator::calculate_disposable_income",
+      "story": "As an underwriter, I want disposable income calculated after housing, debts and living costs, so that I know what the applicant can spare."
+    },
+    {
+      "id": "US-25",
+      "member": "sk1188",
+      "sprint": 3,
+      "points": 3,
+      "function": "credit_scoring/affordability.py::AffordabilityCalculator::calculate_max_affordable_payment",
+      "story": "As a risk manager, I want a stress buffer applied to disposable income, so that borrowers can cope with cost increases."
+    },
+    {
+      "id": "US-26",
+      "member": "sk1188",
+      "sprint": 3,
+      "points": 5,
+      "function": "credit_scoring/affordability.py::AffordabilityCalculator::calculate_monthly_repayment",
+      "story": "As an applicant, I want to see the monthly repayment for my loan, so that I know what I am committing to."
+    },
+    {
+      "id": "US-27",
+      "member": "sk1188",
+      "sprint": 3,
+      "points": 5,
+      "function": "credit_scoring/affordability.py::AffordabilityCalculator::assess_affordability",
+      "story": "As an underwriter, I want each loan classed as affordable, stretched or unaffordable, so that we lend responsibly (FCA affordability rules)."
+    },
+    {
+      "id": "US-28",
+      "member": "sdgc1",
+      "sprint": 1,
+      "points": 5,
+      "function": "credit_scoring/decision.py::LendingDecisionEngine::calculate_overall_score",
+      "story": "As a credit analyst, I want the factor scores combined into a 0-999 credit score, so that applicants can be compared on one scale."
+    },
+    {
+      "id": "US-29",
+      "member": "sdgc1",
+      "sprint": 1,
+      "points": 3,
+      "function": "credit_scoring/decision.py::LendingDecisionEngine::assign_risk_band",
+      "story": "As a risk manager, I want each score mapped to a risk band, so that policy rules can be applied per band."
+    },
+    {
+      "id": "US-30",
+      "member": "sdgc1",
+      "sprint": 1,
+      "points": 5,
+      "function": "credit_scoring/decision.py::LendingDecisionEngine::determine_interest_rate",
+      "story": "As a pricing manager, I want the interest rate set from risk band, amount and term, so that pricing reflects risk."
+    },
+    {
+      "id": "US-31",
+      "member": "sdgc1",
+      "sprint": 2,
+      "points": 5,
+      "function": "credit_scoring/decision.py::LendingDecisionEngine::make_lending_decision",
+      "story": "As a loan officer, I want an automatic approve/refer/decline decision, so that simple cases are decided instantly."
+    },
+    {
+      "id": "US-32",
+      "member": "sdgc1",
+      "sprint": 2,
+      "points": 3,
+      "function": "credit_scoring/decision.py::LendingDecisionEngine::calculate_max_loan_amount",
+      "story": "As a loan officer, I want the maximum loan amount calculated, so that I can offer a smaller loan when the request is too high."
+    },
+    {
+      "id": "US-33",
+      "member": "sdgc1",
+      "sprint": 2,
+      "points": 5,
+      "function": "credit_scoring/decision.py::LendingDecisionEngine::apply_manual_override",
+      "story": "As a senior underwriter, I want to override automated decisions with a recorded reason, so that edge cases get human judgement under control."
+    },
+    {
+      "id": "US-34",
+      "member": "sdgc1",
+      "sprint": 3,
+      "points": 3,
+      "function": "credit_scoring/decision.py::LendingDecisionEngine::generate_decline_reasons",
+      "story": "As an applicant, I want to know why I was declined, so that I can improve my credit profile."
+    },
+    {
+      "id": "US-35",
+      "member": "sdgc1",
+      "sprint": 3,
+      "points": 5,
+      "function": "credit_scoring/decision.py::LendingDecisionEngine::format_credit_report",
+      "story": "As a loan officer, I want a plain-text credit report, so that I can share the outcome with the applicant."
+    },
+    {
+      "id": "US-36",
+      "member": "sdgc1",
+      "sprint": 3,
+      "points": 5,
+      "function": "credit_scoring/decision.py::LendingDecisionEngine::calculate_portfolio_statistics",
+      "story": "As a risk manager, I want portfolio statistics across assessments, so that I can monitor approval rates and score levels."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T-01",
+      "sprint": 0,
+      "title": "Set up the repository, collaborators and GitHub Project board"
+    },
+    {
+      "id": "T-02",
+      "sprint": 0,
+      "title": "Estimate all 36 user stories with Planning Poker"
+    },
+    {
+      "id": "T-03",
+      "sprint": 0,
+      "title": "Commit the backbone: classes with empty story methods, test helpers, text menu"
+    },
+    {
+      "id": "T-04",
+      "sprint": 4,
+      "title": "Integration tests, symbolic trees, charts and test reports (final patch)"
+    },
+    {
+      "id": "T-05",
+      "sprint": 4,
+      "title": "Enter real tracking data and regenerate burndown, velocity and EVM"
+    },
+    {
+      "id": "T-06",
+      "sprint": 4,
+      "title": "Finish the report (Section A and B) and the CMMI evidence"
+    },
+    {
+      "id": "T-07",
+      "sprint": 4,
+      "title": "Record the video demonstration"
+    },
+    {
+      "id": "T-08",
+      "sprint": 4,
+      "title": "Tag v1.0.0, check the zip on a lab PC and submit"
+    }
+  ]
+}

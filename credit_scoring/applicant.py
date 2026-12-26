@@ -1,0 +1,155 @@
+"""Applicant registration, validation and record persistence.
+
+Owner: Meet Nayak (mkn12)
+User stories: US-01 to US-09
+
+Applicant records are plain dictionaries kept in a "registry" dictionary
+(applicant_id -> record). The registry is persisted as a serialized JSON
+text file, so no database is needed.
+"""
+
+import json
+import os
+
+MIN_AGE = 18
+MAX_AGE_AT_MATURITY = 75
+MAX_LOAN_TERM_YEARS = 25
+MAX_EMAIL_LENGTH = 254
+MAX_SEQUENCE = 9999
+
+RESIDENTIAL_BASE_POINTS = {
+    "HOMEOWNER": 60,
+    "MORTGAGE": 50,
+    "RENTING": 30,
+    "WITH_PARENTS": 20,
+}
+
+REQUIRED_FIELDS = (
+    "first_name",
+    "last_name",
+    "email",
+    "age",
+    "postcode",
+    "loan_term_years",
+)
+
+UPDATABLE_FIELDS = ("email", "postcode", "residential_status", "years_at_address")
+
+
+class ApplicantManager:
+    """Applicant registration, validation and persistence (US-01 to US-09, mkn12).
+
+    Every user story is one static method, so each piece of code has a
+    "file -> class -> function" path.
+    """
+
+    @staticmethod
+    def validate_applicant_age(age, loan_term_years):
+        """US-01: Check that the applicant's age is acceptable for the loan term.
+
+        An applicant must be at least 18 and must not be older than 75 when the
+        loan finishes (age + term).
+
+        Returns "VALID", "UNDERAGE" or "TOO_OLD_AT_MATURITY".
+        Raises ValueError for a negative age or a term outside 1-25 years.
+        """
+        raise NotImplementedError("US-01 not implemented yet")
+
+
+    @staticmethod
+    def normalise_uk_postcode(postcode):
+        """US-02: Validate a UK postcode and return it in standard form.
+
+        Spaces are removed and letters upper-cased, then the postcode is split
+        into the outward code (all but the last 3 characters) and the inward code
+        (last 3 characters, digit followed by two letters).
+        Example: "le1 7rh" -> "LE1 7RH".
+
+        Raises ValueError if the postcode is missing or malformed.
+        """
+        raise NotImplementedError("US-02 not implemented yet")
+
+
+    @staticmethod
+    def validate_email(email):
+        """US-03: Return True if the e-mail address is structurally valid.
+
+        Rules: not empty, no spaces, at most 254 characters, exactly one "@",
+        a non-empty local part and a domain containing a dot that does not
+        start or end with a dot.
+        """
+        raise NotImplementedError("US-03 not implemented yet")
+
+
+    @staticmethod
+    def generate_applicant_id(first_name, last_name, sequence):
+        """US-04: Build a readable applicant id such as "NAYME-0001".
+
+        The id is the first 3 letters of the surname (padded with X when the
+        surname is shorter), the first 2 letters of the first name and a 4-digit
+        sequence number.
+
+        Raises ValueError if a name is missing or the sequence is outside 1-9999.
+        """
+        raise NotImplementedError("US-04 not implemented yet")
+
+
+    @staticmethod
+    def score_residential_stability(status, years_at_address):
+        """US-05: Score how stable the applicant's living situation is (0-100).
+
+        Base points depend on the residential status; time at the current
+        address adds points (5+ years: +40, 2-5 years: +20) or removes points
+        (under 1 year: -10).
+
+        Raises ValueError for negative years or an unknown status.
+        """
+        raise NotImplementedError("US-05 not implemented yet")
+
+
+    @staticmethod
+    def register_applicant(registry, applicant):
+        """US-06: Validate a new applicant and add them to the registry.
+
+        Checks required fields, e-mail format, duplicate e-mail and age
+        eligibility, normalises the postcode and assigns an applicant id.
+
+        Returns the new applicant id. Raises ValueError when any check fails.
+        """
+        raise NotImplementedError("US-06 not implemented yet")
+
+
+    @staticmethod
+    def save_applicants(registry, file_path):
+        """US-07: Serialize the registry to a JSON text file.
+
+        The file name must end in ".json" or ".txt" and its folder must exist.
+        Records are written sorted by applicant id.
+
+        Returns the number of records written. Raises ValueError for a bad path.
+        """
+        raise NotImplementedError("US-07 not implemented yet")
+
+
+    @staticmethod
+    def load_applicants(file_path):
+        """US-08: Load the registry from a JSON text file.
+
+        A missing or empty file gives an empty registry. A corrupted file, a
+        file that does not hold a list, or a record without an applicant_id
+        raises ValueError.
+        """
+        raise NotImplementedError("US-08 not implemented yet")
+
+
+    @staticmethod
+    def update_applicant_details(registry, applicant_id, field, value):
+        """US-09: Update one editable field of an existing applicant.
+
+        Only e-mail, postcode, residential status and years at address can be
+        changed; each new value is validated before it is stored.
+
+        Returns the updated record. Raises ValueError for an unknown applicant,
+        a field that cannot be edited or an invalid value.
+        """
+        raise NotImplementedError("US-09 not implemented yet")

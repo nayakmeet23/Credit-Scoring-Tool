@@ -1,0 +1,137 @@
+"""Overall score, risk banding, pricing, lending decisions and reporting.
+
+Owner: Sai Deekshith Goud Chenagani (sdgc1)
+User stories: US-28 to US-36
+
+The overall score uses a 0-999 scale (similar to UK credit reference
+agencies) and is built from the three 0-100 factor scores produced by the
+other modules.
+"""
+
+DECISIONS = ("APPROVE", "REFER", "DECLINE")
+
+BASE_RATES = {"EXCELLENT": 5.9, "GOOD": 8.9, "FAIR": 13.9, "POOR": 21.9}
+LOAN_MULTIPLIERS = {"EXCELLENT": 0.6, "GOOD": 0.45, "FAIR": 0.3, "POOR": 0.15}
+
+MIN_LOAN = 1000
+MAX_LOAN = 50000
+MIN_TERM_MONTHS = 12
+MAX_TERM_MONTHS = 84
+
+
+class LendingDecisionEngine:
+    """Scoring, pricing and lending decisions (US-28 to US-36, sdgc1).
+
+    Every user story is one static method, so each piece of code has a
+    "file -> class -> function" path.
+    """
+
+    @staticmethod
+    def calculate_overall_score(credit_history_score, affordability_score, stability_score):
+        """US-28: Combine the three factor scores into a 0-999 credit score.
+
+        Weighting: 50% credit history, 30% affordability, 20% stability. A very
+        poor credit history (under 20) caps the weighted score at 40 so good
+        affordability cannot hide bad history.
+
+        Raises ValueError for any factor outside 0-100.
+        """
+        raise NotImplementedError("US-28 not implemented yet")
+
+
+    @staticmethod
+    def assign_risk_band(score):
+        """US-29: Map a 0-999 score to a risk band.
+
+        881+: EXCELLENT, 721+: GOOD, 561+: FAIR, 421+: POOR, below: VERY_POOR.
+        Raises ValueError for a score outside 0-999.
+        """
+        raise NotImplementedError("US-29 not implemented yet")
+
+
+    @staticmethod
+    def determine_interest_rate(risk_band, loan_amount, term_months):
+        """US-30: Price the loan (APR %) from the risk band and loan shape.
+
+        Base rate by band; loans under 5,000 add 2.0, loans of 25,000+ take off
+        0.5, and terms over 60 months add 1.0. VERY_POOR applicants are not
+        offered a rate (None).
+
+        Raises ValueError for an unknown band, an amount outside 1,000-50,000 or
+        a term outside 12-84 months.
+        """
+        raise NotImplementedError("US-30 not implemented yet")
+
+
+    @staticmethod
+    def make_lending_decision(score, affordability_status, bankruptcy_status, default_category):
+        """US-31: Make the automated lending decision.
+
+        DECLINE  - undischarged bankruptcy (BLOCK), a SEVERE default record,
+                   an UNAFFORDABLE loan, or a score under 561
+        APPROVE  - score 721+, AFFORDABLE and bankruptcy status CLEAR
+        REFER    - everything else (manual underwriting)
+
+        Raises ValueError for a score outside 0-999.
+        """
+        raise NotImplementedError("US-31 not implemented yet")
+
+
+    @staticmethod
+    def calculate_max_loan_amount(risk_band, annual_income, existing_unsecured_debt):
+        """US-32: Largest loan that can be offered, rounded down to the nearest 100.
+
+        Limit = income x band multiplier - existing unsecured debt, capped at
+        50,000. Limits under 1,000 (and VERY_POOR applicants) get 0.
+
+        Raises ValueError for negative amounts or an unknown band.
+        """
+        raise NotImplementedError("US-32 not implemented yet")
+
+
+    @staticmethod
+    def apply_manual_override(system_decision, override_decision, underwriter_level, reason):
+        """US-33: Let an underwriter override the automated decision.
+
+        A reason of at least 10 characters is always required. Overrides need
+        level 2+, and turning a DECLINE into an APPROVE needs level 3 (senior).
+        Keeping the same decision is always allowed.
+
+        Raises ValueError for invalid decisions, level or reason, and
+        PermissionError when the underwriter's level is too low.
+        """
+        raise NotImplementedError("US-33 not implemented yet")
+
+
+    @staticmethod
+    def generate_decline_reasons(score, dti, default_category):
+        """US-34: List the reason codes behind a decline, for the applicant letter.
+
+        LOW_CREDIT_SCORE (score under 561), HIGH_DEBT_TO_INCOME (DTI 45%+) and
+        ADVERSE_CREDIT_HISTORY (RECENT or SEVERE defaults). If none applies the
+        decline was caused by lending policy (POLICY_RULES).
+        """
+        raise NotImplementedError("US-34 not implemented yet")
+
+
+    @staticmethod
+    def format_credit_report(applicant_name, score, risk_band, decision, interest_rate):
+        """US-35: Produce the plain-text credit assessment report.
+
+        Approved reports must include the interest rate.
+        Raises ValueError for a missing name, an unknown decision or an approval
+        without a rate.
+        """
+        raise NotImplementedError("US-35 not implemented yet")
+
+
+    @staticmethod
+    def calculate_portfolio_statistics(results):
+        """US-36: Summarise a list of assessment results.
+
+        Each result is a dict with "score" and "decision". Returns the count,
+        average, lowest and highest score and the approval rate.
+
+        Raises ValueError for an empty list.
+        """
+        raise NotImplementedError("US-36 not implemented yet")

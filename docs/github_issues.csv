@@ -1,0 +1,181 @@
+title,body,labels,milestone,assignee_user_id,branch
+US-01 I want the applicant's age checked against the loan term,"As a loan officer, I want the applicant's age checked against the loan term, so that we never lend to minors or past age 75 at maturity.
+
+Function: `credit_scoring/applicant.py::ApplicantManager::validate_applicant_age`
+Story points: 3
+Tests: all 11 technique packages under `mkn12/test/`","user-story,mkn12,3-points",Sprint 1 - Inputs and validation,mkn12,US-01-validate-applicant-age
+US-02 I want uk postcodes validated and stored in a standard format,"As a loan officer, I want UK postcodes validated and stored in a standard format, so that addresses can be matched reliably.
+
+Function: `credit_scoring/applicant.py::ApplicantManager::normalise_uk_postcode`
+Story points: 5
+Tests: all 11 technique packages under `mkn12/test/`","user-story,mkn12,5-points",Sprint 1 - Inputs and validation,mkn12,US-02-normalise-uk-postcode
+US-03 I want my e-mail address checked when i register,"As an applicant, I want my e-mail address checked when I register, so that I receive my decision letter.
+
+Function: `credit_scoring/applicant.py::ApplicantManager::validate_email`
+Story points: 5
+Tests: all 11 technique packages under `mkn12/test/`","user-story,mkn12,5-points",Sprint 1 - Inputs and validation,mkn12,US-03-validate-email
+US-04 I want every applicant to get a readable unique id,"As a loan officer, I want every applicant to get a readable unique id, so that I can find their file quickly.
+
+Function: `credit_scoring/applicant.py::ApplicantManager::generate_applicant_id`
+Story points: 2
+Tests: all 11 technique packages under `mkn12/test/`","user-story,mkn12,2-points",Sprint 2 - Core scoring factors,mkn12,US-04-generate-applicant-id
+US-05 I want residential stability scored,"As a credit analyst, I want residential stability scored, so that settled applicants are recognised in the score.
+
+Function: `credit_scoring/applicant.py::ApplicantManager::score_residential_stability`
+Story points: 3
+Tests: all 11 technique packages under `mkn12/test/`","user-story,mkn12,3-points",Sprint 2 - Core scoring factors,mkn12,US-05-score-residential-stability
+US-06 I want to register a new applicant with all checks applied,"As a loan officer, I want to register a new applicant with all checks applied, so that only valid, unique applicants enter the system.
+
+Function: `credit_scoring/applicant.py::ApplicantManager::register_applicant`
+Story points: 8
+Tests: all 11 technique packages under `mkn12/test/`","user-story,mkn12,8-points",Sprint 2 - Core scoring factors,mkn12,US-06-register-applicant
+US-07 I want applicant records saved to a text file,"As a loan officer, I want applicant records saved to a text file, so that no data is lost when the tool closes.
+
+Function: `credit_scoring/applicant.py::ApplicantManager::save_applicants`
+Story points: 3
+Tests: all 11 technique packages under `mkn12/test/`","user-story,mkn12,3-points","Sprint 3 - Decisions, persistence and reporting",mkn12,US-07-save-applicants
+US-08 I want saved applicants loaded at start-up,"As a loan officer, I want saved applicants loaded at start-up, with corrupted files detected, so that I can continue my work safely.
+
+Function: `credit_scoring/applicant.py::ApplicantManager::load_applicants`
+Story points: 5
+Tests: all 11 technique packages under `mkn12/test/`","user-story,mkn12,5-points","Sprint 3 - Decisions, persistence and reporting",mkn12,US-08-load-applicants
+US-09 I want to update an applicant's contact and residence details,"As a loan officer, I want to update an applicant's contact and residence details, so that records stay accurate.
+
+Function: `credit_scoring/applicant.py::ApplicantManager::update_applicant_details`
+Story points: 5
+Tests: all 11 technique packages under `mkn12/test/`","user-story,mkn12,5-points","Sprint 3 - Decisions, persistence and reporting",mkn12,US-09-update-applicant-details
+US-10 I want the repayment record scored,"As a credit analyst, I want the repayment record scored, so that reliable payers are rewarded.
+
+Function: `credit_scoring/credit_history.py::CreditHistoryScorer::calculate_payment_history_score`
+Story points: 5
+Tests: all 11 technique packages under `kdn5/test/`","user-story,kdn5,5-points",Sprint 1 - Inputs and validation,kdn5,US-10-calculate-payment-history-score
+US-11 I want credit utilisation calculated from balances and limits,"As a credit analyst, I want credit utilisation calculated from balances and limits, so that over-reliance on credit is visible.
+
+Function: `credit_scoring/credit_history.py::CreditHistoryScorer::calculate_credit_utilisation`
+Story points: 3
+Tests: all 11 technique packages under `kdn5/test/`","user-story,kdn5,3-points",Sprint 1 - Inputs and validation,kdn5,US-11-calculate-credit-utilisation
+US-12 I want utilisation converted into points by band,"As a credit analyst, I want utilisation converted into points by band, so that it can feed the credit history score.
+
+Function: `credit_scoring/credit_history.py::CreditHistoryScorer::score_credit_utilisation`
+Story points: 5
+Tests: all 11 technique packages under `kdn5/test/`","user-story,kdn5,5-points",Sprint 1 - Inputs and validation,kdn5,US-12-score-credit-utilisation
+US-13 I want the length of credit history scored,"As a credit analyst, I want the length of credit history scored, so that thin files are treated with care.
+
+Function: `credit_scoring/credit_history.py::CreditHistoryScorer::score_credit_history_length`
+Story points: 5
+Tests: all 11 technique packages under `kdn5/test/`","user-story,kdn5,5-points",Sprint 2 - Core scoring factors,kdn5,US-13-score-credit-history-length
+US-14 I want recent hard searches penalised,"As a risk manager, I want recent hard searches penalised, so that credit-hungry behaviour lowers the score.
+
+Function: `credit_scoring/credit_history.py::CreditHistoryScorer::calculate_enquiry_penalty`
+Story points: 3
+Tests: all 11 technique packages under `kdn5/test/`","user-story,kdn5,3-points",Sprint 2 - Core scoring factors,kdn5,US-14-calculate-enquiry-penalty
+US-15 I want defaults and ccjs classified by severity,"As a risk manager, I want defaults and CCJs classified by severity, so that serious adverse history is handled correctly.
+
+Function: `credit_scoring/credit_history.py::CreditHistoryScorer::assess_default_record`
+Story points: 5
+Tests: all 11 technique packages under `kdn5/test/`","user-story,kdn5,5-points",Sprint 2 - Core scoring factors,kdn5,US-15-assess-default-record
+US-16 I want bankruptcy records checked,"As a risk manager, I want bankruptcy records checked, so that we never lend to undischarged bankrupts.
+
+Function: `credit_scoring/credit_history.py::CreditHistoryScorer::check_bankruptcy_status`
+Story points: 2
+Tests: all 11 technique packages under `kdn5/test/`","user-story,kdn5,2-points","Sprint 3 - Decisions, persistence and reporting",kdn5,US-16-check-bankruptcy-status
+US-17 I want the mix of credit types scored,"As a credit analyst, I want the mix of credit types scored, so that experience with different credit products is recognised.
+
+Function: `credit_scoring/credit_history.py::CreditHistoryScorer::calculate_account_mix_score`
+Story points: 3
+Tests: all 11 technique packages under `kdn5/test/`","user-story,kdn5,3-points","Sprint 3 - Decisions, persistence and reporting",kdn5,US-17-calculate-account-mix-score
+US-18 I want all credit history factors combined into one score,"As a credit analyst, I want all credit history factors combined into one score, so that the decision engine has a single history input.
+
+Function: `credit_scoring/credit_history.py::CreditHistoryScorer::calculate_credit_history_score`
+Story points: 8
+Tests: all 11 technique packages under `kdn5/test/`","user-story,kdn5,8-points","Sprint 3 - Decisions, persistence and reporting",kdn5,US-18-calculate-credit-history-score
+US-19 I want declared income checked against employment status,"As an underwriter, I want declared income checked against employment status, so that suspicious incomes are flagged for verification.
+
+Function: `credit_scoring/affordability.py::AffordabilityCalculator::validate_annual_income`
+Story points: 3
+Tests: all 11 technique packages under `sk1188/test/`","user-story,sk1188,3-points",Sprint 1 - Inputs and validation,sk1188,US-19-validate-annual-income
+US-20 I want monthly take-home pay estimated from gross salary using uk tax bands,"As an underwriter, I want monthly take-home pay estimated from gross salary using UK tax bands, so that affordability uses real income.
+
+Function: `credit_scoring/affordability.py::AffordabilityCalculator::calculate_monthly_net_income`
+Story points: 5
+Tests: all 11 technique packages under `sk1188/test/`","user-story,sk1188,5-points",Sprint 1 - Inputs and validation,sk1188,US-20-calculate-monthly-net-income
+US-21 I want employment stability scored,"As a credit analyst, I want employment stability scored, so that secure income is reflected in the score.
+
+Function: `credit_scoring/affordability.py::AffordabilityCalculator::score_employment_stability`
+Story points: 5
+Tests: all 11 technique packages under `sk1188/test/`","user-story,sk1188,5-points",Sprint 1 - Inputs and validation,sk1188,US-21-score-employment-stability
+US-22 I want the debt-to-income ratio calculated,"As an underwriter, I want the debt-to-income ratio calculated, so that over-indebted applicants are identified.
+
+Function: `credit_scoring/affordability.py::AffordabilityCalculator::calculate_debt_to_income_ratio`
+Story points: 5
+Tests: all 11 technique packages under `sk1188/test/`","user-story,sk1188,5-points",Sprint 2 - Core scoring factors,sk1188,US-22-calculate-debt-to-income-ratio
+US-23 I want the debt-to-income ratio converted into points,"As a credit analyst, I want the debt-to-income ratio converted into points, so that it feeds the overall score.
+
+Function: `credit_scoring/affordability.py::AffordabilityCalculator::score_debt_to_income`
+Story points: 3
+Tests: all 11 technique packages under `sk1188/test/`","user-story,sk1188,3-points",Sprint 2 - Core scoring factors,sk1188,US-23-score-debt-to-income
+US-24 I want disposable income calculated after housing,"As an underwriter, I want disposable income calculated after housing, debts and living costs, so that I know what the applicant can spare.
+
+Function: `credit_scoring/affordability.py::AffordabilityCalculator::calculate_disposable_income`
+Story points: 5
+Tests: all 11 technique packages under `sk1188/test/`","user-story,sk1188,5-points",Sprint 2 - Core scoring factors,sk1188,US-24-calculate-disposable-income
+US-25 I want a stress buffer applied to disposable income,"As a risk manager, I want a stress buffer applied to disposable income, so that borrowers can cope with cost increases.
+
+Function: `credit_scoring/affordability.py::AffordabilityCalculator::calculate_max_affordable_payment`
+Story points: 3
+Tests: all 11 technique packages under `sk1188/test/`","user-story,sk1188,3-points","Sprint 3 - Decisions, persistence and reporting",sk1188,US-25-calculate-max-affordable-payment
+US-26 I want to see the monthly repayment for my loan,"As an applicant, I want to see the monthly repayment for my loan, so that I know what I am committing to.
+
+Function: `credit_scoring/affordability.py::AffordabilityCalculator::calculate_monthly_repayment`
+Story points: 5
+Tests: all 11 technique packages under `sk1188/test/`","user-story,sk1188,5-points","Sprint 3 - Decisions, persistence and reporting",sk1188,US-26-calculate-monthly-repayment
+US-27 I want each loan classed as affordable,"As an underwriter, I want each loan classed as affordable, stretched or unaffordable, so that we lend responsibly (FCA affordability rules).
+
+Function: `credit_scoring/affordability.py::AffordabilityCalculator::assess_affordability`
+Story points: 5
+Tests: all 11 technique packages under `sk1188/test/`","user-story,sk1188,5-points","Sprint 3 - Decisions, persistence and reporting",sk1188,US-27-assess-affordability
+US-28 I want the factor scores combined into a 0-999 credit score,"As a credit analyst, I want the factor scores combined into a 0-999 credit score, so that applicants can be compared on one scale.
+
+Function: `credit_scoring/decision.py::LendingDecisionEngine::calculate_overall_score`
+Story points: 5
+Tests: all 11 technique packages under `sdgc1/test/`","user-story,sdgc1,5-points",Sprint 1 - Inputs and validation,sdgc1,US-28-calculate-overall-score
+US-29 I want each score mapped to a risk band,"As a risk manager, I want each score mapped to a risk band, so that policy rules can be applied per band.
+
+Function: `credit_scoring/decision.py::LendingDecisionEngine::assign_risk_band`
+Story points: 3
+Tests: all 11 technique packages under `sdgc1/test/`","user-story,sdgc1,3-points",Sprint 1 - Inputs and validation,sdgc1,US-29-assign-risk-band
+US-30 I want the interest rate set from risk band,"As a pricing manager, I want the interest rate set from risk band, amount and term, so that pricing reflects risk.
+
+Function: `credit_scoring/decision.py::LendingDecisionEngine::determine_interest_rate`
+Story points: 5
+Tests: all 11 technique packages under `sdgc1/test/`","user-story,sdgc1,5-points",Sprint 1 - Inputs and validation,sdgc1,US-30-determine-interest-rate
+US-31 I want an automatic approve/refer/decline decision,"As a loan officer, I want an automatic approve/refer/decline decision, so that simple cases are decided instantly.
+
+Function: `credit_scoring/decision.py::LendingDecisionEngine::make_lending_decision`
+Story points: 5
+Tests: all 11 technique packages under `sdgc1/test/`","user-story,sdgc1,5-points",Sprint 2 - Core scoring factors,sdgc1,US-31-make-lending-decision
+US-32 I want the maximum loan amount calculated,"As a loan officer, I want the maximum loan amount calculated, so that I can offer a smaller loan when the request is too high.
+
+Function: `credit_scoring/decision.py::LendingDecisionEngine::calculate_max_loan_amount`
+Story points: 3
+Tests: all 11 technique packages under `sdgc1/test/`","user-story,sdgc1,3-points",Sprint 2 - Core scoring factors,sdgc1,US-32-calculate-max-loan-amount
+US-33 I want to override automated decisions with a recorded reason,"As a senior underwriter, I want to override automated decisions with a recorded reason, so that edge cases get human judgement under control.
+
+Function: `credit_scoring/decision.py::LendingDecisionEngine::apply_manual_override`
+Story points: 5
+Tests: all 11 technique packages under `sdgc1/test/`","user-story,sdgc1,5-points",Sprint 2 - Core scoring factors,sdgc1,US-33-apply-manual-override
+US-34 I want to know why i was declined,"As an applicant, I want to know why I was declined, so that I can improve my credit profile.
+
+Function: `credit_scoring/decision.py::LendingDecisionEngine::generate_decline_reasons`
+Story points: 3
+Tests: all 11 technique packages under `sdgc1/test/`","user-story,sdgc1,3-points","Sprint 3 - Decisions, persistence and reporting",sdgc1,US-34-generate-decline-reasons
+US-35 I want a plain-text credit report,"As a loan officer, I want a plain-text credit report, so that I can share the outcome with the applicant.
+
+Function: `credit_scoring/decision.py::LendingDecisionEngine::format_credit_report`
+Story points: 5
+Tests: all 11 technique packages under `sdgc1/test/`","user-story,sdgc1,5-points","Sprint 3 - Decisions, persistence and reporting",sdgc1,US-35-format-credit-report
+US-36 I want portfolio statistics across assessments,"As a risk manager, I want portfolio statistics across assessments, so that I can monitor approval rates and score levels.
+
+Function: `credit_scoring/decision.py::LendingDecisionEngine::calculate_portfolio_statistics`
+Story points: 5
+Tests: all 11 technique packages under `sdgc1/test/`","user-story,sdgc1,5-points","Sprint 3 - Decisions, persistence and reporting",sdgc1,US-36-calculate-portfolio-statistics

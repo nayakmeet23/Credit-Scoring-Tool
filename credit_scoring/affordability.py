@@ -1,0 +1,155 @@
+"""Income, employment and affordability checks.
+
+Owner: Shivleela Kadamanchi (sk1188)
+User stories: US-19 to US-27
+
+Tax and National Insurance use simplified UK rules (England, 2026/27
+thresholds) - good enough for a credit decision, not for payroll.
+"""
+
+EMPLOYMENT_STATUSES = ("EMPLOYED", "SELF_EMPLOYED", "RETIRED", "STUDENT", "UNEMPLOYED")
+MAX_ANNUAL_INCOME = 10000000
+
+PERSONAL_ALLOWANCE = 12570
+TAPER_THRESHOLD = 100000
+BASIC_BAND = 37700                 # taxable income taxed at 20%
+ADDITIONAL_RATE_THRESHOLD = 125140  # taxable income above this is taxed at 45%
+NI_LOWER = 12570
+NI_UPPER = 50270
+
+EMPLOYMENT_BASE_POINTS = {
+    "PERMANENT": 60,
+    "CONTRACT": 40,
+    "SELF_EMPLOYED": 35,
+    "TEMPORARY": 20,
+    "RETIRED": 70,
+}
+
+MAX_DTI = 10.0
+LIVING_COST_SINGLE = 750
+LIVING_COST_PER_DEPENDANT = 300
+MAX_DEPENDANTS = 10
+MIN_LENDABLE_PAYMENT = 25
+
+
+class AffordabilityCalculator:
+    """Income and affordability calculations (US-19 to US-27, sk1188).
+
+    Every user story is one static method, so each piece of code has a
+    "file -> class -> function" path.
+    """
+
+    @staticmethod
+    def validate_annual_income(annual_income, employment_status):
+        """US-19: Check that a declared income is believable for the job status.
+
+        Returns "VALID", "VERIFY" (payslips/accounts needed) or "INVALID".
+        Unemployed applicants declaring over 20,000, employed or self-employed
+        applicants declaring under 1,000, and self-employed applicants declaring
+        over 150,000 must be verified.
+
+        Raises ValueError for an unknown employment status.
+        """
+        raise NotImplementedError("US-19 not implemented yet")
+
+
+    @staticmethod
+    def calculate_monthly_net_income(annual_gross):
+        """US-20: Estimate monthly take-home pay from annual gross salary.
+
+        Income tax: personal allowance 12,570 (reduced by 1 for every 2 earned
+        over 100,000), 20% on the first 37,700 of taxable income, 40% up to
+        125,140 and 45% above. National Insurance: 8% between 12,570 and 50,270
+        and 2% above.
+
+        Raises ValueError for a negative salary.
+        """
+        raise NotImplementedError("US-20 not implemented yet")
+
+
+    @staticmethod
+    def score_employment_stability(employment_type, months_in_role):
+        """US-21: Score job stability (0-100).
+
+        Base points by contract type; retired applicants keep their base. Others
+        gain 30 points after 36 months, 15 after 12 months, or lose 15 under 3
+        months. Self-employed applicants trading under 24 months lose 10 more.
+        The result is floored at 0.
+
+        Raises ValueError for negative months or an unknown type.
+        """
+        raise NotImplementedError("US-21 not implemented yet")
+
+
+    @staticmethod
+    def calculate_debt_to_income_ratio(monthly_debt_payments, gross_monthly_income):
+        """US-22: Debt-to-income ratio (monthly debts / gross monthly income).
+
+        No income and no debt gives 0.0; debt with no income, or any ratio above
+        10, is capped at 10.0.
+
+        Raises ValueError for negative amounts.
+        """
+        raise NotImplementedError("US-22 not implemented yet")
+
+
+    @staticmethod
+    def score_debt_to_income(dti):
+        """US-23: Convert a debt-to-income ratio into points (0-100).
+
+        <20%: 100, <35%: 75, <45%: 45, <60%: 20, 60%+: 0.
+        Raises ValueError for a negative ratio.
+        """
+        raise NotImplementedError("US-23 not implemented yet")
+
+
+    @staticmethod
+    def calculate_disposable_income(net_monthly_income, housing_cost, monthly_debt_payments,
+                                    dependants):
+        """US-24: Money left each month after housing, debts and living costs.
+
+        Living costs start at 750 for the household. The loop adds 300 for each
+        of the first two dependants and 200 for every dependant after that. The result can be
+        negative.
+
+        Raises ValueError for negative amounts or dependants outside 0-10.
+        """
+        raise NotImplementedError("US-24 not implemented yet")
+
+
+    @staticmethod
+    def calculate_max_affordable_payment(disposable_income, buffer_percent):
+        """US-25: Largest monthly repayment the applicant can afford.
+
+        A stress buffer (0-50%) of disposable income is kept back. Results under
+        25 are treated as 0 because the loan would be too small to offer.
+
+        Raises ValueError for a buffer outside 0-50%.
+        """
+        raise NotImplementedError("US-25 not implemented yet")
+
+
+    @staticmethod
+    def calculate_monthly_repayment(principal, annual_rate_percent, term_months):
+        """US-26: Monthly repayment of an amortising loan.
+
+        payment = P * r / (1 - (1 + r) ** -n), where r is the monthly rate and n
+        the number of months. A 0% loan is simply P / n.
+
+        Raises ValueError for a non-positive principal or term, or a rate outside
+        0-100%.
+        """
+        raise NotImplementedError("US-26 not implemented yet")
+
+
+    @staticmethod
+    def assess_affordability(requested_payment, max_affordable_payment, dti):
+        """US-27: Decide whether the requested repayment is affordable.
+
+        "UNAFFORDABLE" - DTI of 60%+ or the payment exceeds the affordable maximum
+        "AFFORDABLE"   - payment within 80% of the maximum and DTI under 35%
+        "STRETCHED"    - affordable, but with little headroom
+
+        Raises ValueError for a non-positive payment or negative values.
+        """
+        raise NotImplementedError("US-27 not implemented yet")
