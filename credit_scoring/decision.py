@@ -36,7 +36,13 @@ class LendingDecisionEngine:
 
         Raises ValueError for any factor outside 0-100.
         """
-        raise NotImplementedError("US-28 not implemented yet")
+        for value in (credit_history_score, affordability_score, stability_score):
+            if value < 0 or value > 100:
+                raise ValueError("Factor scores must be between 0 and 100")
+        weighted = 0.5 * credit_history_score + 0.3 * affordability_score + 0.2 * stability_score
+        if credit_history_score < 20 and weighted > 40:
+            weighted = 40
+        return int(round(weighted * 9.99))
 
 
     @staticmethod

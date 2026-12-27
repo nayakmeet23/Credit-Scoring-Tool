@@ -1,0 +1,49 @@
+"""Research component - Concolic Testing (concrete + symbolic).
+Owner: Sai Deekshith Goud Chenagani (sdgc1) - module credit_scoring/decision.py, class LendingDecisionEngine
+
+Each test is one concolic exploration: run a concrete input, record its
+path (bytecode trace) and path condition, negate the last un-negated
+predicate (depth-first), solve for the next input and repeat. Negations
+with no solution are marked "UNSAT" (they match the infeasible leaves of
+the symbolic trees). explore() fails if any step does not reach a new
+path. Tool: unittest + test_support.concolic + coverage.py.
+"""
+
+import unittest
+
+from credit_scoring.decision import LendingDecisionEngine
+apply_manual_override = LendingDecisionEngine.apply_manual_override
+assign_risk_band = LendingDecisionEngine.assign_risk_band
+calculate_max_loan_amount = LendingDecisionEngine.calculate_max_loan_amount
+calculate_overall_score = LendingDecisionEngine.calculate_overall_score
+calculate_portfolio_statistics = LendingDecisionEngine.calculate_portfolio_statistics
+determine_interest_rate = LendingDecisionEngine.determine_interest_rate
+format_credit_report = LendingDecisionEngine.format_credit_report
+generate_decline_reasons = LendingDecisionEngine.generate_decline_reasons
+make_lending_decision = LendingDecisionEngine.make_lending_decision
+from test_support.concolic import ConcolicStep as Step
+from test_support.concolic import explore
+
+REASON = "Customer provided extra documents"
+
+
+class TestOverallScore(unittest.TestCase):
+    """US-28: 9 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((65, 55, 45), 579, "all in range & h >= 20", "negate h >= 20"),
+            Step((15, 55, 45), 330, "... & h < 20 & W <= 40", "negate W <= 40"),
+            Step((15, 95, 95), 400, "... & h < 20 & W > 40", "negate s <= 100"),
+            Step((15, 95, 105), ValueError, "h, a ok & s > 100", "negate s >= 0"),
+            Step((15, 95, -5), ValueError, "h, a ok & s < 0", "negate a <= 100"),
+            Step((15, 105, -5), ValueError, "h ok & a > 100", "negate a >= 0"),
+            Step((15, -5, -5), ValueError, "h ok & a < 0", "negate h <= 100"),
+            Step((105, -5, -5), ValueError, "h > 100", "negate h >= 0"),
+            Step((-5, -5, -5), ValueError, "h < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, calculate_overall_score, steps), 9)
+
+
+if __name__ == "__main__":
+    unittest.main()
