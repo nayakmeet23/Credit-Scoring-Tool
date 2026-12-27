@@ -1,0 +1,38 @@
+"""White-box testing - Branch Testing (branch / decision coverage, Lab 10).
+Owner: Shivleela Kadamanchi (sk1188) - module credit_scoring/affordability.py, class AffordabilityCalculator
+
+Technique: every decision takes both True and False at least once;
+decisions are numbered D1, D2, ... in source order. Measured with
+coverage.py --branch.
+"""
+
+import unittest
+
+from credit_scoring.affordability import AffordabilityCalculator
+assess_affordability = AffordabilityCalculator.assess_affordability
+calculate_debt_to_income_ratio = AffordabilityCalculator.calculate_debt_to_income_ratio
+calculate_disposable_income = AffordabilityCalculator.calculate_disposable_income
+calculate_max_affordable_payment = AffordabilityCalculator.calculate_max_affordable_payment
+calculate_monthly_net_income = AffordabilityCalculator.calculate_monthly_net_income
+calculate_monthly_repayment = AffordabilityCalculator.calculate_monthly_repayment
+score_debt_to_income = AffordabilityCalculator.score_debt_to_income
+score_employment_stability = AffordabilityCalculator.score_employment_stability
+validate_annual_income = AffordabilityCalculator.validate_annual_income
+from test_support.cases import cases
+
+
+# US-19: D1 unknown status | D2 out of range | D3 unemployed high | D4 low income | D5 self high
+@cases(validate_annual_income, [
+    ("d1T", (100, "NONE"), ValueError),
+    ("d1F_d2T", (10000001, "STUDENT"), "INVALID"),
+    ("d2F_d3T", (25000, "UNEMPLOYED"), "VERIFY"),
+    ("d3F_d4T", (900, "SELF_EMPLOYED"), "VERIFY"),
+    ("d4F_d5T", (160000, "SELF_EMPLOYED"), "VERIFY"),
+    ("d5F", (40000, "SELF_EMPLOYED"), "VALID"),
+])
+class TestValidateAnnualIncome(unittest.TestCase):
+    pass
+
+
+if __name__ == "__main__":
+    unittest.main()

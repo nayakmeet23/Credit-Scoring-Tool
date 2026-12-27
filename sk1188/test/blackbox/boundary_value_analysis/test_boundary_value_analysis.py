@@ -1,0 +1,43 @@
+"""Black-box testing - Boundary Value Analysis (BVA).
+Owner: Shivleela Kadamanchi (sk1188) - module credit_scoring/affordability.py, class AffordabilityCalculator
+
+Technique: for every boundary in the specification we test just below, on
+and just above it. Tax boundaries: 12,570 (allowance / NI start), 50,270
+(basic rate / NI upper), 100,000 (taper start), 125,140 (additional rate).
+Tool: Python unittest (run with coverage.py).
+"""
+
+import unittest
+
+from credit_scoring.affordability import AffordabilityCalculator
+assess_affordability = AffordabilityCalculator.assess_affordability
+calculate_debt_to_income_ratio = AffordabilityCalculator.calculate_debt_to_income_ratio
+calculate_disposable_income = AffordabilityCalculator.calculate_disposable_income
+calculate_max_affordable_payment = AffordabilityCalculator.calculate_max_affordable_payment
+calculate_monthly_net_income = AffordabilityCalculator.calculate_monthly_net_income
+calculate_monthly_repayment = AffordabilityCalculator.calculate_monthly_repayment
+score_debt_to_income = AffordabilityCalculator.score_debt_to_income
+score_employment_stability = AffordabilityCalculator.score_employment_stability
+validate_annual_income = AffordabilityCalculator.validate_annual_income
+from test_support.cases import cases
+
+
+# US-19 boundaries: 0, 1,000, 20,000, 150,000, 10,000,000
+@cases(validate_annual_income, [
+    ("income_minus_1", (-1, "STUDENT"), "INVALID"),
+    ("income_0", (0, "STUDENT"), "VALID"),
+    ("employed_999", (999, "EMPLOYED"), "VERIFY"),
+    ("employed_1000", (1000, "EMPLOYED"), "VALID"),
+    ("unemployed_20000", (20000, "UNEMPLOYED"), "VALID"),
+    ("unemployed_20001", (20001, "UNEMPLOYED"), "VERIFY"),
+    ("self_150000", (150000, "SELF_EMPLOYED"), "VALID"),
+    ("self_150001", (150001, "SELF_EMPLOYED"), "VERIFY"),
+    ("max_10000000", (10000000, "EMPLOYED"), "VALID"),
+    ("max_10000001", (10000001, "EMPLOYED"), "INVALID"),
+])
+class TestValidateAnnualIncome(unittest.TestCase):
+    pass
+
+
+if __name__ == "__main__":
+    unittest.main()

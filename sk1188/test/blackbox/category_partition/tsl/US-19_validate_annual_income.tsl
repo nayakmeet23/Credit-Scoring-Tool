@@ -1,0 +1,80 @@
+
+Test Case 1  		<error>
+   Employment status :  unknown
+
+
+Test Case 2  		<single>
+   Employment status :  RETIRED
+
+
+Test Case 3  		<single>
+   Employment status :  STUDENT
+
+
+Test Case 4  		<single>
+   Annual income :  negative
+
+
+Test Case 5  		<single>
+   Annual income :  above 10 million
+
+
+Test Case 6  		(Key = 2.3.)
+   Employment status :  EMPLOYED
+   Annual income     :  under 1000
+
+
+Test Case 7  		(Key = 2.4.)
+   Employment status :  EMPLOYED
+   Annual income     :  1000 to 20000
+
+
+Test Case 8  		(Key = 2.5.)
+   Employment status :  EMPLOYED
+   Annual income     :  20001 to 150000
+
+
+Test Case 9  		(Key = 2.6.)
+   Employment status :  EMPLOYED
+   Annual income     :  over 150000
+
+
+Test Case 10 		(Key = 3.3.)
+   Employment status :  SELF_EMPLOYED
+   Annual income     :  under 1000
+
+
+Test Case 11 		(Key = 3.4.)
+   Employment status :  SELF_EMPLOYED
+   Annual income     :  1000 to 20000
+
+
+Test Case 12 		(Key = 3.5.)
+   Employment status :  SELF_EMPLOYED
+   Annual income     :  20001 to 150000
+
+
+Test Case 13 		(Key = 3.6.)
+   Employment status :  SELF_EMPLOYED
+   Annual income     :  over 150000
+
+
+Test Case 14 		(Key = 4.3.)
+   Employment status :  UNEMPLOYED
+   Annual income     :  under 1000
+
+
+Test Case 15 		(Key = 4.4.)
+   Employment status :  UNEMPLOYED
+   Annual income     :  1000 to 20000
+
+
+Test Case 16 		(Key = 4.5.)
+   Employment status :  UNEMPLOYED
+   Annual income     :  20001 to 150000
+
+
+Test Case 17 		(Key = 4.6.)
+   Employment status :  UNEMPLOYED
+   Annual income     :  over 150000
+

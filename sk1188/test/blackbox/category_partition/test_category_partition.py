@@ -1,0 +1,62 @@
+"""Black-box testing - Category Partition (TSLgenerator).
+Owner: Shivleela Kadamanchi (sk1188) - module credit_scoring/affordability.py, class AffordabilityCalculator
+
+Technique (Lab 8, Ostrand & Balcer): for each function the parameters and
+environment are split into categories, each category into choices, and
+constraints are added ([error] and [single] give one frame, [property X] /
+[if X] remove combinations that cannot happen). The specification for each
+user story is in tsl/<story>_<function>.txt and the frames TSLgenerator
+produced from it are in tsl/<story>_<function>.tsl:
+
+    TSLgenerator-linux tsl/US-xx_<function>.txt -o tsl/US-xx_<function>.tsl
+
+Every frame becomes exactly one test case below (frame number, concrete
+inputs chosen for its choices, expected result). The last test of each class
+checks that no frame was skipped.
+Tool: TSLgenerator + Python unittest (run with coverage.py).
+"""
+
+import os
+import unittest
+
+from credit_scoring.affordability import AffordabilityCalculator
+assess_affordability = AffordabilityCalculator.assess_affordability
+calculate_debt_to_income_ratio = AffordabilityCalculator.calculate_debt_to_income_ratio
+calculate_disposable_income = AffordabilityCalculator.calculate_disposable_income
+calculate_max_affordable_payment = AffordabilityCalculator.calculate_max_affordable_payment
+calculate_monthly_net_income = AffordabilityCalculator.calculate_monthly_net_income
+calculate_monthly_repayment = AffordabilityCalculator.calculate_monthly_repayment
+score_debt_to_income = AffordabilityCalculator.score_debt_to_income
+score_employment_stability = AffordabilityCalculator.score_employment_stability
+validate_annual_income = AffordabilityCalculator.validate_annual_income
+from test_support.tsl import tsl_frames
+
+TSL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tsl")
+
+
+# US-19 validate_annual_income - 17 frames from tsl/US-19_validate_annual_income.tsl
+@tsl_frames(validate_annual_income, os.path.join(TSL, "US-19_validate_annual_income.tsl"), [
+    (1, (60000, 'INTERN'), ValueError),
+    (2, (60000, 'RETIRED'), 'VALID'),
+    (3, (60000, 'STUDENT'), 'VALID'),
+    (4, (-1, 'EMPLOYED'), 'INVALID'),
+    (5, (10000001, 'EMPLOYED'), 'INVALID'),
+    (6, (500, 'EMPLOYED'), 'VERIFY'),
+    (7, (15000, 'EMPLOYED'), 'VALID'),
+    (8, (60000, 'EMPLOYED'), 'VALID'),
+    (9, (200000, 'EMPLOYED'), 'VALID'),
+    (10, (500, 'SELF_EMPLOYED'), 'VERIFY'),
+    (11, (15000, 'SELF_EMPLOYED'), 'VALID'),
+    (12, (60000, 'SELF_EMPLOYED'), 'VALID'),
+    (13, (200000, 'SELF_EMPLOYED'), 'VERIFY'),
+    (14, (500, 'UNEMPLOYED'), 'VALID'),
+    (15, (15000, 'UNEMPLOYED'), 'VALID'),
+    (16, (60000, 'UNEMPLOYED'), 'VERIFY'),
+    (17, (200000, 'UNEMPLOYED'), 'VERIFY'),
+])
+class TestValidateAnnualIncomeFrames(unittest.TestCase):
+    pass
+
+
+if __name__ == "__main__":
+    unittest.main()
