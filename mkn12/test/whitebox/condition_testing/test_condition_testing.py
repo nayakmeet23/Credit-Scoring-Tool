@@ -1,0 +1,58 @@
+"""White-box testing - Condition Testing (truth tables).
+Owner: Meet Nayak (mkn12) - module credit_scoring/applicant.py, class ApplicantManager
+
+Technique (Lab 9): every decision (if / elif / while) is split into its
+simple conditions c1, c2, ... and the truth table of all 2^n combinations is
+built. Each feasible combination is one test case; impossible combinations
+are listed as infeasible with the reason. Each test runs the function under
+test_support.truth_table, which evaluates every simple condition at the
+decision line (ignoring short-circuiting) and checks that the claimed
+combination really happened before checking the result.
+Tool: unittest + coverage.py --branch.
+"""
+
+import unittest
+
+from credit_scoring.applicant import ApplicantManager
+generate_applicant_id = ApplicantManager.generate_applicant_id
+load_applicants = ApplicantManager.load_applicants
+normalise_uk_postcode = ApplicantManager.normalise_uk_postcode
+register_applicant = ApplicantManager.register_applicant
+save_applicants = ApplicantManager.save_applicants
+score_residential_stability = ApplicantManager.score_residential_stability
+update_applicant_details = ApplicantManager.update_applicant_details
+validate_applicant_age = ApplicantManager.validate_applicant_age
+validate_email = ApplicantManager.validate_email
+from mkn12.test.fixtures import InTempFolder, file_with, json_file, missing_folder_path, registry_with_one, stored_record, temp_path
+from test_support.truth_table import truth_table
+
+
+# US-01 validate_applicant_age - 3 decision(s)
+#   D1: age < 0 or loan_term_years < 1 or loan_term_years > MAX_LOAN_TERM_YEARS   [c1 = age < 0, c2 = loan_term_years < 1, c3 = loan_term_years > MAX_LOAN_TERM_YEARS]
+#   D2: age < MIN_AGE   [c1 = age < MIN_AGE]
+#   D3: age + loan_term_years > MAX_AGE_AT_MATURITY   [c1 = age + loan_term_years > MAX_AGE_AT_MATURITY]
+@truth_table(validate_applicant_age, "D1", [
+    ("TTF", (-9, 0), ValueError),
+    ("TFT", (-1, 26), ValueError),
+    ("TFF", (-1, 5), ValueError),
+    ("FTF", (30, 0), ValueError),
+    ("FFT", (7, 34), ValueError),
+    ("FFF", (4, 6), 'UNDERAGE'),
+], infeasible={
+    "FTT": "the two conditions contradict: loan_term_years < 1 and loan_term_years > 25 cannot both be true",
+    "TTT": "the two conditions contradict: loan_term_years < 1 and loan_term_years > 25 cannot both be true",
+})
+@truth_table(validate_applicant_age, "D2", [
+    ("T", (4, 6), 'UNDERAGE'),
+    ("F", (18, 1), 'VALID'),
+])
+@truth_table(validate_applicant_age, "D3", [
+    ("T", (71, 5), 'TOO_OLD_AT_MATURITY'),
+    ("F", (18, 1), 'VALID'),
+])
+class TestValidateApplicantAgeConditions(unittest.TestCase):
+    pass
+
+
+if __name__ == "__main__":
+    unittest.main()

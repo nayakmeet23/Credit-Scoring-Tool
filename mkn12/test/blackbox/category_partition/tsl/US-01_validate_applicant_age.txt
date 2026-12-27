@@ -1,0 +1,15 @@
+# US-01 validate_applicant_age(age, loan_term_years)
+# As a loan officer, I want the applicant's age checked against the loan term, so that we never lend to minors or past age 75 at maturity.
+
+Parameters:
+    Age:
+        negative.                   [error]
+        0 to 17.
+        18 to 50.
+        51 to 74.
+        75 or more.                 [single]
+    Loan term:
+        below 1 year.               [error]
+        above 25 years.             [error]
+        1 to 15 years.
+        16 to 25 years.

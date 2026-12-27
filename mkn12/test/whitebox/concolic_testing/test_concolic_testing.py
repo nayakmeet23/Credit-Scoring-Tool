@@ -1,0 +1,56 @@
+"""Research component - Concolic Testing (concrete + symbolic).
+Owner: Meet Nayak (mkn12) - module credit_scoring/applicant.py, class ApplicantManager
+
+Each test is one concolic exploration:
+  1. start from a concrete (random-looking) input and run it, recording the
+     path it takes (bytecode trace, test_support.concolic.trace_path);
+  2. write down the path condition (PC) of that run;
+  3. negate the LAST predicate of the PC that has not been negated yet
+     (depth-first search), keep the prefix, and solve for a new input;
+  4. repeat until no unexplored branch is left.
+Each ConcolicStep records the input, the observed PC and the predicate we
+negated to get the next input. explore() asserts every step reaches a NEW
+path and returns the expected result, and the test asserts the number of
+distinct paths equals the number of feasible paths in the symbolic tree.
+Tool: unittest + test_support.concolic (sys.settrace) + coverage.py.
+"""
+
+import json
+import os
+import tempfile
+import unittest
+
+from credit_scoring.applicant import ApplicantManager
+generate_applicant_id = ApplicantManager.generate_applicant_id
+load_applicants = ApplicantManager.load_applicants
+normalise_uk_postcode = ApplicantManager.normalise_uk_postcode
+register_applicant = ApplicantManager.register_applicant
+save_applicants = ApplicantManager.save_applicants
+score_residential_stability = ApplicantManager.score_residential_stability
+update_applicant_details = ApplicantManager.update_applicant_details
+validate_applicant_age = ApplicantManager.validate_applicant_age
+validate_email = ApplicantManager.validate_email
+from mkn12.test.fixtures import InTempFolder, new_applicant, registry_with_one, stored_record
+from test_support.concolic import ConcolicStep as Step
+from test_support.concolic import explore
+
+
+class TestValidateApplicantAge(unittest.TestCase):
+    """US-01: 6 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((35, 10), "VALID",
+                 "!(A<0) & !(T<1) & !(T>25) & !(A<18) & !(A+T>75)", "negate A+T>75"),
+            Step((70, 10), "TOO_OLD_AT_MATURITY",
+                 "!(A<0) & !(T<1) & !(T>25) & !(A<18) & (A+T>75)", "negate A<18"),
+            Step((10, 10), "UNDERAGE", "!(A<0) & !(T<1) & !(T>25) & (A<18)", "negate T>25"),
+            Step((10, 30), ValueError, "!(A<0) & !(T<1) & (T>25)", "negate T<1"),
+            Step((10, 0), ValueError, "!(A<0) & (T<1)", "negate A<0"),
+            Step((-1, 0), ValueError, "(A<0)", "nothing left to negate"),
+        ]
+        self.assertEqual(explore(self, validate_applicant_age, steps), 6)
+
+
+if __name__ == "__main__":
+    unittest.main()

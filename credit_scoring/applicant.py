@@ -53,7 +53,13 @@ class ApplicantManager:
         Returns "VALID", "UNDERAGE" or "TOO_OLD_AT_MATURITY".
         Raises ValueError for a negative age or a term outside 1-25 years.
         """
-        raise NotImplementedError("US-01 not implemented yet")
+        if age < 0 or loan_term_years < 1 or loan_term_years > MAX_LOAN_TERM_YEARS:
+            raise ValueError("Age must be >= 0 and the loan term between 1 and 25 years")
+        if age < MIN_AGE:
+            return "UNDERAGE"
+        if age + loan_term_years > MAX_AGE_AT_MATURITY:
+            return "TOO_OLD_AT_MATURITY"
+        return "VALID"
 
 
     @staticmethod

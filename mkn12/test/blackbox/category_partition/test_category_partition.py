@@ -1,0 +1,80 @@
+"""Black-box testing - Category Partition (TSLgenerator).
+Owner: Meet Nayak (mkn12) - module credit_scoring/applicant.py, class ApplicantManager
+
+Technique (Lab 8, Ostrand & Balcer): for each function the parameters and
+environment are split into categories, each category into choices, and
+constraints are added ([error] and [single] give one frame, [property X] /
+[if X] remove combinations that cannot happen). The specification for each
+user story is in tsl/<story>_<function>.txt and the frames TSLgenerator
+produced from it are in tsl/<story>_<function>.tsl:
+
+    TSLgenerator-linux tsl/US-xx_<function>.txt -o tsl/US-xx_<function>.tsl
+
+Every frame becomes exactly one test case below (frame number, concrete
+inputs chosen for its choices, expected result). The last test of each class
+checks that no frame was skipped.
+Tool: TSLgenerator + Python unittest (run with coverage.py).
+"""
+
+import os
+import unittest
+
+from credit_scoring.applicant import ApplicantManager
+generate_applicant_id = ApplicantManager.generate_applicant_id
+load_applicants = ApplicantManager.load_applicants
+normalise_uk_postcode = ApplicantManager.normalise_uk_postcode
+register_applicant = ApplicantManager.register_applicant
+save_applicants = ApplicantManager.save_applicants
+score_residential_stability = ApplicantManager.score_residential_stability
+update_applicant_details = ApplicantManager.update_applicant_details
+validate_applicant_age = ApplicantManager.validate_applicant_age
+validate_email = ApplicantManager.validate_email
+from mkn12.test.fixtures import (
+    InTempFolder, file_with, json_file, missing_folder_path, new_applicant, registry_with_one,
+    stored_record, temp_path)
+from test_support.tsl import tsl_frames
+
+TSL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tsl")
+
+
+def without(record, field):
+    """A copy of record with one field removed."""
+    record = dict(record)
+    del record[field]
+    return record
+
+
+def registry_of(count):
+    """A registry with `count` stored applicants (different e-mails and ids)."""
+    registry = {}
+    for number in range(1, count + 1):
+        record = stored_record(email="person{}@example.com".format(number),
+                               applicant_id="NAYME-{:04d}".format(number))
+        registry[record["applicant_id"]] = record
+    return registry
+
+
+def records_of(count):
+    """The records of registry_of(count), as stored in a file."""
+    return list(registry_of(count).values())
+
+
+# US-01 validate_applicant_age - 10 frames from tsl/US-01_validate_applicant_age.tsl
+@tsl_frames(validate_applicant_age, os.path.join(TSL, "US-01_validate_applicant_age.tsl"), [
+    (1, (-1, 10), ValueError),
+    (2, (80, 10), 'TOO_OLD_AT_MATURITY'),
+    (3, (30, 0), ValueError),
+    (4, (30, 26), ValueError),
+    (5, (17, 10), 'UNDERAGE'),
+    (6, (17, 20), 'UNDERAGE'),
+    (7, (30, 10), 'VALID'),
+    (8, (30, 20), 'VALID'),
+    (9, (60, 10), 'VALID'),
+    (10, (60, 20), 'TOO_OLD_AT_MATURITY'),
+])
+class TestValidateApplicantAgeFrames(unittest.TestCase):
+    pass
+
+
+if __name__ == "__main__":
+    unittest.main()

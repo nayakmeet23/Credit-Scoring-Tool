@@ -1,0 +1,49 @@
+"""Black-box testing - Boundary Value Analysis (BVA).
+Owner: Meet Nayak (mkn12) - module credit_scoring/applicant.py, class ApplicantManager
+
+Technique: errors cluster at the edges of equivalence classes, so for every
+boundary in the specification we test the value just below, on and just
+above it (min-1, min, min+1, max-1, max, max+1).
+Tool: Python unittest (run with coverage.py for coverage).
+"""
+
+import unittest
+
+from credit_scoring.applicant import ApplicantManager
+generate_applicant_id = ApplicantManager.generate_applicant_id
+load_applicants = ApplicantManager.load_applicants
+normalise_uk_postcode = ApplicantManager.normalise_uk_postcode
+register_applicant = ApplicantManager.register_applicant
+save_applicants = ApplicantManager.save_applicants
+score_residential_stability = ApplicantManager.score_residential_stability
+update_applicant_details = ApplicantManager.update_applicant_details
+validate_applicant_age = ApplicantManager.validate_applicant_age
+validate_email = ApplicantManager.validate_email
+from mkn12.test.fixtures import (
+    file_with, json_file, new_applicant, registry_with_one, stored_record, temp_path)
+from test_support.cases import cases
+
+
+# US-01 boundaries: age 0 and 18, term 1 and 25, age + term = 75
+@cases(validate_applicant_age, [
+    ("age_minus_1", (-1, 10), ValueError),
+    ("age_0", (0, 10), "UNDERAGE"),
+    ("age_17", (17, 10), "UNDERAGE"),
+    ("age_18", (18, 10), "VALID"),
+    ("age_19", (19, 10), "VALID"),
+    ("term_0", (30, 0), ValueError),
+    ("term_1", (30, 1), "VALID"),
+    ("term_2", (30, 2), "VALID"),
+    ("term_24", (30, 24), "VALID"),
+    ("term_25", (30, 25), "VALID"),
+    ("term_26", (30, 26), ValueError),
+    ("maturity_74", (64, 10), "VALID"),
+    ("maturity_75", (65, 10), "VALID"),
+    ("maturity_76", (66, 10), "TOO_OLD_AT_MATURITY"),
+])
+class TestValidateApplicantAge(unittest.TestCase):
+    pass
+
+
+if __name__ == "__main__":
+    unittest.main()
