@@ -1,0 +1,16 @@
+# US-28 calculate_overall_score(credit_history_score, affordability_score, stability_score)
+# As a credit analyst, I want the factor scores combined into a 0-999 credit score, so that applicants can be compared on one scale.
+
+Parameters:
+    Credit history score:
+        out of range.               [error]
+        under 20.
+        20 or more.
+    Affordability score:
+        out of range.               [error]
+        low.
+        high.
+    Stability score:
+        out of range.               [error]
+        low.
+        high.

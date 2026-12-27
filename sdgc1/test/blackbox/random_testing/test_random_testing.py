@@ -1,0 +1,49 @@
+"""Black-box testing - Random-Based Testing.
+Owner: Sai Deekshith Goud Chenagani (sdgc1) - module credit_scoring/decision.py, class LendingDecisionEngine
+
+Technique: random inputs from the whole domain, checked by an ORACLE
+(independent re-statement of the rules, or invariants such as "a higher
+score never gives a worse band"). Fixed seed for repeatable runs.
+Tool: Python unittest + the standard random module.
+The tests Pynguin generated with its RANDOM algorithm (Lab 9) are in
+test_pynguin_random.py in this package.
+"""
+
+import random
+import unittest
+
+from credit_scoring.decision import LendingDecisionEngine, BASE_RATES, DECISIONS
+apply_manual_override = LendingDecisionEngine.apply_manual_override
+assign_risk_band = LendingDecisionEngine.assign_risk_band
+calculate_max_loan_amount = LendingDecisionEngine.calculate_max_loan_amount
+calculate_overall_score = LendingDecisionEngine.calculate_overall_score
+calculate_portfolio_statistics = LendingDecisionEngine.calculate_portfolio_statistics
+determine_interest_rate = LendingDecisionEngine.determine_interest_rate
+format_credit_report = LendingDecisionEngine.format_credit_report
+generate_decline_reasons = LendingDecisionEngine.generate_decline_reasons
+make_lending_decision = LendingDecisionEngine.make_lending_decision
+
+SEED = 7095
+RUNS = 500
+BAND_ORDER = ["VERY_POOR", "POOR", "FAIR", "GOOD", "EXCELLENT"]
+
+
+class TestOverallScore(unittest.TestCase):
+    """US-28: oracle = range 0-999 and the poor-history cap."""
+
+    def test_random_factors(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            factors = [rng.randint(-10, 110) for _ in range(3)]
+            if any(f < 0 or f > 100 for f in factors):
+                with self.assertRaises(ValueError):
+                    calculate_overall_score(*factors)
+                continue
+            score = calculate_overall_score(*factors)
+            self.assertTrue(0 <= score <= 999)
+            if factors[0] < 20:
+                self.assertLessEqual(score, 400)
+
+
+if __name__ == "__main__":
+    unittest.main()

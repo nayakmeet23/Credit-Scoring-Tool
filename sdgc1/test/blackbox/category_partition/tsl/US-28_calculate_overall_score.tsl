@@ -1,0 +1,60 @@
+
+Test Case 1  		<error>
+   Credit history score :  out of range
+
+
+Test Case 2  		<error>
+   Affordability score :  out of range
+
+
+Test Case 3  		<error>
+   Stability score :  out of range
+
+
+Test Case 4  		(Key = 2.2.2.)
+   Credit history score :  under 20
+   Affordability score  :  low
+   Stability score      :  low
+
+
+Test Case 5  		(Key = 2.2.3.)
+   Credit history score :  under 20
+   Affordability score  :  low
+   Stability score      :  high
+
+
+Test Case 6  		(Key = 2.3.2.)
+   Credit history score :  under 20
+   Affordability score  :  high
+   Stability score      :  low
+
+
+Test Case 7  		(Key = 2.3.3.)
+   Credit history score :  under 20
+   Affordability score  :  high
+   Stability score      :  high
+
+
+Test Case 8  		(Key = 3.2.2.)
+   Credit history score :  20 or more
+   Affordability score  :  low
+   Stability score      :  low
+
+
+Test Case 9  		(Key = 3.2.3.)
+   Credit history score :  20 or more
+   Affordability score  :  low
+   Stability score      :  high
+
+
+Test Case 10 		(Key = 3.3.2.)
+   Credit history score :  20 or more
+   Affordability score  :  high
+   Stability score      :  low
+
+
+Test Case 11 		(Key = 3.3.3.)
+   Credit history score :  20 or more
+   Affordability score  :  high
+   Stability score      :  high
+

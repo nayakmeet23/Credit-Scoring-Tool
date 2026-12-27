@@ -1,0 +1,41 @@
+"""Black-box testing - Boundary Value Analysis (BVA).
+Owner: Sai Deekshith Goud Chenagani (sdgc1) - module credit_scoring/decision.py, class LendingDecisionEngine
+
+Technique: for every boundary in the specification we test just below, on
+and just above it. Tool: Python unittest (run with coverage.py).
+"""
+
+import unittest
+
+from credit_scoring.decision import LendingDecisionEngine
+apply_manual_override = LendingDecisionEngine.apply_manual_override
+assign_risk_band = LendingDecisionEngine.assign_risk_band
+calculate_max_loan_amount = LendingDecisionEngine.calculate_max_loan_amount
+calculate_overall_score = LendingDecisionEngine.calculate_overall_score
+calculate_portfolio_statistics = LendingDecisionEngine.calculate_portfolio_statistics
+determine_interest_rate = LendingDecisionEngine.determine_interest_rate
+format_credit_report = LendingDecisionEngine.format_credit_report
+generate_decline_reasons = LendingDecisionEngine.generate_decline_reasons
+make_lending_decision = LendingDecisionEngine.make_lending_decision
+from test_support.cases import cases
+
+
+# US-28 boundaries: factors 0/100 (-1/101), history 19/20 (cap), weighted score 40
+@cases(calculate_overall_score, [
+    ("all_0", (0, 0, 0), 0),
+    ("all_100", (100, 100, 100), 999),
+    ("history_minus_1", (-1, 0, 0), ValueError),
+    ("history_101", (101, 0, 0), ValueError),
+    ("history_19_capped", (19, 100, 100), 400),
+    ("history_20_not_capped", (20, 100, 100), 599),
+    ("history_21", (21, 100, 100), 604),
+    ("weighted_exactly_40", (10, 50, 100), 400),
+    ("weighted_just_above_40", (10, 51, 100), 400),
+    ("weighted_just_below_40", (10, 49, 100), 397),
+])
+class TestOverallScore(unittest.TestCase):
+    pass
+
+
+if __name__ == "__main__":
+    unittest.main()
