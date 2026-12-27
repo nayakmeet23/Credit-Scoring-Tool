@@ -1,0 +1,36 @@
+"""White-box testing - Statement Testing (statement coverage, Lab 10).
+Owner: Kashish Nihlani (kdn5) - module credit_scoring/credit_history.py, class CreditHistoryScorer
+
+Technique: the smallest set of inputs that executes every statement at
+least once (100% statement coverage). The statements each case reaches are
+listed next to it. Measured with coverage.py (see run_tests.py).
+"""
+
+import unittest
+
+from credit_scoring.credit_history import CreditHistoryScorer
+assess_default_record = CreditHistoryScorer.assess_default_record
+calculate_account_mix_score = CreditHistoryScorer.calculate_account_mix_score
+calculate_credit_history_score = CreditHistoryScorer.calculate_credit_history_score
+calculate_credit_utilisation = CreditHistoryScorer.calculate_credit_utilisation
+calculate_enquiry_penalty = CreditHistoryScorer.calculate_enquiry_penalty
+calculate_payment_history_score = CreditHistoryScorer.calculate_payment_history_score
+check_bankruptcy_status = CreditHistoryScorer.check_bankruptcy_status
+score_credit_history_length = CreditHistoryScorer.score_credit_history_length
+score_credit_utilisation = CreditHistoryScorer.score_credit_utilisation
+from test_support.cases import cases
+
+
+# US-10: S1 raise | S2 total + return 50 | S3 score + return 0 | S4 return rounded score
+@cases(calculate_payment_history_score, [
+    ("s1_raise", (-1, 0, 0), ValueError),
+    ("s2_thin_file", (0, 0, 0), 50),
+    ("s3_floor", (0, 0, 2), 0),
+    ("s4_score", (9, 1, 0), 85.0),
+])
+class TestPaymentHistoryScore(unittest.TestCase):
+    pass
+
+
+if __name__ == "__main__":
+    unittest.main()

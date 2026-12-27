@@ -1,0 +1,73 @@
+"""Research component - Symbolic Execution.
+Owner: Kashish Nihlani (kdn5) - module credit_scoring/credit_history.py, class CreditHistoryScorer
+
+Every input is replaced by a symbol (short names are used, e.g. o = on-time
+payments). Executing the function symbolically forks at each branch and
+adds the predicate to the path condition (PC). Each leaf of the tree is one
+SymbolicPath with its PC, a concrete solution of the PC and the expected
+result. Contradictory PCs are kept as INFEASIBLE leaves (X1, X2, ...) to
+show where the tree is pruned. Assignments are substituted into later
+predicates (e.g. the floor check in US-18 uses the symbolic score S).
+Trees: docs/symbolic_trees/kdn5/. Tool: unittest + test_support.symbolic.
+"""
+
+import unittest
+
+from credit_scoring.credit_history import CreditHistoryScorer
+assess_default_record = CreditHistoryScorer.assess_default_record
+calculate_account_mix_score = CreditHistoryScorer.calculate_account_mix_score
+calculate_credit_history_score = CreditHistoryScorer.calculate_credit_history_score
+calculate_credit_utilisation = CreditHistoryScorer.calculate_credit_utilisation
+calculate_enquiry_penalty = CreditHistoryScorer.calculate_enquiry_penalty
+calculate_payment_history_score = CreditHistoryScorer.calculate_payment_history_score
+check_bankruptcy_status = CreditHistoryScorer.check_bankruptcy_status
+score_credit_history_length = CreditHistoryScorer.score_credit_history_length
+score_credit_utilisation = CreditHistoryScorer.score_credit_utilisation
+from test_support.symbolic import SymbolicPath as P
+from test_support.symbolic import symbolic_cases
+
+
+SYMBOL_LEGEND = {
+    "calculate_payment_history_score": "o = on_time_payments, l = late_payments, m = missed_payments",
+    "calculate_credit_utilisation": "b = total_balance, k = total_limit",
+    "score_credit_utilisation": "u = utilisation",
+    "score_credit_history_length": "o = oldest_account_months, a = average_account_months",
+    "calculate_enquiry_penalty": "h = hard_searches_6m, t = months_since_last_search",
+    "assess_default_record": "d = defaults_count, m = months_since_last_adverse, ccj = has_ccj",
+    "check_bankruptcy_status": "b = is_bankrupt, s = is_discharged, y = years_since_discharge",
+    "calculate_account_mix_score": "c = credit_cards, n = loans, g = mortgages",
+    "calculate_credit_history_score": ("p = payment_score, u = utilisation_score, "
+                                       "l = length_score, e = enquiry_penalty, "
+                                       "cat = default_category"),
+}
+
+
+def X(path_id, conditions, note):
+    """An infeasible leaf of the tree."""
+    return P(path_id, conditions, None, None, feasible=False, note=note)
+
+
+# US-10 symbols: o = on-time, l = late, m = missed payments
+NEG_O, NEG_L, NEG_M = "o < 0", "l < 0", "m < 0"
+EMPTY = "o + l + m == 0"
+BELOW = "100.0 * o / (o + l + m) - 5 * l - 15 * m < 0"
+OK10 = [(NEG_O, False), (NEG_L, False), (NEG_M, False), (EMPTY, False)]
+PAYMENT_PATHS = [
+    P("P1", [(NEG_O, True)], {"o": -1, "l": 0, "m": 0}, ValueError),
+    P("P2", [(NEG_O, False), (NEG_L, True)], {"o": 1, "l": -1, "m": 0}, ValueError),
+    P("P3", [(NEG_O, False), (NEG_L, False), (NEG_M, True)], {"o": 1, "l": 0, "m": -1}, ValueError),
+    P("P4", [(NEG_O, False), (NEG_L, False), (NEG_M, False), (EMPTY, True)],
+      {"o": 0, "l": 0, "m": 0}, 50),
+    P("P5", OK10 + [(BELOW, True)], {"o": 1, "l": 0, "m": 3}, 0),
+    P("P6", OK10 + [(BELOW, False)], {"o": 10, "l": 1, "m": 0}, 85.9,
+      symbolic_output="round(100o/(o+l+m) - 5l - 15m, 1)"),
+]
+
+
+@symbolic_cases(calculate_payment_history_score, PAYMENT_PATHS, ["o", "l", "m"])
+class TestPaymentHistoryScore(unittest.TestCase):
+    pass
+
+
+if __name__ == "__main__":
+    unittest.main()

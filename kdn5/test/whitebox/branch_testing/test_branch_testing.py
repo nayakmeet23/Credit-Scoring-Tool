@@ -1,0 +1,36 @@
+"""White-box testing - Branch Testing (branch / decision coverage, Lab 10).
+Owner: Kashish Nihlani (kdn5) - module credit_scoring/credit_history.py, class CreditHistoryScorer
+
+Technique: every decision takes both its True and False outcome at least
+once. Decisions are numbered D1, D2, ... in source order and each case
+lists the outcomes it covers. Measured with coverage.py --branch.
+"""
+
+import unittest
+
+from credit_scoring.credit_history import CreditHistoryScorer
+assess_default_record = CreditHistoryScorer.assess_default_record
+calculate_account_mix_score = CreditHistoryScorer.calculate_account_mix_score
+calculate_credit_history_score = CreditHistoryScorer.calculate_credit_history_score
+calculate_credit_utilisation = CreditHistoryScorer.calculate_credit_utilisation
+calculate_enquiry_penalty = CreditHistoryScorer.calculate_enquiry_penalty
+calculate_payment_history_score = CreditHistoryScorer.calculate_payment_history_score
+check_bankruptcy_status = CreditHistoryScorer.check_bankruptcy_status
+score_credit_history_length = CreditHistoryScorer.score_credit_history_length
+score_credit_utilisation = CreditHistoryScorer.score_credit_utilisation
+from test_support.cases import cases
+
+
+# US-10: D1 negative | D2 total == 0 | D3 score < 0
+@cases(calculate_payment_history_score, [
+    ("d1T", (0, -1, 0), ValueError),
+    ("d1F_d2T", (0, 0, 0), 50),
+    ("d2F_d3T", (1, 0, 3), 0),
+    ("d2F_d3F", (3, 1, 0), 70.0),
+])
+class TestPaymentHistoryScore(unittest.TestCase):
+    pass
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,56 @@
+"""White-box testing - Condition Testing (truth tables).
+Owner: Kashish Nihlani (kdn5) - module credit_scoring/credit_history.py, class CreditHistoryScorer
+
+Technique (Lab 9): every decision (if / elif / while) is split into its
+simple conditions c1, c2, ... and the truth table of all 2^n combinations is
+built. Each feasible combination is one test case; impossible combinations
+are listed as infeasible with the reason. Each test runs the function under
+test_support.truth_table, which evaluates every simple condition at the
+decision line (ignoring short-circuiting) and checks that the claimed
+combination really happened before checking the result.
+Tool: unittest + coverage.py --branch.
+"""
+
+import unittest
+
+from credit_scoring.credit_history import CreditHistoryScorer
+assess_default_record = CreditHistoryScorer.assess_default_record
+calculate_account_mix_score = CreditHistoryScorer.calculate_account_mix_score
+calculate_credit_history_score = CreditHistoryScorer.calculate_credit_history_score
+calculate_credit_utilisation = CreditHistoryScorer.calculate_credit_utilisation
+calculate_enquiry_penalty = CreditHistoryScorer.calculate_enquiry_penalty
+calculate_payment_history_score = CreditHistoryScorer.calculate_payment_history_score
+check_bankruptcy_status = CreditHistoryScorer.check_bankruptcy_status
+score_credit_history_length = CreditHistoryScorer.score_credit_history_length
+score_credit_utilisation = CreditHistoryScorer.score_credit_utilisation
+from test_support.truth_table import truth_table
+
+
+# US-10 calculate_payment_history_score - 3 decision(s)
+#   D1: on_time_payments < 0 or late_payments < 0 or missed_payments < 0   [c1 = on_time_payments < 0, c2 = late_payments < 0, c3 = missed_payments < 0]
+#   D2: total == 0   [c1 = total == 0]
+#   D3: score < 0   [c1 = score < 0]
+@truth_table(calculate_payment_history_score, "D1", [
+    ("TTT", (-1, -1, -1), ValueError),
+    ("TTF", (-2, -1, 10), ValueError),
+    ("TFT", (-1, 1, -2), ValueError),
+    ("TFF", (-1, 0, 0), ValueError),
+    ("FTT", (4, -2, -1), ValueError),
+    ("FTF", (5, -1, 1), ValueError),
+    ("FFT", (5, 1, -1), ValueError),
+    ("FFF", (1, 4, 0), 0.0),
+])
+@truth_table(calculate_payment_history_score, "D2", [
+    ("T", (0, 0, 0), 50),
+    ("F", (1, 4, 0), 0.0),
+])
+@truth_table(calculate_payment_history_score, "D3", [
+    ("T", (1, 5, 0), 0),
+    ("F", (1, 4, 0), 0.0),
+])
+class TestCalculatePaymentHistoryScoreConditions(unittest.TestCase):
+    pass
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,16 @@
+# US-10 calculate_payment_history_score(on_time_payments, late_payments, missed_payments)
+# As a credit analyst, I want the repayment record scored, so that reliable payers are rewarded.
+
+Parameters:
+    On-time payments:
+        negative.                   [error]
+        zero.
+        positive.
+    Late payments:
+        negative.                   [error]
+        zero.
+        positive.
+    Missed payments:
+        negative.                   [error]
+        zero.
+        positive.
