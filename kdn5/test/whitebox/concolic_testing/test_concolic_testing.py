@@ -1,0 +1,46 @@
+"""Research component - Concolic Testing (concrete + symbolic).
+Owner: Kashish Nihlani (kdn5) - module credit_scoring/credit_history.py, class CreditHistoryScorer
+
+Each test is one concolic exploration: run a concrete input, record the
+path it takes (bytecode trace) and its path condition, negate the last
+un-negated predicate (depth-first), solve for the next input and repeat
+until all feasible paths are found. explore() fails if a step does not
+reach a new path, so a wrong "solver" step is detected automatically.
+Infeasible branches (see the symbolic trees) are skipped because the
+solver finds no input for them - noted in the step text as "UNSAT".
+Tool: unittest + test_support.concolic (sys.settrace) + coverage.py.
+"""
+
+import unittest
+
+from credit_scoring.credit_history import CreditHistoryScorer
+assess_default_record = CreditHistoryScorer.assess_default_record
+calculate_account_mix_score = CreditHistoryScorer.calculate_account_mix_score
+calculate_credit_history_score = CreditHistoryScorer.calculate_credit_history_score
+calculate_credit_utilisation = CreditHistoryScorer.calculate_credit_utilisation
+calculate_enquiry_penalty = CreditHistoryScorer.calculate_enquiry_penalty
+calculate_payment_history_score = CreditHistoryScorer.calculate_payment_history_score
+check_bankruptcy_status = CreditHistoryScorer.check_bankruptcy_status
+score_credit_history_length = CreditHistoryScorer.score_credit_history_length
+score_credit_utilisation = CreditHistoryScorer.score_credit_utilisation
+from test_support.concolic import ConcolicStep as Step
+from test_support.concolic import explore
+
+
+class TestPaymentHistoryScore(unittest.TestCase):
+    """US-10: 6 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((20, 1, 0), 90.2, "o,l,m >= 0 & total > 0 & !(score < 0)", "negate score < 0"),
+            Step((1, 0, 4), 0, "... & total > 0 & score < 0", "negate total > 0"),
+            Step((0, 0, 0), 50, "o,l,m >= 0 & total == 0", "negate m >= 0"),
+            Step((0, 0, -1), ValueError, "o >= 0 & l >= 0 & m < 0", "negate l >= 0"),
+            Step((0, -1, -1), ValueError, "o >= 0 & l < 0", "negate o >= 0"),
+            Step((-1, -1, -1), ValueError, "o < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, calculate_payment_history_score, steps), 6)
+
+
+if __name__ == "__main__":
+    unittest.main()

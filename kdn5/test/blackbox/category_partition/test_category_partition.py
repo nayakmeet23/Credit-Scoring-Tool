@@ -1,0 +1,56 @@
+"""Black-box testing - Category Partition (TSLgenerator).
+Owner: Kashish Nihlani (kdn5) - module credit_scoring/credit_history.py, class CreditHistoryScorer
+
+Technique (Lab 8, Ostrand & Balcer): for each function the parameters and
+environment are split into categories, each category into choices, and
+constraints are added ([error] and [single] give one frame, [property X] /
+[if X] remove combinations that cannot happen). The specification for each
+user story is in tsl/<story>_<function>.txt and the frames TSLgenerator
+produced from it are in tsl/<story>_<function>.tsl:
+
+    TSLgenerator-linux tsl/US-xx_<function>.txt -o tsl/US-xx_<function>.tsl
+
+Every frame becomes exactly one test case below (frame number, concrete
+inputs chosen for its choices, expected result). The last test of each class
+checks that no frame was skipped.
+Tool: TSLgenerator + Python unittest (run with coverage.py).
+"""
+
+import os
+import unittest
+
+from credit_scoring.credit_history import CreditHistoryScorer
+assess_default_record = CreditHistoryScorer.assess_default_record
+calculate_account_mix_score = CreditHistoryScorer.calculate_account_mix_score
+calculate_credit_history_score = CreditHistoryScorer.calculate_credit_history_score
+calculate_credit_utilisation = CreditHistoryScorer.calculate_credit_utilisation
+calculate_enquiry_penalty = CreditHistoryScorer.calculate_enquiry_penalty
+calculate_payment_history_score = CreditHistoryScorer.calculate_payment_history_score
+check_bankruptcy_status = CreditHistoryScorer.check_bankruptcy_status
+score_credit_history_length = CreditHistoryScorer.score_credit_history_length
+score_credit_utilisation = CreditHistoryScorer.score_credit_utilisation
+from test_support.tsl import tsl_frames
+
+TSL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tsl")
+
+
+# US-10 calculate_payment_history_score - 11 frames from tsl/US-10_calculate_payment_history_score.tsl
+@tsl_frames(calculate_payment_history_score, os.path.join(TSL, "US-10_calculate_payment_history_score.tsl"), [
+    (1, (-1, 0, 0), ValueError),
+    (2, (18, -1, 0), ValueError),
+    (3, (18, 0, -1), ValueError),
+    (4, (0, 0, 0), 50),
+    (5, (0, 0, 1), 0),
+    (6, (0, 2, 0), 0),
+    (7, (0, 2, 1), 0),
+    (8, (18, 0, 0), 100.0),
+    (9, (18, 0, 1), 79.7),
+    (10, (18, 2, 0), 80.0),
+    (11, (18, 2, 1), 60.7),
+])
+class TestCalculatePaymentHistoryScoreFrames(unittest.TestCase):
+    pass
+
+
+if __name__ == "__main__":
+    unittest.main()

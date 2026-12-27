@@ -1,0 +1,60 @@
+
+Test Case 1  		<error>
+   On-time payments :  negative
+
+
+Test Case 2  		<error>
+   Late payments :  negative
+
+
+Test Case 3  		<error>
+   Missed payments :  negative
+
+
+Test Case 4  		(Key = 2.2.2.)
+   On-time payments :  zero
+   Late payments    :  zero
+   Missed payments  :  zero
+
+
+Test Case 5  		(Key = 2.2.3.)
+   On-time payments :  zero
+   Late payments    :  zero
+   Missed payments  :  positive
+
+
+Test Case 6  		(Key = 2.3.2.)
+   On-time payments :  zero
+   Late payments    :  positive
+   Missed payments  :  zero
+
+
+Test Case 7  		(Key = 2.3.3.)
+   On-time payments :  zero
+   Late payments    :  positive
+   Missed payments  :  positive
+
+
+Test Case 8  		(Key = 3.2.2.)
+   On-time payments :  positive
+   Late payments    :  zero
+   Missed payments  :  zero
+
+
+Test Case 9  		(Key = 3.2.3.)
+   On-time payments :  positive
+   Late payments    :  zero
+   Missed payments  :  positive
+
+
+Test Case 10 		(Key = 3.3.2.)
+   On-time payments :  positive
+   Late payments    :  positive
+   Missed payments  :  zero
+
+
+Test Case 11 		(Key = 3.3.3.)
+   On-time payments :  positive
+   Late payments    :  positive
+   Missed payments  :  positive
+

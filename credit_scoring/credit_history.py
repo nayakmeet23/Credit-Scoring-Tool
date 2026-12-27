@@ -28,7 +28,15 @@ class CreditHistoryScorer:
 
         Raises ValueError if any count is negative.
         """
-        raise NotImplementedError("US-10 not implemented yet")
+        if on_time_payments < 0 or late_payments < 0 or missed_payments < 0:
+            raise ValueError("Payment counts cannot be negative")
+        total = on_time_payments + late_payments + missed_payments
+        if total == 0:
+            return 50
+        score = 100.0 * on_time_payments / total - 5 * late_payments - 15 * missed_payments
+        if score < 0:
+            return 0
+        return round(score, 1)
 
 
     @staticmethod
