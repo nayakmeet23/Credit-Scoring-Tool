@@ -1,0 +1,18 @@
+# US-19 validate_annual_income(annual_income, employment_status)
+# As an underwriter, I want declared income checked against employment status, so that suspicious incomes are flagged for verification.
+
+Parameters:
+    Employment status:
+        unknown.                    [error]
+        EMPLOYED.
+        SELF_EMPLOYED.
+        UNEMPLOYED.
+        RETIRED.                    [single]
+        STUDENT.                    [single]
+    Annual income:
+        negative.                   [single]
+        above 10 million.           [single]
+        under 1000.
+        1000 to 20000.
+        20001 to 150000.
+        over 150000.

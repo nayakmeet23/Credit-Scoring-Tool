@@ -50,7 +50,17 @@ class AffordabilityCalculator:
 
         Raises ValueError for an unknown employment status.
         """
-        raise NotImplementedError("US-19 not implemented yet")
+        if employment_status not in EMPLOYMENT_STATUSES:
+            raise ValueError("Unknown employment status: " + str(employment_status))
+        if annual_income < 0 or annual_income > MAX_ANNUAL_INCOME:
+            return "INVALID"
+        if employment_status == "UNEMPLOYED" and annual_income > 20000:
+            return "VERIFY"
+        if employment_status in ("EMPLOYED", "SELF_EMPLOYED") and annual_income < 1000:
+            return "VERIFY"
+        if employment_status == "SELF_EMPLOYED" and annual_income > 150000:
+            return "VERIFY"
+        return "VALID"
 
 
     @staticmethod
