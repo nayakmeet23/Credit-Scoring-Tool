@@ -1,0 +1,40 @@
+"""White-box testing - Branch Testing (branch / decision coverage, Lab 10).
+Owner: Meet Nayak (mkn12) - module credit_scoring/applicant.py, class ApplicantManager
+
+Technique: every decision (if/elif/loop condition) must evaluate to both
+True and False at least once. Decisions are named D1, D2, ... in the order
+they appear in each function, and each case lists the outcomes it covers
+(e.g. D1F D2T). Measured with coverage.py --branch (see run_tests.py).
+"""
+
+import unittest
+
+from credit_scoring.applicant import ApplicantManager
+generate_applicant_id = ApplicantManager.generate_applicant_id
+load_applicants = ApplicantManager.load_applicants
+normalise_uk_postcode = ApplicantManager.normalise_uk_postcode
+register_applicant = ApplicantManager.register_applicant
+save_applicants = ApplicantManager.save_applicants
+score_residential_stability = ApplicantManager.score_residential_stability
+update_applicant_details = ApplicantManager.update_applicant_details
+validate_applicant_age = ApplicantManager.validate_applicant_age
+validate_email = ApplicantManager.validate_email
+from mkn12.test.fixtures import (
+    file_with, json_file, missing_folder_path, new_applicant, registry_with_one,
+    stored_record, temp_path)
+from test_support.cases import cases
+
+
+# US-01: D1 invalid input | D2 age < 18 | D3 age + term > 75
+@cases(validate_applicant_age, [
+    ("d1T", (30, 26), ValueError),
+    ("d1F_d2T", (5, 10), "UNDERAGE"),
+    ("d1F_d2F_d3T", (60, 20), "TOO_OLD_AT_MATURITY"),
+    ("d1F_d2F_d3F", (20, 20), "VALID"),
+])
+class TestValidateApplicantAge(unittest.TestCase):
+    pass
+
+
+if __name__ == "__main__":
+    unittest.main()

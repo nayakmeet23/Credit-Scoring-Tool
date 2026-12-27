@@ -1,0 +1,46 @@
+
+Test Case 1  		<error>
+   Age :  negative
+
+
+Test Case 2  		<single>
+   Age :  75 or more
+
+
+Test Case 3  		<error>
+   Loan term :  below 1 year
+
+
+Test Case 4  		<error>
+   Loan term :  above 25 years
+
+
+Test Case 5  		(Key = 2.3.)
+   Age        :  0 to 17
+   Loan term  :  1 to 15 years
+
+
+Test Case 6  		(Key = 2.4.)
+   Age        :  0 to 17
+   Loan term  :  16 to 25 years
+
+
+Test Case 7  		(Key = 3.3.)
+   Age        :  18 to 50
+   Loan term  :  1 to 15 years
+
+
+Test Case 8  		(Key = 3.4.)
+   Age        :  18 to 50
+   Loan term  :  16 to 25 years
+
+
+Test Case 9  		(Key = 4.3.)
+   Age        :  51 to 74
+   Loan term  :  1 to 15 years
+
+
+Test Case 10 		(Key = 4.4.)
+   Age        :  51 to 74
+   Loan term  :  16 to 25 years
+
