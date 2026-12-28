@@ -1,0 +1,54 @@
+
+Test Case 1  		<error>
+   Score band :  out of range
+
+
+Test Case 2  		(Key = 2.1.)
+   Score band       :  VERY_POOR
+   Position in band :  lower edge
+
+
+Test Case 3  		(Key = 2.2.)
+   Score band       :  VERY_POOR
+   Position in band :  upper edge
+
+
+Test Case 4  		(Key = 3.1.)
+   Score band       :  POOR
+   Position in band :  lower edge
+
+
+Test Case 5  		(Key = 3.2.)
+   Score band       :  POOR
+   Position in band :  upper edge
+
+
+Test Case 6  		(Key = 4.1.)
+   Score band       :  FAIR
+   Position in band :  lower edge
+
+
+Test Case 7  		(Key = 4.2.)
+   Score band       :  FAIR
+   Position in band :  upper edge
+
+
+Test Case 8  		(Key = 5.1.)
+   Score band       :  GOOD
+   Position in band :  lower edge
+
+
+Test Case 9  		(Key = 5.2.)
+   Score band       :  GOOD
+   Position in band :  upper edge
+
+
+Test Case 10 		(Key = 6.1.)
+   Score band       :  EXCELLENT
+   Position in band :  lower edge
+
+
+Test Case 11 		(Key = 6.2.)
+   Score band       :  EXCELLENT
+   Position in band :  upper edge
+

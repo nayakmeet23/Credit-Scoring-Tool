@@ -1,0 +1,14 @@
+# US-29 assign_risk_band(score)
+# As a risk manager, I want each score mapped to a risk band, so that policy rules can be applied per band.
+
+Parameters:
+    Score band:
+        out of range.               [error]
+        VERY_POOR.
+        POOR.
+        FAIR.
+        GOOD.
+        EXCELLENT.
+    Position in band:
+        lower edge.
+        upper edge.

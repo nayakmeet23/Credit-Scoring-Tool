@@ -46,5 +46,38 @@ class TestCalculateOverallScoreConditions(unittest.TestCase):
     pass
 
 
+# US-29 assign_risk_band - 5 decision(s)
+#   D1: score < 0 or score > 999   [c1 = score < 0, c2 = score > 999]
+#   D2: score >= 881   [c1 = score >= 881]
+#   D3: score >= 721   [c1 = score >= 721]
+#   D4: score >= 561   [c1 = score >= 561]
+#   D5: score >= 421   [c1 = score >= 421]
+@truth_table(assign_risk_band, "D1", [
+    ("TF", (-1,), ValueError),
+    ("FT", (1000,), ValueError),
+    ("FF", (0,), 'VERY_POOR'),
+], infeasible={
+    "TT": "the two conditions contradict: score < 0 and score > 999 cannot both be true",
+})
+@truth_table(assign_risk_band, "D2", [
+    ("T", (881,), 'EXCELLENT'),
+    ("F", (0,), 'VERY_POOR'),
+])
+@truth_table(assign_risk_band, "D3", [
+    ("T", (721,), 'GOOD'),
+    ("F", (0,), 'VERY_POOR'),
+])
+@truth_table(assign_risk_band, "D4", [
+    ("T", (561,), 'FAIR'),
+    ("F", (0,), 'VERY_POOR'),
+])
+@truth_table(assign_risk_band, "D5", [
+    ("T", (421,), 'POOR'),
+    ("F", (0,), 'VERY_POOR'),
+])
+class TestAssignRiskBandConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

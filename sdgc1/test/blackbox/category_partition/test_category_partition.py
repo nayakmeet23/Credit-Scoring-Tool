@@ -56,5 +56,23 @@ class TestCalculateOverallScoreFrames(unittest.TestCase):
     pass
 
 
+# US-29 assign_risk_band - 11 frames from tsl/US-29_assign_risk_band.tsl
+@tsl_frames(assign_risk_band, os.path.join(TSL, "US-29_assign_risk_band.tsl"), [
+    (1, (1000,), ValueError),
+    (2, (0,), 'VERY_POOR'),
+    (3, (420,), 'VERY_POOR'),
+    (4, (421,), 'POOR'),
+    (5, (560,), 'POOR'),
+    (6, (561,), 'FAIR'),
+    (7, (720,), 'FAIR'),
+    (8, (721,), 'GOOD'),
+    (9, (880,), 'GOOD'),
+    (10, (881,), 'EXCELLENT'),
+    (11, (999,), 'EXCELLENT'),
+])
+class TestAssignRiskBandFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -52,7 +52,17 @@ class LendingDecisionEngine:
         881+: EXCELLENT, 721+: GOOD, 561+: FAIR, 421+: POOR, below: VERY_POOR.
         Raises ValueError for a score outside 0-999.
         """
-        raise NotImplementedError("US-29 not implemented yet")
+        if score < 0 or score > 999:
+            raise ValueError("Score must be between 0 and 999")
+        if score >= 881:
+            return "EXCELLENT"
+        if score >= 721:
+            return "GOOD"
+        if score >= 561:
+            return "FAIR"
+        if score >= 421:
+            return "POOR"
+        return "VERY_POOR"
 
 
     @staticmethod
