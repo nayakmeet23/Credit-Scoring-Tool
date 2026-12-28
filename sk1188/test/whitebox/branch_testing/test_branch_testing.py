@@ -34,5 +34,17 @@ class TestValidateAnnualIncome(unittest.TestCase):
     pass
 
 
+# US-20: D1 negative | D2 taper | D3 basic band | D4 higher band | D5 NI none | D6 NI main
+@cases(calculate_monthly_net_income, [
+    ("d1T", (-5,), ValueError),
+    ("d2F_d3T_d5T", (6000,), 500.0),
+    ("d3T_d5F_d6T", (40000,), 2693.3),
+    ("d3F_d4T_d6F", (80000,), 4746.45),
+    ("d2T_d4F", (130000,), 6723.87),
+])
+class TestMonthlyNetIncome(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

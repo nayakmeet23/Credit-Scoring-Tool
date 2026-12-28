@@ -51,5 +51,24 @@ class TestValidateAnnualIncome(unittest.TestCase):
             self.assertEqual(validate_annual_income(income, status), expected, (income, status))
 
 
+class TestMonthlyNetIncome(unittest.TestCase):
+    """US-20: oracle = 0 <= net <= gross/12 and net income never falls as salary rises."""
+
+    def test_random_salaries(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            gross = rng.randint(-5000, 250000)
+            if gross < 0:
+                with self.assertRaises(ValueError):
+                    calculate_monthly_net_income(gross)
+                continue
+            net = calculate_monthly_net_income(gross)
+            self.assertGreaterEqual(net, 0)
+            self.assertLessEqual(net, gross / 12.0 + 0.01)
+            self.assertGreaterEqual(calculate_monthly_net_income(gross + 1000) + 0.01, net)
+            if gross <= 12570:
+                self.assertAlmostEqual(net, gross / 12.0, places=2)
+
+
 if __name__ == "__main__":
     unittest.main()

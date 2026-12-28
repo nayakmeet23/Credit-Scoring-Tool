@@ -47,5 +47,23 @@ class TestValidateAnnualIncome(unittest.TestCase):
         self.assertEqual(explore(self, validate_annual_income, steps), 10)
 
 
+class TestMonthlyNetIncome(unittest.TestCase):
+    """US-20: 6 feasible paths (13 negated PCs are UNSAT)."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((35000,), 2393.3, "G >= 0 & !taper & T <= 37700 & G > 12570 & G <= 50270",
+                 "negate G <= 50270 -> UNSAT; negate G > 12570"),
+            Step((9000,), 750.0, "!taper & T <= 37700 & G <= 12570", "negate T <= 37700"),
+            Step((75000,), 4504.78, "!taper & T > 37700 & T <= 125140 & G > 50270 "
+                 "(G <= 12570 / 50270 UNSAT, T > 125140 UNSAT)", "negate !taper"),
+            Step((105000,), 5871.45, "taper & T <= 125140 & G > 50270 (T <= 37700 UNSAT)",
+                 "negate T <= 125140"),
+            Step((250000,), 12023.87, "taper & T > 125140 & G > 50270", "negate G >= 0"),
+            Step((-1,), ValueError, "G < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, calculate_monthly_net_income, steps), 6)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -33,5 +33,18 @@ class TestValidateAnnualIncome(unittest.TestCase):
     pass
 
 
+# US-20: S1 raise | S2 taper | S3 basic tax | S4 higher tax | S5 additional tax
+#        S6 NI none | S7 NI main | S8 NI upper + return
+@cases(calculate_monthly_net_income, [
+    ("s1_raise", (-1,), ValueError),
+    ("s3_s6_basic_no_ni", (12000,), 1000.0),
+    ("s3_s7_basic_main_ni", (30000,), 2093.3),
+    ("s4_s8_higher", (60000,), 3779.78),
+    ("s2_s5_s8_taper_additional", (150000,), 7607.2),
+])
+class TestMonthlyNetIncome(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

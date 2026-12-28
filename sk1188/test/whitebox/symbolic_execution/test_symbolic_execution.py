@@ -85,5 +85,53 @@ class TestValidateAnnualIncome(unittest.TestCase):
     pass
 
 
+# US-20 calculate_monthly_net_income(G)
+def _taxable(gross):
+    allowance = 12570
+    if gross > 100000:
+        allowance = max(0, 12570 - (gross - 100000) / 2)
+    return max(0, gross - allowance)
+
+
+TAX_HELPERS = {"T": _taxable}
+G_NEG, TAPER = "G < 0", "G > 100000"
+B1, B2 = "T(G) <= 37700", "T(G) <= 125140"
+N1, N2 = "G <= 12570", "G <= 50270"
+NO_TAPER = [(G_NEG, False), (TAPER, False)]
+TAPERED = [(G_NEG, False), (TAPER, True)]
+TAX_PATHS = [
+    P("P1", [(G_NEG, True)], {"G": -1}, ValueError),
+    P("P2", NO_TAPER + [(B1, True), (N1, True)], {"G": 10000}, 833.33,
+      symbolic_output="(G - 0.2T) / 12"),
+    P("P3", NO_TAPER + [(B1, True), (N1, False), (N2, True)], {"G": 25000}, 1793.3,
+      symbolic_output="(G - 0.2T - 0.08(G-12570)) / 12"),
+    X("X1", NO_TAPER + [(B1, True), (N1, False), (N2, False)],
+      "T(G) <= 37,700 without taper means G <= 50,270"),
+    X("X2", NO_TAPER + [(B1, False), (B2, True), (N1, True)],
+      "T(G) > 37,700 means G > 50,270"),
+    X("X3", NO_TAPER + [(B1, False), (B2, True), (N1, False), (N2, True)],
+      "T(G) > 37,700 means G > 50,270"),
+    P("P4", NO_TAPER + [(B1, False), (B2, True), (N1, False), (N2, False)], {"G": 70000}, 4263.12,
+      symbolic_output="(G - 7540 - 0.4(T-37700) - 3016 - 0.02(G-50270)) / 12"),
+    X("X4", NO_TAPER + [(B1, False), (B2, False)], "G <= 100,000 gives T(G) <= 87,430"),
+    X("X5", TAPERED + [(B1, True)], "G > 100,000 gives T(G) > 87,430"),
+    X("X6", TAPERED + [(B1, False), (B2, True), (N1, True)], "G > 100,000 contradicts G <= 12,570"),
+    X("X7", TAPERED + [(B1, False), (B2, True), (N1, False), (N2, True)],
+      "G > 100,000 contradicts G <= 50,270"),
+    P("P5", TAPERED + [(B1, False), (B2, True), (N1, False), (N2, False)], {"G": 115000}, 6188.12,
+      symbolic_output="(G - 7540 - 0.4(T-37700) - NI_upper) / 12"),
+    X("X8", TAPERED + [(B1, False), (B2, False), (N1, True)], "G > 100,000 contradicts G <= 12,570"),
+    X("X9", TAPERED + [(B1, False), (B2, False), (N1, False), (N2, True)],
+      "G > 100,000 contradicts G <= 50,270"),
+    P("P6", TAPERED + [(B1, False), (B2, False), (N1, False), (N2, False)], {"G": 180000}, 8932.2,
+      symbolic_output="(G - 42516 - 0.45(T-125140) - NI_upper) / 12"),
+]
+
+
+@symbolic_cases(calculate_monthly_net_income, TAX_PATHS, ["G"], TAX_HELPERS)
+class TestMonthlyNetIncome(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

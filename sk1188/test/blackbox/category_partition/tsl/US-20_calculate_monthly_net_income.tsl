@@ -1,0 +1,54 @@
+
+Test Case 1  		<error>
+   Tax band :  negative
+
+
+Test Case 2  		(Key = 2.1.)
+   Tax band         :  within personal allowance
+   Position in band :  lower edge
+
+
+Test Case 3  		(Key = 2.2.)
+   Tax band         :  within personal allowance
+   Position in band :  inside band
+
+
+Test Case 4  		(Key = 3.1.)
+   Tax band         :  basic rate
+   Position in band :  lower edge
+
+
+Test Case 5  		(Key = 3.2.)
+   Tax band         :  basic rate
+   Position in band :  inside band
+
+
+Test Case 6  		(Key = 4.1.)
+   Tax band         :  higher rate
+   Position in band :  lower edge
+
+
+Test Case 7  		(Key = 4.2.)
+   Tax band         :  higher rate
+   Position in band :  inside band
+
+
+Test Case 8  		(Key = 5.1.)
+   Tax band         :  allowance taper
+   Position in band :  lower edge
+
+
+Test Case 9  		(Key = 5.2.)
+   Tax band         :  allowance taper
+   Position in band :  inside band
+
+
+Test Case 10 		(Key = 6.1.)
+   Tax band         :  additional rate
+   Position in band :  lower edge
+
+
+Test Case 11 		(Key = 6.2.)
+   Tax band         :  additional rate
+   Position in band :  inside band
+

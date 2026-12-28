@@ -1,0 +1,14 @@
+# US-20 calculate_monthly_net_income(annual_gross)
+# As an underwriter, I want monthly take-home pay estimated from gross salary using UK tax bands, so that affordability uses real income.
+
+Parameters:
+    Tax band:
+        negative.                   [error]
+        within personal allowance.
+        basic rate.
+        higher rate.
+        allowance taper.
+        additional rate.
+    Position in band:
+        lower edge.
+        inside band.

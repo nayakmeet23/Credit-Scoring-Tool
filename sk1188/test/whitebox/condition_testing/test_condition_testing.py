@@ -65,5 +65,40 @@ class TestValidateAnnualIncomeConditions(unittest.TestCase):
     pass
 
 
+# US-20 calculate_monthly_net_income - 6 decision(s)
+#   D1: annual_gross < 0   [c1 = annual_gross < 0]
+#   D2: annual_gross > TAPER_THRESHOLD   [c1 = annual_gross > TAPER_THRESHOLD]
+#   D3: taxable <= BASIC_BAND   [c1 = taxable <= BASIC_BAND]
+#   D4: taxable <= ADDITIONAL_RATE_THRESHOLD   [c1 = taxable <= ADDITIONAL_RATE_THRESHOLD]
+#   D5: annual_gross <= NI_LOWER   [c1 = annual_gross <= NI_LOWER]
+#   D6: annual_gross <= NI_UPPER   [c1 = annual_gross <= NI_UPPER]
+@truth_table(calculate_monthly_net_income, "D1", [
+    ("T", (-1,), ValueError),
+    ("F", (0,), 0.0),
+])
+@truth_table(calculate_monthly_net_income, "D2", [
+    ("T", (100001,), 5713.15),
+    ("F", (0,), 0.0),
+])
+@truth_table(calculate_monthly_net_income, "D3", [
+    ("T", (0,), 0.0),
+    ("F", (50271,), 3309.55),
+])
+@truth_table(calculate_monthly_net_income, "D4", [
+    ("T", (50271,), 3309.55),
+    ("F", (125141,), 6509.26),
+])
+@truth_table(calculate_monthly_net_income, "D5", [
+    ("T", (0,), 0.0),
+    ("F", (12571,), 1047.56),
+])
+@truth_table(calculate_monthly_net_income, "D6", [
+    ("T", (12571,), 1047.56),
+    ("F", (50271,), 3309.55),
+])
+class TestCalculateMonthlyNetIncomeConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
