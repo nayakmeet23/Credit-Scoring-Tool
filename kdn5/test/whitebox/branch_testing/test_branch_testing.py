@@ -43,5 +43,19 @@ class TestCreditUtilisation(unittest.TestCase):
     pass
 
 
+# US-12: D1..D6 one decision per band
+@cases(score_credit_utilisation, [
+    ("d1T", (-1.0,), ValueError),
+    ("d2T", (0.01,), 100),
+    ("d2F_d3T", (0.2,), 80),
+    ("d3F_d4T", (0.4,), 60),
+    ("d4F_d5T", (0.6,), 30),
+    ("d5F_d6T", (0.8,), 10),
+    ("d6F", (1.2,), 0),
+])
+class TestScoreCreditUtilisation(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

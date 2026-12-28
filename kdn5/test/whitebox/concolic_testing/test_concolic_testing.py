@@ -56,5 +56,21 @@ class TestCreditUtilisation(unittest.TestCase):
         self.assertEqual(explore(self, calculate_credit_utilisation, steps), 5)
 
 
+class TestScoreCreditUtilisation(unittest.TestCase):
+    """US-12: 7 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((0.62,), 30, "u >= 0 & u > .10 & u > .30 & u > .50 & u <= .75", "negate u <= .75"),
+            Step((0.8,), 10, "... & u > .75 & u <= 1", "negate u <= 1"),
+            Step((1.4,), 0, "... & u > 1", "negate u > .50"),
+            Step((0.45,), 60, "... & u > .30 & u <= .50", "negate u > .30"),
+            Step((0.12,), 80, "... & u > .10 & u <= .30", "negate u > .10"),
+            Step((0.02,), 100, "u >= 0 & u <= .10", "negate u >= 0"),
+            Step((-0.02,), ValueError, "u < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, score_credit_utilisation, steps), 7)
+
+
 if __name__ == "__main__":
     unittest.main()

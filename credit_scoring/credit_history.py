@@ -65,7 +65,19 @@ class CreditHistoryScorer:
         <=10%: 100, <=30%: 80, <=50%: 60, <=75%: 30, <=100%: 10, over limit: 0.
         Raises ValueError for a negative ratio.
         """
-        raise NotImplementedError("US-12 not implemented yet")
+        if utilisation < 0:
+            raise ValueError("Utilisation cannot be negative")
+        if utilisation <= 0.10:
+            return 100
+        if utilisation <= 0.30:
+            return 80
+        if utilisation <= 0.50:
+            return 60
+        if utilisation <= 0.75:
+            return 30
+        if utilisation <= 1.00:
+            return 10
+        return 0
 
 
     @staticmethod

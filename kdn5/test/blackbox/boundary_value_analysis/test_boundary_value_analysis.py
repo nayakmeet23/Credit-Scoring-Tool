@@ -50,5 +50,24 @@ class TestCreditUtilisation(unittest.TestCase):
     pass
 
 
+# US-12 boundaries: 0, 0.10, 0.30, 0.50, 0.75, 1.00 (band edges are inclusive)
+@cases(score_credit_utilisation, [
+    ("minus_0_01", (-0.01,), ValueError),
+    ("u_0", (0.0,), 100),
+    ("u_0_10", (0.10,), 100),
+    ("u_0_11", (0.11,), 80),
+    ("u_0_30", (0.30,), 80),
+    ("u_0_31", (0.31,), 60),
+    ("u_0_50", (0.50,), 60),
+    ("u_0_51", (0.51,), 30),
+    ("u_0_75", (0.75,), 30),
+    ("u_0_76", (0.76,), 10),
+    ("u_1_00", (1.00,), 10),
+    ("u_1_01", (1.01,), 0),
+])
+class TestScoreCreditUtilisation(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

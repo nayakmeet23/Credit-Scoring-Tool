@@ -74,5 +74,40 @@ class TestCalculateCreditUtilisationConditions(unittest.TestCase):
     pass
 
 
+# US-12 score_credit_utilisation - 6 decision(s)
+#   D1: utilisation < 0   [c1 = utilisation < 0]
+#   D2: utilisation <= 0.10   [c1 = utilisation <= 0.10]
+#   D3: utilisation <= 0.30   [c1 = utilisation <= 0.30]
+#   D4: utilisation <= 0.50   [c1 = utilisation <= 0.50]
+#   D5: utilisation <= 0.75   [c1 = utilisation <= 0.75]
+#   D6: utilisation <= 1.00   [c1 = utilisation <= 1.00]
+@truth_table(score_credit_utilisation, "D1", [
+    ("T", (-1,), ValueError),
+    ("F", (0,), 100),
+])
+@truth_table(score_credit_utilisation, "D2", [
+    ("T", (0,), 100),
+    ("F", (1,), 10),
+])
+@truth_table(score_credit_utilisation, "D3", [
+    ("T", (0.3,), 80),
+    ("F", (1,), 10),
+])
+@truth_table(score_credit_utilisation, "D4", [
+    ("T", (0.5,), 60),
+    ("F", (1,), 10),
+])
+@truth_table(score_credit_utilisation, "D5", [
+    ("T", (0.7,), 30),
+    ("F", (1,), 10),
+])
+@truth_table(score_credit_utilisation, "D6", [
+    ("T", (1,), 10),
+    ("F", (2,), 0),
+])
+class TestScoreCreditUtilisationConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

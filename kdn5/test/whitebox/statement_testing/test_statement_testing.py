@@ -43,5 +43,19 @@ class TestCreditUtilisation(unittest.TestCase):
     pass
 
 
+# US-12: one statement per band - 7 cases
+@cases(score_credit_utilisation, [
+    ("s1_raise", (-0.5,), ValueError),
+    ("s2_100", (0.1,), 100),
+    ("s3_80", (0.3,), 80),
+    ("s4_60", (0.5,), 60),
+    ("s5_30", (0.75,), 30),
+    ("s6_10", (1.0,), 10),
+    ("s7_0", (5.0,), 0),
+])
+class TestScoreCreditUtilisation(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

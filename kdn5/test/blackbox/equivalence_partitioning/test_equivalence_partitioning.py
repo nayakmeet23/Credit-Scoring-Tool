@@ -53,5 +53,21 @@ class TestCreditUtilisation(unittest.TestCase):
     pass
 
 
+# US-12 score_credit_utilisation(utilisation)
+# EC1 0-10% | EC2 10-30% | EC3 30-50% | EC4 50-75% | EC5 75-100% | EC6 over 100%
+# EC7 negative (I)
+@cases(score_credit_utilisation, [
+    ("ec1_very_low", (0.05,), 100),
+    ("ec2_low", (0.2,), 80),
+    ("ec3_moderate", (0.4,), 60),
+    ("ec4_high", (0.6,), 30),
+    ("ec5_very_high", (0.9,), 10),
+    ("ec6_over_limit", (1.3,), 0),
+    ("ec7_negative", (-0.1,), ValueError),
+])
+class TestScoreCreditUtilisation(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
