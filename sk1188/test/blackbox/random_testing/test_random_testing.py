@@ -70,5 +70,26 @@ class TestMonthlyNetIncome(unittest.TestCase):
                 self.assertAlmostEqual(net, gross / 12.0, places=2)
 
 
+class TestEmploymentStability(unittest.TestCase):
+    """US-21: oracle = independent calculation + range 0-100."""
+
+    def test_random_jobs(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            job = rng.choice(list(EMPLOYMENT_BASE_POINTS) + ["UNKNOWN"])
+            months = rng.randint(-3, 80)
+            if months < 0 or job == "UNKNOWN":
+                with self.assertRaises(ValueError):
+                    score_employment_stability(job, months)
+                continue
+            points = EMPLOYMENT_BASE_POINTS[job]
+            if job != "RETIRED":
+                points += 30 if months >= 36 else 15 if months >= 12 else -15 if months < 3 else 0
+                points -= 10 if job == "SELF_EMPLOYED" and months < 24 else 0
+            result = score_employment_stability(job, months)
+            self.assertEqual(result, max(0, points))
+            self.assertTrue(0 <= result <= 100)
+
+
 if __name__ == "__main__":
     unittest.main()

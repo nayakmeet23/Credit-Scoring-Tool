@@ -1,0 +1,70 @@
+
+Test Case 1  		<error>
+   Employment type :  unknown
+
+
+Test Case 2  		<single>
+   Employment type :  CONTRACT
+
+
+Test Case 3  		<single>
+   Employment type :  TEMPORARY
+
+
+Test Case 4  		<single>
+   Employment type :  RETIRED
+
+
+Test Case 5  		<error>
+   Months in role :  negative
+
+
+Test Case 6  		(Key = 2.2.)
+   Employment type :  PERMANENT
+   Months in role  :  under 3
+
+
+Test Case 7  		(Key = 2.3.)
+   Employment type :  PERMANENT
+   Months in role  :  3 to 11
+
+
+Test Case 8  		(Key = 2.4.)
+   Employment type :  PERMANENT
+   Months in role  :  12 to 23
+
+
+Test Case 9  		(Key = 2.5.)
+   Employment type :  PERMANENT
+   Months in role  :  24 to 35
+
+
+Test Case 10 		(Key = 2.6.)
+   Employment type :  PERMANENT
+   Months in role  :  36 or more
+
+
+Test Case 11 		(Key = 3.2.)
+   Employment type :  SELF_EMPLOYED
+   Months in role  :  under 3
+
+
+Test Case 12 		(Key = 3.3.)
+   Employment type :  SELF_EMPLOYED
+   Months in role  :  3 to 11
+
+
+Test Case 13 		(Key = 3.4.)
+   Employment type :  SELF_EMPLOYED
+   Months in role  :  12 to 23
+
+
+Test Case 14 		(Key = 3.5.)
+   Employment type :  SELF_EMPLOYED
+   Months in role  :  24 to 35
+
+
+Test Case 15 		(Key = 3.6.)
+   Employment type :  SELF_EMPLOYED
+   Months in role  :  36 or more
+
