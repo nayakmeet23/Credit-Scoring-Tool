@@ -92,5 +92,37 @@ class TestRiskBand(unittest.TestCase):
     pass
 
 
+# US-30 determine_interest_rate(b, m, t)
+RATE_HELPERS = {"BASE": BASE_RATES}
+R_START = [("b == 'VERY_POOR'", False), ("b not in BASE", False), ("m < 1000", False),
+           ("m > 50000", False), ("t < 12", False), ("t > 84", False)]
+RATE_PATHS = [
+    P("P1", [("b == 'VERY_POOR'", True)], {"b": "VERY_POOR", "m": 5000, "t": 24}, None),
+    P("P2", R_START[:1] + [("b not in BASE", True)], {"b": "BEST", "m": 5000, "t": 24}, ValueError),
+    P("P3", R_START[:2] + [("m < 1000", True)], {"b": "GOOD", "m": 999, "t": 24}, ValueError),
+    P("P4", R_START[:3] + [("m > 50000", True)], {"b": "GOOD", "m": 50001, "t": 24}, ValueError),
+    P("P5", R_START[:4] + [("t < 12", True)], {"b": "GOOD", "m": 5000, "t": 11}, ValueError),
+    P("P6", R_START[:5] + [("t > 84", True)], {"b": "GOOD", "m": 5000, "t": 85}, ValueError),
+]
+_amount_groups = [([("m < 5000", True)], 4000, "+ 2.0"),
+                  ([("m < 5000", False), ("m >= 25000", True)], 30000, "- 0.5"),
+                  ([("m < 5000", False), ("m >= 25000", False)], 10000, "")]
+_rates = {(4000, 24): 10.9, (4000, 72): 11.9, (30000, 24): 8.4, (30000, 72): 9.4,
+          (10000, 24): 8.9, (10000, 72): 9.9}
+_number = 7
+for _conds, _amount, _adj in _amount_groups:
+    for _long in (True, False):
+        _term = 72 if _long else 24
+        RATE_PATHS.append(P("P{}".format(_number), R_START + _conds + [("t > 60", _long)],
+                            {"b": "GOOD", "m": _amount, "t": _term}, _rates[(_amount, _term)],
+                            symbolic_output="BASE[b] {}{}".format(_adj, " + 1.0" if _long else "")))
+        _number += 1
+
+
+@symbolic_cases(determine_interest_rate, RATE_PATHS, ["b", "m", "t"], RATE_HELPERS)
+class TestInterestRate(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -44,5 +44,19 @@ class TestRiskBand(unittest.TestCase):
     pass
 
 
+# US-30: S1 None | S2 raise band | S3 raise amount | S4 raise term | S5 +2.0 | S6 -0.5
+#        S7 +1.0 + return
+@cases(determine_interest_rate, [
+    ("s1_very_poor", ("VERY_POOR", 0, 0), None),
+    ("s2_band", ("X", 5000, 24), ValueError),
+    ("s3_amount", ("GOOD", 1, 24), ValueError),
+    ("s4_term", ("GOOD", 5000, 1), ValueError),
+    ("s5_s7_small_long", ("GOOD", 2000, 72), 11.9),
+    ("s6_large", ("GOOD", 30000, 24), 8.4),
+])
+class TestInterestRate(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

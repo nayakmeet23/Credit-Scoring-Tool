@@ -56,5 +56,27 @@ class TestRiskBand(unittest.TestCase):
     pass
 
 
+# US-30 boundaries: amount 999/1,000, 4,999/5,000, 24,999/25,000, 50,000/50,001;
+# term 11/12, 60/61, 84/85
+@cases(determine_interest_rate, [
+    ("amount_999", ("GOOD", 999, 36), ValueError),
+    ("amount_1000", ("GOOD", 1000, 36), 10.9),
+    ("amount_4999", ("GOOD", 4999, 36), 10.9),
+    ("amount_5000", ("GOOD", 5000, 36), 8.9),
+    ("amount_24999", ("GOOD", 24999, 36), 8.9),
+    ("amount_25000", ("GOOD", 25000, 36), 8.4),
+    ("amount_50000", ("GOOD", 50000, 36), 8.4),
+    ("amount_50001", ("GOOD", 50001, 36), ValueError),
+    ("term_11", ("GOOD", 10000, 11), ValueError),
+    ("term_12", ("GOOD", 10000, 12), 8.9),
+    ("term_60", ("GOOD", 10000, 60), 8.9),
+    ("term_61", ("GOOD", 10000, 61), 9.9),
+    ("term_84", ("GOOD", 10000, 84), 9.9),
+    ("term_85", ("GOOD", 10000, 85), ValueError),
+])
+class TestInterestRate(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

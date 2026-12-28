@@ -1,0 +1,96 @@
+
+Test Case 1  		<error>
+   Risk band :  unknown
+
+
+Test Case 2  		<single>
+   Risk band :  GOOD
+
+
+Test Case 3  		<single>
+   Risk band :  FAIR
+
+
+Test Case 4  		<single>
+   Risk band :  VERY_POOR
+
+
+Test Case 5  		<error>
+   Loan amount :  outside 1000 to 50000
+
+
+Test Case 6  		<error>
+   Term :  outside 12 to 84 months
+
+
+Test Case 7  		(Key = 2.2.2.)
+   Risk band   :  EXCELLENT
+   Loan amount :  under 5000
+   Term        :  up to 60 months
+
+
+Test Case 8  		(Key = 2.2.3.)
+   Risk band   :  EXCELLENT
+   Loan amount :  under 5000
+   Term        :  over 60 months
+
+
+Test Case 9  		(Key = 2.3.2.)
+   Risk band   :  EXCELLENT
+   Loan amount :  5000 to 24999
+   Term        :  up to 60 months
+
+
+Test Case 10 		(Key = 2.3.3.)
+   Risk band   :  EXCELLENT
+   Loan amount :  5000 to 24999
+   Term        :  over 60 months
+
+
+Test Case 11 		(Key = 2.4.2.)
+   Risk band   :  EXCELLENT
+   Loan amount :  25000 or more
+   Term        :  up to 60 months
+
+
+Test Case 12 		(Key = 2.4.3.)
+   Risk band   :  EXCELLENT
+   Loan amount :  25000 or more
+   Term        :  over 60 months
+
+
+Test Case 13 		(Key = 3.2.2.)
+   Risk band   :  POOR
+   Loan amount :  under 5000
+   Term        :  up to 60 months
+
+
+Test Case 14 		(Key = 3.2.3.)
+   Risk band   :  POOR
+   Loan amount :  under 5000
+   Term        :  over 60 months
+
+
+Test Case 15 		(Key = 3.3.2.)
+   Risk band   :  POOR
+   Loan amount :  5000 to 24999
+   Term        :  up to 60 months
+
+
+Test Case 16 		(Key = 3.3.3.)
+   Risk band   :  POOR
+   Loan amount :  5000 to 24999
+   Term        :  over 60 months
+
+
+Test Case 17 		(Key = 3.4.2.)
+   Risk band   :  POOR
+   Loan amount :  25000 or more
+   Term        :  up to 60 months
+
+
+Test Case 18 		(Key = 3.4.3.)
+   Risk band   :  POOR
+   Loan amount :  25000 or more
+   Term        :  over 60 months
+

@@ -76,7 +76,22 @@ class LendingDecisionEngine:
         Raises ValueError for an unknown band, an amount outside 1,000-50,000 or
         a term outside 12-84 months.
         """
-        raise NotImplementedError("US-30 not implemented yet")
+        if risk_band == "VERY_POOR":
+            return None
+        if risk_band not in BASE_RATES:
+            raise ValueError("Unknown risk band: " + str(risk_band))
+        if loan_amount < MIN_LOAN or loan_amount > MAX_LOAN:
+            raise ValueError("Loan amount must be between 1,000 and 50,000")
+        if term_months < MIN_TERM_MONTHS or term_months > MAX_TERM_MONTHS:
+            raise ValueError("Term must be between 12 and 84 months")
+        rate = BASE_RATES[risk_band]
+        if loan_amount < 5000:
+            rate += 2.0
+        elif loan_amount >= 25000:
+            rate -= 0.5
+        if term_months > 60:
+            rate += 1.0
+        return round(rate, 1)
 
 
     @staticmethod

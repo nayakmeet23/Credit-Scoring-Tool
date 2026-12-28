@@ -54,5 +54,25 @@ class TestRiskBand(unittest.TestCase):
     pass
 
 
+# US-30 determine_interest_rate(band, amount, term)
+# band: EC1 offered band | EC2 VERY_POOR (no offer) | EC3 unknown (I)
+# amount: EC4 1,000-4,999 (+2.0) | EC5 5,000-24,999 | EC6 25,000-50,000 (-0.5) | EC7 outside (I)
+# term: EC8 12-60 | EC9 61-84 (+1.0) | EC10 outside (I)
+@cases(determine_interest_rate, [
+    ("ec1_ec5_ec8_standard", ("EXCELLENT", 10000, 48), 5.9),
+    ("ec1_ec4_ec8_small_loan", ("GOOD", 3000, 36), 10.9),
+    ("ec1_ec6_ec9_large_long", ("FAIR", 30000, 72), 14.4),
+    ("ec1_ec5_ec8_poor", ("POOR", 6000, 60), 21.9),
+    ("ec2_very_poor", ("VERY_POOR", 6000, 60), None),
+    ("ec3_unknown_band", ("AMAZING", 6000, 60), ValueError),
+    ("ec7_amount_too_small", ("GOOD", 500, 36), ValueError),
+    ("ec7_amount_too_large", ("GOOD", 60000, 36), ValueError),
+    ("ec10_term_too_short", ("GOOD", 6000, 6), ValueError),
+    ("ec10_term_too_long", ("GOOD", 6000, 120), ValueError),
+])
+class TestInterestRate(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
