@@ -1,0 +1,21 @@
+# US-02 normalise_uk_postcode(postcode)
+# As a loan officer, I want UK postcodes validated and stored in a standard format, so that addresses can be matched reliably.
+
+Parameters:
+    Presence:
+        empty.                      [error]
+        given.
+    Letter case:
+        lower case.
+        upper case.
+    Spacing:
+        with one space.
+        without space.
+        extra spaces.               [single]
+    Format:
+        outward 2 characters.
+        outward 3 characters.
+        outward 4 characters.
+        inward code malformed.      [error]
+        too short.                  [error]
+        too long.                   [error]

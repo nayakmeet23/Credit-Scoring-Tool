@@ -73,7 +73,18 @@ class ApplicantManager:
 
         Raises ValueError if the postcode is missing or malformed.
         """
-        raise NotImplementedError("US-02 not implemented yet")
+        if postcode is None:
+            raise ValueError("Postcode is required")
+        compact = postcode.replace(" ", "").upper()
+        if len(compact) < 5 or len(compact) > 7:
+            raise ValueError("Postcode must contain 5 to 7 characters")
+        outward = compact[:-3]
+        inward = compact[-3:]
+        if not outward[0].isalpha() or not outward.isalnum():
+            raise ValueError("Invalid outward code")
+        if not inward[0].isdigit() or not inward[1:].isalpha():
+            raise ValueError("Invalid inward code")
+        return outward + " " + inward
 
 
     @staticmethod

@@ -76,5 +76,29 @@ class TestValidateApplicantAgeFrames(unittest.TestCase):
     pass
 
 
+# US-02 normalise_uk_postcode - 17 frames from tsl/US-02_normalise_uk_postcode.tsl
+@tsl_frames(normalise_uk_postcode, os.path.join(TSL, "US-02_normalise_uk_postcode.tsl"), [
+    (1, ("",), ValueError),
+    (2, ('  LE4   6PZ ',), 'LE4 6PZ'),
+    (3, ('LE4 PZ6',), ValueError),
+    (4, ('A1 1',), ValueError),
+    (5, ('LE44 6PZZ',), ValueError),
+    (6, ('m1 1ae',), 'M1 1AE'),
+    (7, ('le4 6pz',), 'LE4 6PZ'),
+    (8, ('sw1a 1aa',), 'SW1A 1AA'),
+    (9, ('m11ae',), 'M1 1AE'),
+    (10, ('le46pz',), 'LE4 6PZ'),
+    (11, ('sw1a1aa',), 'SW1A 1AA'),
+    (12, ('M1 1AE',), 'M1 1AE'),
+    (13, ('LE4 6PZ',), 'LE4 6PZ'),
+    (14, ('SW1A 1AA',), 'SW1A 1AA'),
+    (15, ('M11AE',), 'M1 1AE'),
+    (16, ('LE46PZ',), 'LE4 6PZ'),
+    (17, ('SW1A1AA',), 'SW1A 1AA'),
+])
+class TestNormaliseUkPostcodeFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

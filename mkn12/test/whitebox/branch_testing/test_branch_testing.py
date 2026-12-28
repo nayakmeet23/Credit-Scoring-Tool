@@ -36,5 +36,17 @@ class TestValidateApplicantAge(unittest.TestCase):
     pass
 
 
+# US-02: D1 None | D2 length | D3 outward | D4 inward
+@cases(normalise_uk_postcode, [
+    ("d1T", (None,), ValueError),
+    ("d1F_d2T", ("ABCDEFGHI",), ValueError),
+    ("d1F_d2F_d3T", ("9A1 1AA",), ValueError),
+    ("d1F_d2F_d3F_d4T", ("A1 AAA",), ValueError),
+    ("d1F_d2F_d3F_d4F", ("a1 1aa",), "A1 1AA"),
+])
+class TestNormaliseUkPostcode(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

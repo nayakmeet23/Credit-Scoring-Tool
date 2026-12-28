@@ -52,5 +52,22 @@ class TestValidateApplicantAge(unittest.TestCase):
         self.assertEqual(explore(self, validate_applicant_age, steps), 6)
 
 
+class TestNormaliseUkPostcode(unittest.TestCase):
+    """US-02: 8 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step(("LE1 7RH",), "LE1 7RH", "all checks pass", "negate inward[1:] letters"),
+            Step(("LE1 7R1",), ValueError, "... & !inward[1:].isalpha()", "negate inward[0] digit"),
+            Step(("LE1 ARH",), ValueError, "... & !inward[0].isdigit()", "negate outward.isalnum()"),
+            Step(("L-1 7RH",), ValueError, "... & !outward.isalnum()", "negate outward[0].isalpha()"),
+            Step(("1E1 7RH",), ValueError, "... & !outward[0].isalpha()", "negate len > 7"),
+            Step(("LE11 7RHXX",), ValueError, "!None & !(len<5) & (len>7)", "negate len < 5"),
+            Step(("LE1",), ValueError, "!None & (len<5)", "negate postcode is None"),
+            Step((None,), ValueError, "postcode is None", "nothing left to negate"),
+        ]
+        self.assertEqual(explore(self, normalise_uk_postcode, steps), 8)
+
+
 if __name__ == "__main__":
     unittest.main()

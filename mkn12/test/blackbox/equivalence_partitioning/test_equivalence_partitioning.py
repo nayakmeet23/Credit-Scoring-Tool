@@ -41,5 +41,25 @@ class TestValidateApplicantAge(unittest.TestCase):
     pass
 
 
+# US-02 normalise_uk_postcode(postcode)
+# EC1 valid with space | EC2 valid, no space, lower case | EC3 None
+# EC4 under 5 chars | EC5 over 7 chars | EC6 outward starts with a digit
+# EC7 outward has a symbol | EC8 inward does not start with a digit
+# EC9 inward letters are not letters
+@cases(normalise_uk_postcode, [
+    ("ec1_valid_with_space", ("LE1 7RH",), "LE1 7RH"),
+    ("ec2_valid_lower_no_space", ("sw1a1aa",), "SW1A 1AA"),
+    ("ec3_none", (None,), ValueError),
+    ("ec4_too_short", ("LE1",), ValueError),
+    ("ec5_too_long", ("LE11 7RHX",), ValueError),
+    ("ec6_outward_starts_with_digit", ("1E1 7RH",), ValueError),
+    ("ec7_outward_has_symbol", ("L-1 7RH",), ValueError),
+    ("ec8_inward_starts_with_letter", ("LE1 ARH",), ValueError),
+    ("ec9_inward_ends_with_digit", ("LE1 77H",), ValueError),
+])
+class TestNormaliseUkPostcode(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

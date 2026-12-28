@@ -52,5 +52,33 @@ class TestValidateApplicantAge(unittest.TestCase):
             self.assertEqual(validate_applicant_age(age, term), expected, (age, term))
 
 
+class TestNormaliseUkPostcode(unittest.TestCase):
+    """US-02: oracle = properties of a normalised postcode."""
+
+    def test_random_strings(self):
+        rng = random.Random(SEED)
+        alphabet = string.ascii_letters + string.digits + " -#"
+        for _ in range(RUNS):
+            raw = random_text(rng, alphabet, 0, 10)
+            try:
+                result = normalise_uk_postcode(raw)
+            except ValueError:
+                continue
+            compact = raw.replace(" ", "").upper()
+            self.assertEqual(result, result.upper())
+            self.assertEqual(result[-4], " ")
+            self.assertEqual(result.replace(" ", ""), compact)
+            self.assertTrue(result[-3].isdigit() and result[-2:].isalpha())
+
+    def test_random_valid_postcodes_are_accepted(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            outward = rng.choice(string.ascii_uppercase) + random_text(
+                rng, string.ascii_uppercase + string.digits, 1, 3)
+            inward = rng.choice(string.digits) + random_text(rng, string.ascii_uppercase, 2, 2)
+            self.assertEqual(normalise_uk_postcode((outward + inward).lower()),
+                             outward + " " + inward)
+
+
 if __name__ == "__main__":
     unittest.main()
