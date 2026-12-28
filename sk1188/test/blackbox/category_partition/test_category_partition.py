@@ -58,5 +58,23 @@ class TestValidateAnnualIncomeFrames(unittest.TestCase):
     pass
 
 
+# US-20 calculate_monthly_net_income - 11 frames from tsl/US-20_calculate_monthly_net_income.tsl
+@tsl_frames(calculate_monthly_net_income, os.path.join(TSL, "US-20_calculate_monthly_net_income.tsl"), [
+    (1, (-1,), ValueError),
+    (2, (0,), 0.0),
+    (3, (10000,), 833.33),
+    (4, (12571,), 1047.56),
+    (5, (30000,), 2093.3),
+    (6, (50271,), 3309.55),
+    (7, (80000,), 4746.45),
+    (8, (100001,), 5713.15),
+    (9, (110000,), 6029.78),
+    (10, (125141,), 6509.26),
+    (11, (150000,), 7607.2),
+])
+class TestCalculateMonthlyNetIncomeFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -74,7 +74,26 @@ class AffordabilityCalculator:
 
         Raises ValueError for a negative salary.
         """
-        raise NotImplementedError("US-20 not implemented yet")
+        if annual_gross < 0:
+            raise ValueError("Salary cannot be negative")
+        allowance = PERSONAL_ALLOWANCE
+        if annual_gross > TAPER_THRESHOLD:
+            allowance = max(0, PERSONAL_ALLOWANCE - (annual_gross - TAPER_THRESHOLD) / 2)
+        taxable = max(0, annual_gross - allowance)
+        if taxable <= BASIC_BAND:
+            tax = 0.20 * taxable
+        elif taxable <= ADDITIONAL_RATE_THRESHOLD:
+            tax = 0.20 * BASIC_BAND + 0.40 * (taxable - BASIC_BAND)
+        else:
+            tax = (0.20 * BASIC_BAND + 0.40 * (ADDITIONAL_RATE_THRESHOLD - BASIC_BAND)
+                   + 0.45 * (taxable - ADDITIONAL_RATE_THRESHOLD))
+        if annual_gross <= NI_LOWER:
+            national_insurance = 0
+        elif annual_gross <= NI_UPPER:
+            national_insurance = 0.08 * (annual_gross - NI_LOWER)
+        else:
+            national_insurance = 0.08 * (NI_UPPER - NI_LOWER) + 0.02 * (annual_gross - NI_UPPER)
+        return round((annual_gross - tax - national_insurance) / 12, 2)
 
 
     @staticmethod

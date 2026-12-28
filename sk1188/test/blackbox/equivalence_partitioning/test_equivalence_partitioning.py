@@ -44,5 +44,20 @@ class TestValidateAnnualIncome(unittest.TestCase):
     pass
 
 
+# US-20 calculate_monthly_net_income(annual_gross)
+# EC1 below personal allowance | EC2 basic-rate taxpayer | EC3 higher-rate, no taper
+# EC4 higher-rate with allowance taper (100k-125,140) | EC5 additional rate | EC6 negative (I)
+@cases(calculate_monthly_net_income, [
+    ("ec1_below_allowance", (10000,), 833.33),
+    ("ec2_basic_rate", (30000,), 2093.3),
+    ("ec3_higher_rate", (60000,), 3779.78),
+    ("ec4_tapered_allowance", (110000,), 6029.78),
+    ("ec5_additional_rate", (150000,), 7607.2),
+    ("ec6_negative", (-100,), ValueError),
+])
+class TestMonthlyNetIncome(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

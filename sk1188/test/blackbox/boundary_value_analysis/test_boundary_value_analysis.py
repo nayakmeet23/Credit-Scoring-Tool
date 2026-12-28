@@ -39,5 +39,22 @@ class TestValidateAnnualIncome(unittest.TestCase):
     pass
 
 
+# US-20 boundaries of the tax and NI bands
+@cases(calculate_monthly_net_income, [
+    ("gross_minus_1", (-1,), ValueError),
+    ("gross_0", (0,), 0.0),
+    ("gross_12570", (12570,), 1047.5),
+    ("gross_12571", (12571,), 1047.56),
+    ("gross_50270", (50270,), 3309.5),
+    ("gross_50271", (50271,), 3309.55),
+    ("gross_100000", (100000,), 5713.12),
+    ("gross_100001", (100001,), 5713.15),
+    ("gross_125140", (125140,), 6509.22),
+    ("gross_125141", (125141,), 6509.26),
+])
+class TestMonthlyNetIncome(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
