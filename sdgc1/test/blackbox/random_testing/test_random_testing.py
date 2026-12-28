@@ -61,5 +61,24 @@ class TestRiskBand(unittest.TestCase):
             self.assertGreaterEqual(BAND_ORDER.index(higher), BAND_ORDER.index(band))
 
 
+class TestInterestRate(unittest.TestCase):
+    """US-30: oracle = rate within base - 0.5 and base + 3.0; None only for VERY_POOR."""
+
+    def test_random_loans(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            band = rng.choice(BAND_ORDER + ["UNKNOWN"])
+            amount, term = rng.randint(0, 60000), rng.randint(0, 100)
+            if band == "VERY_POOR":
+                self.assertIsNone(determine_interest_rate(band, amount, term))
+                continue
+            if band == "UNKNOWN" or not 1000 <= amount <= 50000 or not 12 <= term <= 84:
+                with self.assertRaises(ValueError):
+                    determine_interest_rate(band, amount, term)
+                continue
+            rate = determine_interest_rate(band, amount, term)
+            self.assertTrue(BASE_RATES[band] - 0.5 <= rate <= BASE_RATES[band] + 3.0)
+
+
 if __name__ == "__main__":
     unittest.main()

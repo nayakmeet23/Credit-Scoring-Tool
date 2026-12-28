@@ -1,0 +1,20 @@
+# US-30 determine_interest_rate(risk_band, loan_amount, term_months)
+# As a pricing manager, I want the interest rate set from risk band, amount and term, so that pricing reflects risk.
+
+Parameters:
+    Risk band:
+        unknown.                    [error]
+        EXCELLENT.
+        POOR.
+        GOOD.                       [single]
+        FAIR.                       [single]
+        VERY_POOR.                  [single]
+    Loan amount:
+        outside 1000 to 50000.      [error]
+        under 5000.
+        5000 to 24999.
+        25000 or more.
+    Term:
+        outside 12 to 84 months.    [error]
+        up to 60 months.
+        over 60 months.

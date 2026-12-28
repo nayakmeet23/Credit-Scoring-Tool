@@ -61,5 +61,26 @@ class TestRiskBand(unittest.TestCase):
         self.assertEqual(explore(self, assign_risk_band, steps), 7)
 
 
+class TestInterestRate(unittest.TestCase):
+    """US-30: 12 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step(("GOOD", 12000, 36), 8.9, "valid & m >= 5000 & m < 25000 & t <= 60", "negate t <= 60"),
+            Step(("GOOD", 12000, 72), 9.9, "... & m < 25000 & t > 60", "negate m < 25000"),
+            Step(("GOOD", 32000, 72), 9.4, "... & m >= 25000 & t > 60", "negate t > 60"),
+            Step(("GOOD", 32000, 36), 8.4, "... & m >= 25000 & t <= 60", "negate m >= 5000"),
+            Step(("GOOD", 3000, 36), 10.9, "... & m < 5000 & t <= 60", "negate t <= 60"),
+            Step(("GOOD", 3000, 72), 11.9, "... & m < 5000 & t > 60", "negate t <= 84"),
+            Step(("GOOD", 3000, 90), ValueError, "b, m ok & t >= 12 & t > 84", "negate t >= 12"),
+            Step(("GOOD", 3000, 6), ValueError, "b, m ok & t < 12", "negate m <= 50000"),
+            Step(("GOOD", 60000, 6), ValueError, "b ok & m >= 1000 & m > 50000", "negate m >= 1000"),
+            Step(("GOOD", 600, 6), ValueError, "b ok & m < 1000", "negate b in BASE"),
+            Step(("MEGA", 600, 6), ValueError, "b not VERY_POOR & b unknown", "negate b != VERY_POOR"),
+            Step(("VERY_POOR", 600, 6), None, "b == VERY_POOR", "nothing left"),
+        ]
+        self.assertEqual(explore(self, determine_interest_rate, steps), 12)
+
+
 if __name__ == "__main__":
     unittest.main()

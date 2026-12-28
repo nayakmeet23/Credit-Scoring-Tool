@@ -74,5 +74,30 @@ class TestAssignRiskBandFrames(unittest.TestCase):
     pass
 
 
+# US-30 determine_interest_rate - 18 frames from tsl/US-30_determine_interest_rate.tsl
+@tsl_frames(determine_interest_rate, os.path.join(TSL, "US-30_determine_interest_rate.tsl"), [
+    (1, ('BEST', 10000, 36), ValueError),
+    (2, ('GOOD', 10000, 36), 8.9),
+    (3, ('FAIR', 10000, 36), 13.9),
+    (4, ('VERY_POOR', 10000, 36), None),
+    (5, ('GOOD', 999, 36), ValueError),
+    (6, ('GOOD', 10000, 85), ValueError),
+    (7, ('EXCELLENT', 2000, 36), 7.9),
+    (8, ('EXCELLENT', 2000, 72), 8.9),
+    (9, ('EXCELLENT', 10000, 36), 5.9),
+    (10, ('EXCELLENT', 10000, 72), 6.9),
+    (11, ('EXCELLENT', 30000, 36), 5.4),
+    (12, ('EXCELLENT', 30000, 72), 6.4),
+    (13, ('POOR', 2000, 36), 23.9),
+    (14, ('POOR', 2000, 72), 24.9),
+    (15, ('POOR', 10000, 36), 21.9),
+    (16, ('POOR', 10000, 72), 22.9),
+    (17, ('POOR', 30000, 36), 21.4),
+    (18, ('POOR', 30000, 72), 22.4),
+])
+class TestDetermineInterestRateFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

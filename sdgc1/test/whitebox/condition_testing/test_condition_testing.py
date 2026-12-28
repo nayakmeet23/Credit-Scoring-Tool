@@ -79,5 +79,51 @@ class TestAssignRiskBandConditions(unittest.TestCase):
     pass
 
 
+# US-30 determine_interest_rate - 7 decision(s)
+#   D1: risk_band == "VERY_POOR"   [c1 = risk_band == "VERY_POOR"]
+#   D2: risk_band not in BASE_RATES   [c1 = risk_band not in BASE_RATES]
+#   D3: loan_amount < MIN_LOAN or loan_amount > MAX_LOAN   [c1 = loan_amount < MIN_LOAN, c2 = loan_amount > MAX_LOAN]
+#   D4: term_months < MIN_TERM_MONTHS or term_months > MAX_TERM_MONTHS   [c1 = term_months < MIN_TERM_MONTHS, c2 = term_months > MAX_TERM_MONTHS]
+#   D5: loan_amount < 5000   [c1 = loan_amount < 5000]
+#   D6: loan_amount >= 25000   [c1 = loan_amount >= 25000]
+#   D7: term_months > 60   [c1 = term_months > 60]
+@truth_table(determine_interest_rate, "D1", [
+    ("T", ('VERY_POOR', 1, 1), None),
+    ("F", ('X', 5000, 24), ValueError),
+])
+@truth_table(determine_interest_rate, "D2", [
+    ("T", ('X', 5000, 24), ValueError),
+    ("F", ('GOOD', 1, 24), ValueError),
+])
+@truth_table(determine_interest_rate, "D3", [
+    ("TF", ('GOOD', 1, 24), ValueError),
+    ("FT", ('GOOD', 51782, 2), ValueError),
+    ("FF", ('GOOD', 6000, 6), ValueError),
+], infeasible={
+    "TT": "the two conditions contradict: loan_amount < 1000 and loan_amount > 50000 cannot both be true",
+})
+@truth_table(determine_interest_rate, "D4", [
+    ("TF", ('GOOD', 6000, 6), ValueError),
+    ("FT", ('FAIR', 9103, 85), ValueError),
+    ("FF", ('GOOD', 1000, 36), 10.9),
+], infeasible={
+    "TT": "the two conditions contradict: term_months < 12 and term_months > 84 cannot both be true",
+})
+@truth_table(determine_interest_rate, "D5", [
+    ("T", ('GOOD', 1000, 36), 10.9),
+    ("F", ('GOOD', 5000, 36), 8.9),
+])
+@truth_table(determine_interest_rate, "D6", [
+    ("T", ('GOOD', 25000, 36), 8.4),
+    ("F", ('GOOD', 5000, 36), 8.9),
+])
+@truth_table(determine_interest_rate, "D7", [
+    ("T", ('FAIR', 4000, 72), 16.9),
+    ("F", ('GOOD', 1000, 36), 10.9),
+])
+class TestDetermineInterestRateConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

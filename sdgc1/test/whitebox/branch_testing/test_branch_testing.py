@@ -46,5 +46,19 @@ class TestRiskBand(unittest.TestCase):
     pass
 
 
+# US-30: D1 VERY_POOR | D2 unknown | D3 amount | D4 term | D5 < 5,000 | D6 >= 25,000 | D7 > 60
+@cases(determine_interest_rate, [
+    ("d1T", ("VERY_POOR", 5000, 24), None),
+    ("d1F_d2T", ("??", 5000, 24), ValueError),
+    ("d2F_d3T", ("FAIR", 50001, 24), ValueError),
+    ("d3F_d4T", ("FAIR", 5000, 99), ValueError),
+    ("d5T_d7F", ("FAIR", 2500, 24), 15.9),
+    ("d5F_d6T_d7T", ("FAIR", 26000, 70), 14.4),
+    ("d5F_d6F_d7F", ("FAIR", 10000, 24), 13.9),
+])
+class TestInterestRate(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
