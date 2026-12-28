@@ -54,5 +54,37 @@ class TestValidateApplicantAgeConditions(unittest.TestCase):
     pass
 
 
+# US-02 normalise_uk_postcode - 4 decision(s)
+#   D1: postcode is None   [c1 = postcode is None]
+#   D2: len(compact) < 5 or len(compact) > 7   [c1 = len(compact) < 5, c2 = len(compact) > 7]
+#   D3: not outward[0].isalpha() or not outward.isalnum()   [c1 = not outward[0].isalpha(), c2 = not outward.isalnum()]
+#   D4: not inward[0].isdigit() or not inward[1:].isalpha()   [c1 = not inward[0].isdigit(), c2 = not inward[1:].isalpha()]
+@truth_table(normalise_uk_postcode, "D1", [
+    ("T", (None,), ValueError),
+    ("F", ('',), ValueError),
+])
+@truth_table(normalise_uk_postcode, "D2", [
+    ("TF", ('',), ValueError),
+    ("FT", ('SW1AA1AA',), ValueError),
+    ("FF", ('A11AA',), 'A1 1AA'),
+], infeasible={
+    "TT": "the two conditions contradict: len(compact) < 5 and len(compact) > 7 cannot both be true",
+})
+@truth_table(normalise_uk_postcode, "D3", [
+    ("TT", ('#KTpO',), ValueError),
+    ("TF", ('12345',), ValueError),
+    ("FT", ('C#mrd',), ValueError),
+    ("FF", ('A11AA',), 'A1 1AA'),
+])
+@truth_table(normalise_uk_postcode, "D4", [
+    ("TT", ('loRv0',), ValueError),
+    ("TF", ('ANOKa',), ValueError),
+    ("FT", ('KM11p',), ValueError),
+    ("FF", ('A11AA',), 'A1 1AA'),
+])
+class TestNormaliseUkPostcodeConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

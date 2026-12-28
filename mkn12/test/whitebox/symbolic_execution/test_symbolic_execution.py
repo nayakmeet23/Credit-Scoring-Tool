@@ -59,5 +59,39 @@ class TestValidateApplicantAge(unittest.TestCase):
     pass
 
 
+# --------------------------------------------------------------------------
+# US-02 normalise_uk_postcode(postcode)
+# compact = postcode without spaces, upper-case; outward = compact[:-3]
+# --------------------------------------------------------------------------
+POSTCODE_HELPERS = {
+    "compact": lambda p: p.replace(" ", "").upper(),
+    "outward": lambda p: p.replace(" ", "").upper()[:-3],
+    "inward": lambda p: p.replace(" ", "").upper()[-3:],
+}
+NONE = "postcode is None"
+SHORT, LONG = "len(compact(postcode)) < 5", "len(compact(postcode)) > 7"
+FIRST, ALNUM = "not outward(postcode)[0].isalpha()", "not outward(postcode).isalnum()"
+DIGIT, LETTERS = "not inward(postcode)[0].isdigit()", "not inward(postcode)[1:].isalpha()"
+OK_SO_FAR = [(NONE, False), (SHORT, False), (LONG, False)]
+POSTCODE_PATHS = [
+    P("P1", [(NONE, True)], {"postcode": None}, ValueError),
+    P("P2", [(NONE, False), (SHORT, True)], {"postcode": "LE1"}, ValueError),
+    P("P3", [(NONE, False), (SHORT, False), (LONG, True)], {"postcode": "LE11 7RHX"}, ValueError),
+    P("P4", OK_SO_FAR + [(FIRST, True)], {"postcode": "1E1 7RH"}, ValueError),
+    P("P5", OK_SO_FAR + [(FIRST, False), (ALNUM, True)], {"postcode": "L-1 7RH"}, ValueError),
+    P("P6", OK_SO_FAR + [(FIRST, False), (ALNUM, False), (DIGIT, True)],
+      {"postcode": "LE1 ARH"}, ValueError),
+    P("P7", OK_SO_FAR + [(FIRST, False), (ALNUM, False), (DIGIT, False), (LETTERS, True)],
+      {"postcode": "LE1 77H"}, ValueError),
+    P("P8", OK_SO_FAR + [(FIRST, False), (ALNUM, False), (DIGIT, False), (LETTERS, False)],
+      {"postcode": "le1 7rh"}, "LE1 7RH", symbolic_output="outward + ' ' + inward"),
+]
+
+
+@symbolic_cases(normalise_uk_postcode, POSTCODE_PATHS, ["postcode"], POSTCODE_HELPERS)
+class TestNormaliseUkPostcode(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -45,5 +45,17 @@ class TestValidateApplicantAge(unittest.TestCase):
     pass
 
 
+# US-02 boundaries: compact length 5 and 7
+@cases(normalise_uk_postcode, [
+    ("length_4", ("A1AA",), ValueError),
+    ("length_5", ("A11AA",), "A1 1AA"),
+    ("length_6", ("LE17RH",), "LE1 7RH"),
+    ("length_7", ("SW1A1AA",), "SW1A 1AA"),
+    ("length_8", ("SW1AA1AA",), ValueError),
+])
+class TestNormaliseUkPostcode(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
