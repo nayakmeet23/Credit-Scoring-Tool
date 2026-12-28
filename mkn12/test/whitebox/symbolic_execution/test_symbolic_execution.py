@@ -93,5 +93,36 @@ class TestNormaliseUkPostcode(unittest.TestCase):
     pass
 
 
+# --------------------------------------------------------------------------
+# US-03 validate_email(email)
+# --------------------------------------------------------------------------
+EMAIL_HELPERS = {"local": lambda e: e.split("@")[0], "domain": lambda e: e.split("@")[1]}
+EMPTY, SPACE, LENGTH = "not email", "' ' in email", "len(email) > 254"
+AT = "email.count('@') != 1"
+NO_LOCAL, NO_DOT = "not local(email)", "'.' not in domain(email)"
+LEAD, TRAIL = "domain(email).startswith('.')", "domain(email).endswith('.')"
+BASIC_OK = [(EMPTY, False), (SPACE, False), (LENGTH, False), (AT, False)]
+EMAIL_PATHS = [
+    P("P1", [(EMPTY, True)], {"email": ""}, False),
+    P("P2", [(EMPTY, False), (SPACE, True)], {"email": "a b@c.com"}, False),
+    P("P3", [(EMPTY, False), (SPACE, False), (LENGTH, True)], {"email": "a" * 255}, False),
+    P("P4", [(EMPTY, False), (SPACE, False), (LENGTH, False), (AT, True)], {"email": "ac.com"},
+      False),
+    P("P5", BASIC_OK + [(NO_LOCAL, True)], {"email": "@c.com"}, False),
+    P("P6", BASIC_OK + [(NO_LOCAL, False), (NO_DOT, True)], {"email": "a@com"}, False),
+    P("P7", BASIC_OK + [(NO_LOCAL, False), (NO_DOT, False), (LEAD, True)], {"email": "a@.com"},
+      False),
+    P("P8", BASIC_OK + [(NO_LOCAL, False), (NO_DOT, False), (LEAD, False), (TRAIL, True)],
+      {"email": "a@c.com."}, False),
+    P("P9", BASIC_OK + [(NO_LOCAL, False), (NO_DOT, False), (LEAD, False), (TRAIL, False)],
+      {"email": "a@c.com"}, True),
+]
+
+
+@symbolic_cases(validate_email, EMAIL_PATHS, ["email"], EMAIL_HELPERS)
+class TestValidateEmail(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

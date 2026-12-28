@@ -80,5 +80,25 @@ class TestNormaliseUkPostcode(unittest.TestCase):
                              outward + " " + inward)
 
 
+class TestValidateEmail(unittest.TestCase):
+    """US-03: oracle = whenever True is returned all rules must hold."""
+
+    def test_random_addresses(self):
+        rng = random.Random(SEED)
+        alphabet = string.ascii_lowercase + "@. "
+        accepted = 0
+        for _ in range(RUNS * 3):
+            email = random_text(rng, alphabet, 0, 12)
+            if not validate_email(email):
+                continue
+            accepted += 1
+            local, domain = email.split("@")
+            self.assertNotIn(" ", email)
+            self.assertTrue(local)
+            self.assertIn(".", domain)
+            self.assertFalse(domain.startswith(".") or domain.endswith("."))
+        self.assertGreater(accepted, 0, "random generator never produced a valid e-mail")
+
+
 if __name__ == "__main__":
     unittest.main()

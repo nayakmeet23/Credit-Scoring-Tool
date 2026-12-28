@@ -69,5 +69,23 @@ class TestNormaliseUkPostcode(unittest.TestCase):
         self.assertEqual(explore(self, normalise_uk_postcode, steps), 8)
 
 
+class TestValidateEmail(unittest.TestCase):
+    """US-03: 9 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step(("kashish@uni.ac.uk",), True, "all checks pass", "negate trailing dot"),
+            Step(("kashish@uni.ac.uk.",), False, "... & domain ends '.'", "negate leading dot"),
+            Step(("kashish@.uni",), False, "... & domain starts '.'", "negate '.' in domain"),
+            Step(("kashish@uni",), False, "... & '.' not in domain", "negate local non-empty"),
+            Step(("@uni.ac.uk",), False, "... & local empty", "negate count('@') == 1"),
+            Step(("kashish.uni.ac.uk",), False, "... & count('@') != 1", "negate len <= 254"),
+            Step(("k" * 255,), False, "!empty & !space & len > 254", "negate no space"),
+            Step(("k k@uni.ac.uk",), False, "!empty & ' ' in email", "negate non-empty"),
+            Step(("",), False, "email empty", "nothing left to negate"),
+        ]
+        self.assertEqual(explore(self, validate_email, steps), 9)
+
+
 if __name__ == "__main__":
     unittest.main()

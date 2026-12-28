@@ -57,5 +57,19 @@ class TestNormaliseUkPostcode(unittest.TestCase):
     pass
 
 
+# US-03 boundaries: total length 254, local part length 0/1, shortest domain
+@cases(validate_email, [
+    ("length_253", ("a" * 241 + "@example.com",), True),
+    ("length_254", ("a" * 242 + "@example.com",), True),
+    ("length_255", ("a" * 243 + "@example.com",), False),
+    ("local_length_0", ("@example.com",), False),
+    ("local_length_1", ("a@example.com",), True),
+    ("shortest_valid", ("a@b.c",), True),
+    ("one_char", ("a",), False),
+])
+class TestValidateEmail(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
