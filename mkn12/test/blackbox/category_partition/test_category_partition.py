@@ -100,5 +100,27 @@ class TestNormaliseUkPostcodeFrames(unittest.TestCase):
     pass
 
 
+# US-03 validate_email - 15 frames from tsl/US-03_validate_email.tsl
+@tsl_frames(validate_email, os.path.join(TSL, "US-03_validate_email.tsl"), [
+    (1, ("",), False),
+    (2, ('meetexample.com',), False),
+    (3, ('meet@@example.com',), False),
+    (4, ('@example.com',), False),
+    (5, ('meet@example',), False),
+    (6, ('meet@.example.com',), False),
+    (7, ('meet@example.com.',), False),
+    (8, ('meet nayak@example.com',), False),
+    (9, ("m" * 250 + "@example.com",), False),
+    (10, ('meet@example.com',), True),
+    (11, ('meet@mail.le.ac.uk',), True),
+    (12, ('meet.nayak@example.com',), True),
+    (13, ('meet.nayak@mail.le.ac.uk',), True),
+    (14, ('meet+loans@example.com',), True),
+    (15, ('meet+loans@mail.le.ac.uk',), True),
+])
+class TestValidateEmailFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

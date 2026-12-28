@@ -1,0 +1,90 @@
+
+Test Case 1  		<error>
+   Presence :  empty
+
+
+Test Case 2  		<error>
+   At signs :  none
+
+
+Test Case 3  		<error>
+   At signs :  two
+
+
+Test Case 4  		<error>
+   Local part :  empty
+
+
+Test Case 5  		<error>
+   Domain :  no dot
+
+
+Test Case 6  		<error>
+   Domain :  starts with dot
+
+
+Test Case 7  		<error>
+   Domain :  ends with dot
+
+
+Test Case 8  		<error>
+   Spaces :  contains a space
+
+
+Test Case 9  		<error>
+   Length :  over 254
+
+
+Test Case 10 		(Key = 2.3.2.4.2.2.)
+   Presence   :  given
+   At signs   :  exactly one
+   Local part :  plain
+   Domain     :  one dot
+   Spaces     :  none
+   Length     :  254 or fewer
+
+
+Test Case 11 		(Key = 2.3.2.5.2.2.)
+   Presence   :  given
+   At signs   :  exactly one
+   Local part :  plain
+   Domain     :  subdomain
+   Spaces     :  none
+   Length     :  254 or fewer
+
+
+Test Case 12 		(Key = 2.3.3.4.2.2.)
+   Presence   :  given
+   At signs   :  exactly one
+   Local part :  with dots
+   Domain     :  one dot
+   Spaces     :  none
+   Length     :  254 or fewer
+
+
+Test Case 13 		(Key = 2.3.3.5.2.2.)
+   Presence   :  given
+   At signs   :  exactly one
+   Local part :  with dots
+   Domain     :  subdomain
+   Spaces     :  none
+   Length     :  254 or fewer
+
+
+Test Case 14 		(Key = 2.3.4.4.2.2.)
+   Presence   :  given
+   At signs   :  exactly one
+   Local part :  with plus
+   Domain     :  one dot
+   Spaces     :  none
+   Length     :  254 or fewer
+
+
+Test Case 15 		(Key = 2.3.4.5.2.2.)
+   Presence   :  given
+   At signs   :  exactly one
+   Local part :  with plus
+   Domain     :  subdomain
+   Spaces     :  none
+   Length     :  254 or fewer
+

@@ -95,7 +95,16 @@ class ApplicantManager:
         a non-empty local part and a domain containing a dot that does not
         start or end with a dot.
         """
-        raise NotImplementedError("US-03 not implemented yet")
+        if not email or " " in email or len(email) > MAX_EMAIL_LENGTH:
+            return False
+        if email.count("@") != 1:
+            return False
+        local, domain = email.split("@")
+        if not local or "." not in domain:
+            return False
+        if domain.startswith(".") or domain.endswith("."):
+            return False
+        return True
 
 
     @staticmethod

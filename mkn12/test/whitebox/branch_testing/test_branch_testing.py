@@ -48,5 +48,17 @@ class TestNormaliseUkPostcode(unittest.TestCase):
     pass
 
 
+# US-03: D1 basic | D2 "@" count | D3 local/domain | D4 dot position
+@cases(validate_email, [
+    ("d1T", ("a b@c.com",), False),
+    ("d1F_d2T", ("a@b@c.com",), False),
+    ("d1F_d2F_d3T", ("a@bcom",), False),
+    ("d1F_d2F_d3F_d4T", ("a@bc.com.",), False),
+    ("d1F_d2F_d3F_d4F", ("a@bc.com",), True),
+])
+class TestValidateEmail(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

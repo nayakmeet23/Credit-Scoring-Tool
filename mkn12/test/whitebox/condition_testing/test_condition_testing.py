@@ -86,5 +86,41 @@ class TestNormaliseUkPostcodeConditions(unittest.TestCase):
     pass
 
 
+# US-03 validate_email - 4 decision(s)
+#   D1: not email or " " in email or len(email) > MAX_EMAIL_LENGTH   [c1 = not email, c2 = " " in email, c3 = len(email) > MAX_EMAIL_LENGTH]
+#   D2: email.count("@") != 1   [c1 = email.count("@") != 1]
+#   D3: not local or "." not in domain   [c1 = not local, c2 = "." not in domain]
+#   D4: domain.startswith(".") or domain.endswith(".")   [c1 = domain.startswith("."), c2 = domain.endswith(".")]
+@truth_table(validate_email, "D1", [
+    ("TFF", ('',), False),
+    ("FTF", (' ',), False),
+    ("FFT", ('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com',), False),
+    ("FFF", ('a',), False),
+    ("FTT", ("a b" + "x" * 260,), False),
+], infeasible={
+    "TFT": "c1 True means email is empty; an empty string has no space (c2 False) and length 0 (c3 False)",
+    "TTF": "c1 True means email is empty; an empty string has no space (c2 False) and length 0 (c3 False)",
+    "TTT": "c1 True means email is empty; an empty string has no space (c2 False) and length 0 (c3 False)",
+})
+@truth_table(validate_email, "D2", [
+    ("T", ('a',), False),
+    ("F", ('@',), False),
+])
+@truth_table(validate_email, "D3", [
+    ("TT", ('@',), False),
+    ("TF", ('@.y',), False),
+    ("FT", ('h@',), False),
+    ("FF", ('g@z.',), False),
+])
+@truth_table(validate_email, "D4", [
+    ("TF", ('a@.com',), False),
+    ("FT", ('g@z.',), False),
+    ("FF", ('a@b.c',), True),
+    ("TT", ("a@.b.",), False),
+])
+class TestValidateEmailConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

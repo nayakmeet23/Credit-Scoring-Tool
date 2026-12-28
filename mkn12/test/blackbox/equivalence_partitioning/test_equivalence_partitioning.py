@@ -61,5 +61,25 @@ class TestNormaliseUkPostcode(unittest.TestCase):
     pass
 
 
+# US-03 validate_email(email)
+# EC1 valid | EC2 empty | EC3 contains space | EC4 longer than 254
+# EC5 no "@" | EC6 two "@" | EC7 empty local part | EC8 domain without dot
+# EC9 domain starts with dot | EC10 domain ends with dot
+@cases(validate_email, [
+    ("ec1_valid", ("meet@example.com",), True),
+    ("ec2_empty", ("",), False),
+    ("ec3_contains_space", ("meet nayak@example.com",), False),
+    ("ec4_too_long", ("a" * 250 + "@example.com",), False),
+    ("ec5_no_at", ("meet.example.com",), False),
+    ("ec6_two_at", ("meet@@example.com",), False),
+    ("ec7_empty_local", ("@example.com",), False),
+    ("ec8_domain_without_dot", ("meet@example",), False),
+    ("ec9_domain_starts_with_dot", ("meet@.example.com",), False),
+    ("ec10_domain_ends_with_dot", ("meet@example.com.",), False),
+])
+class TestValidateEmail(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

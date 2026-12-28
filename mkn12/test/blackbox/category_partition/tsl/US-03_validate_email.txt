@@ -1,0 +1,28 @@
+# US-03 validate_email(email)
+# As an applicant, I want my e-mail address checked when I register, so that I receive my decision letter.
+
+Parameters:
+    Presence:
+        empty.                      [error]
+        given.
+    At signs:
+        none.                       [error]
+        two.                        [error]
+        exactly one.
+    Local part:
+        empty.                      [error]
+        plain.
+        with dots.
+        with plus.
+    Domain:
+        no dot.                     [error]
+        starts with dot.            [error]
+        ends with dot.              [error]
+        one dot.
+        subdomain.
+    Spaces:
+        contains a space.           [error]
+        none.
+    Length:
+        over 254.                   [error]
+        254 or fewer.
