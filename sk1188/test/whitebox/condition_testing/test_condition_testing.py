@@ -100,5 +100,47 @@ class TestCalculateMonthlyNetIncomeConditions(unittest.TestCase):
     pass
 
 
+# US-21 score_employment_stability - 7 decision(s)
+#   D1: months_in_role < 0   [c1 = months_in_role < 0]
+#   D2: employment_type not in EMPLOYMENT_BASE_POINTS   [c1 = employment_type not in EMPLOYMENT_BASE_POINTS]
+#   D3: employment_type == "RETIRED"   [c1 = employment_type == "RETIRED"]
+#   D4: months_in_role >= 36   [c1 = months_in_role >= 36]
+#   D5: months_in_role >= 12   [c1 = months_in_role >= 12]
+#   D6: months_in_role < 3   [c1 = months_in_role < 3]
+#   D7: employment_type == "SELF_EMPLOYED" and months_in_role < 24   [c1 = employment_type == "SELF_EMPLOYED", c2 = months_in_role < 24]
+@truth_table(score_employment_stability, "D1", [
+    ("T", ('CARER', -1), ValueError),
+    ("F", ('X', 1), ValueError),
+])
+@truth_table(score_employment_stability, "D2", [
+    ("T", ('X', 1), ValueError),
+    ("F", ('RETIRED', 0), 70),
+])
+@truth_table(score_employment_stability, "D3", [
+    ("T", ('RETIRED', 0), 70),
+    ("F", ('CONTRACT', 0), 25),
+])
+@truth_table(score_employment_stability, "D4", [
+    ("T", ('CONTRACT', 36), 70),
+    ("F", ('CONTRACT', 0), 25),
+])
+@truth_table(score_employment_stability, "D5", [
+    ("T", ('CONTRACT', 12), 55),
+    ("F", ('CONTRACT', 0), 25),
+])
+@truth_table(score_employment_stability, "D6", [
+    ("T", ('CONTRACT', 0), 25),
+    ("F", ('CONTRACT', 3), 40),
+])
+@truth_table(score_employment_stability, "D7", [
+    ("TT", ('SELF_EMPLOYED', 2), 10),
+    ("TF", ('SELF_EMPLOYED', 24), 50),
+    ("FT", ('CONTRACT', 0), 25),
+    ("FF", ('CONTRACT', 35), 55),
+])
+class TestScoreEmploymentStabilityConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

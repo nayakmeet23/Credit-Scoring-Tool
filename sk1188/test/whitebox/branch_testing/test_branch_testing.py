@@ -46,5 +46,19 @@ class TestMonthlyNetIncome(unittest.TestCase):
     pass
 
 
+# US-21: D1 negative | D2 unknown | D3 retired | D4 >= 36 | D5 >= 12 | D6 < 3 | D7 self & < 24
+@cases(score_employment_stability, [
+    ("d1T", ("RETIRED", -1), ValueError),
+    ("d1F_d2T", ("APPRENTICE", 3), ValueError),
+    ("d2F_d3T", ("RETIRED", 3), 70),
+    ("d3F_d4T_d7F", ("TEMPORARY", 40), 50),
+    ("d4F_d5T_d7T", ("SELF_EMPLOYED", 20), 40),
+    ("d5F_d6T", ("TEMPORARY", 0), 5),
+    ("d6F", ("TEMPORARY", 6), 20),
+])
+class TestEmploymentStability(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

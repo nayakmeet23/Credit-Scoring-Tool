@@ -65,5 +65,28 @@ class TestMonthlyNetIncome(unittest.TestCase):
         self.assertEqual(explore(self, calculate_monthly_net_income, steps), 6)
 
 
+class TestEmploymentStability(unittest.TestCase):
+    """US-21: 12 feasible paths (3 UNSAT branches)."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step(("PERMANENT", 6), 60, "... & !RET & m<36 & m<12 & m>=3 & !SELF", "negate !SELF"),
+            Step(("SELF_EMPLOYED", 6), 25, "... & m>=3 & SELF & m<24 (m>=24 UNSAT)",
+                 "negate m >= 3"),
+            Step(("SELF_EMPLOYED", 1), 10, "... & m<3 & SELF & m<24 (m>=24 UNSAT)", "negate SELF"),
+            Step(("PERMANENT", 1), 45, "... & m<3 & !SELF", "negate m < 12"),
+            Step(("PERMANENT", 20), 75, "... & m>=12 & !SELF", "negate !SELF"),
+            Step(("SELF_EMPLOYED", 20), 40, "... & m>=12 & SELF & m<24", "negate m < 24"),
+            Step(("SELF_EMPLOYED", 30), 50, "... & m>=12 & SELF & m>=24", "negate m < 36"),
+            Step(("SELF_EMPLOYED", 40), 65, "... & m>=36 & SELF & m>=24 (m<24 UNSAT)",
+                 "negate SELF"),
+            Step(("TEMPORARY", 40), 50, "... & m>=36 & !SELF", "negate !RET"),
+            Step(("RETIRED", 40), 70, "m>=0 & known & RET", "negate known"),
+            Step(("CARER", 40), ValueError, "m>=0 & unknown type", "negate m >= 0"),
+            Step(("CARER", -1), ValueError, "m < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, score_employment_stability, steps), 12)
+
+
 if __name__ == "__main__":
     unittest.main()

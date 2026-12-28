@@ -46,5 +46,19 @@ class TestMonthlyNetIncome(unittest.TestCase):
     pass
 
 
+# US-21: S1 raise months | S2 raise type | S3 return retired | S4 +30 | S5 +15 | S6 -15
+#        S7 -10 self-employed + return
+@cases(score_employment_stability, [
+    ("s1_months", ("PERMANENT", -1), ValueError),
+    ("s2_type", ("X", 1), ValueError),
+    ("s3_retired", ("RETIRED", 5), 70),
+    ("s4_plus_30", ("PERMANENT", 36), 90),
+    ("s5_plus_15", ("PERMANENT", 12), 75),
+    ("s6_s7_minus_15_self", ("SELF_EMPLOYED", 1), 10),
+])
+class TestEmploymentStability(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

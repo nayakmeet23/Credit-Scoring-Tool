@@ -76,5 +76,27 @@ class TestCalculateMonthlyNetIncomeFrames(unittest.TestCase):
     pass
 
 
+# US-21 score_employment_stability - 15 frames from tsl/US-21_score_employment_stability.tsl
+@tsl_frames(score_employment_stability, os.path.join(TSL, "US-21_score_employment_stability.tsl"), [
+    (1, ('FREELANCE', 18), ValueError),
+    (2, ('CONTRACT', 18), 55),
+    (3, ('TEMPORARY', 18), 35),
+    (4, ('RETIRED', 18), 70),
+    (5, ('PERMANENT', -1), ValueError),
+    (6, ('PERMANENT', 1), 45),
+    (7, ('PERMANENT', 6), 60),
+    (8, ('PERMANENT', 18), 75),
+    (9, ('PERMANENT', 30), 75),
+    (10, ('PERMANENT', 40), 90),
+    (11, ('SELF_EMPLOYED', 1), 10),
+    (12, ('SELF_EMPLOYED', 6), 25),
+    (13, ('SELF_EMPLOYED', 18), 40),
+    (14, ('SELF_EMPLOYED', 30), 50),
+    (15, ('SELF_EMPLOYED', 40), 65),
+])
+class TestScoreEmploymentStabilityFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

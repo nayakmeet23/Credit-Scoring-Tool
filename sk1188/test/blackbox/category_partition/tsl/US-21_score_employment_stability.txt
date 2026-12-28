@@ -1,0 +1,18 @@
+# US-21 score_employment_stability(employment_type, months_in_role)
+# As a credit analyst, I want employment stability scored, so that secure income is reflected in the score.
+
+Parameters:
+    Employment type:
+        unknown.                    [error]
+        PERMANENT.
+        SELF_EMPLOYED.
+        CONTRACT.                   [single]
+        TEMPORARY.                  [single]
+        RETIRED.                    [single]
+    Months in role:
+        negative.                   [error]
+        under 3.
+        3 to 11.
+        12 to 23.
+        24 to 35.
+        36 or more.

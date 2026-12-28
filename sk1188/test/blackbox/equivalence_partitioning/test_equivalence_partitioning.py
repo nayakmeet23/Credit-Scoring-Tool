@@ -59,5 +59,23 @@ class TestMonthlyNetIncome(unittest.TestCase):
     pass
 
 
+# US-21 score_employment_stability(type, months)
+# type: EC1 PERMANENT | EC2 CONTRACT | EC3 SELF_EMPLOYED | EC4 TEMPORARY | EC5 RETIRED
+#       EC6 unknown (I)
+# months: EC7 36+ | EC8 12-35 | EC9 3-11 | EC10 under 3 | EC11 negative (I)
+@cases(score_employment_stability, [
+    ("ec1_ec7_permanent_long", ("PERMANENT", 48), 90),
+    ("ec2_ec8_contract_medium", ("CONTRACT", 24), 55),
+    ("ec3_ec8_self_employed_new_business", ("SELF_EMPLOYED", 12), 40),
+    ("ec4_ec10_temporary_new", ("TEMPORARY", 1), 5),
+    ("ec5_retired", ("RETIRED", 0), 70),
+    ("ec1_ec9_permanent_short", ("PERMANENT", 6), 60),
+    ("ec6_unknown_type", ("INTERN", 6), ValueError),
+    ("ec11_negative_months", ("PERMANENT", -1), ValueError),
+])
+class TestEmploymentStability(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

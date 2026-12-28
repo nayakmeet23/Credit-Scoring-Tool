@@ -133,5 +133,45 @@ class TestMonthlyNetIncome(unittest.TestCase):
     pass
 
 
+# US-21 score_employment_stability(e, m)
+JOB_HELPERS = {"BASE": EMPLOYMENT_BASE_POINTS}
+M_NEG, J_UNKNOWN, RETIRED = "m < 0", "e not in BASE", "e == 'RETIRED'"
+GE36, GE12, LT3 = "m >= 36", "m >= 12", "m < 3"
+IS_SELF, UNDER24 = "e == 'SELF_EMPLOYED'", "m < 24"
+S = [(M_NEG, False), (J_UNKNOWN, False), (RETIRED, False)]
+A36 = S + [(GE36, True)]
+A12 = S + [(GE36, False), (GE12, True)]
+A3 = S + [(GE36, False), (GE12, False), (LT3, True)]
+MID = S + [(GE36, False), (GE12, False), (LT3, False)]
+JOB_PATHS = [
+    P("P1", [(M_NEG, True)], {"e": "PERMANENT", "m": -1}, ValueError),
+    P("P2", [(M_NEG, False), (J_UNKNOWN, True)], {"e": "INTERN", "m": 3}, ValueError),
+    P("P3", [(M_NEG, False), (J_UNKNOWN, False), (RETIRED, True)], {"e": "RETIRED", "m": 3}, 70,
+      symbolic_output="BASE[e]"),
+    P("P4", A36 + [(IS_SELF, False)], {"e": "CONTRACT", "m": 50}, 70, symbolic_output="BASE[e]+30"),
+    P("P5", A36 + [(IS_SELF, True), (UNDER24, False)], {"e": "SELF_EMPLOYED", "m": 36}, 65,
+      symbolic_output="BASE[e]+30"),
+    X("X1", A36 + [(IS_SELF, True), (UNDER24, True)], "m >= 36 contradicts m < 24"),
+    P("P6", A12 + [(IS_SELF, False)], {"e": "CONTRACT", "m": 20}, 55, symbolic_output="BASE[e]+15"),
+    P("P7", A12 + [(IS_SELF, True), (UNDER24, True)], {"e": "SELF_EMPLOYED", "m": 12}, 40,
+      symbolic_output="BASE[e]+15-10"),
+    P("P8", A12 + [(IS_SELF, True), (UNDER24, False)], {"e": "SELF_EMPLOYED", "m": 35}, 50,
+      symbolic_output="BASE[e]+15"),
+    P("P9", A3 + [(IS_SELF, False)], {"e": "CONTRACT", "m": 2}, 25, symbolic_output="BASE[e]-15"),
+    P("P10", A3 + [(IS_SELF, True), (UNDER24, True)], {"e": "SELF_EMPLOYED", "m": 0}, 10,
+      symbolic_output="BASE[e]-15-10"),
+    X("X2", A3 + [(IS_SELF, True), (UNDER24, False)], "m < 3 contradicts m >= 24"),
+    P("P11", MID + [(IS_SELF, False)], {"e": "CONTRACT", "m": 3}, 40, symbolic_output="BASE[e]"),
+    P("P12", MID + [(IS_SELF, True), (UNDER24, True)], {"e": "SELF_EMPLOYED", "m": 11}, 25,
+      symbolic_output="BASE[e]-10"),
+    X("X3", MID + [(IS_SELF, True), (UNDER24, False)], "m < 12 contradicts m >= 24"),
+]
+
+
+@symbolic_cases(score_employment_stability, JOB_PATHS, ["e", "m"], JOB_HELPERS)
+class TestEmploymentStability(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

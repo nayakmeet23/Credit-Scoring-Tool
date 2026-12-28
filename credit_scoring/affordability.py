@@ -107,7 +107,22 @@ class AffordabilityCalculator:
 
         Raises ValueError for negative months or an unknown type.
         """
-        raise NotImplementedError("US-21 not implemented yet")
+        if months_in_role < 0:
+            raise ValueError("Months in role cannot be negative")
+        if employment_type not in EMPLOYMENT_BASE_POINTS:
+            raise ValueError("Unknown employment type: " + str(employment_type))
+        points = EMPLOYMENT_BASE_POINTS[employment_type]
+        if employment_type == "RETIRED":
+            return points
+        if months_in_role >= 36:
+            points += 30
+        elif months_in_role >= 12:
+            points += 15
+        elif months_in_role < 3:
+            points -= 15
+        if employment_type == "SELF_EMPLOYED" and months_in_role < 24:
+            points -= 10
+        return max(0, points)
 
 
     @staticmethod

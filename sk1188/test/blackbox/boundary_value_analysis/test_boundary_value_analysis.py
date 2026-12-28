@@ -56,5 +56,22 @@ class TestMonthlyNetIncome(unittest.TestCase):
     pass
 
 
+# US-21 boundaries: months 0, 3, 12, 24, 36
+@cases(score_employment_stability, [
+    ("months_minus_1", ("CONTRACT", -1), ValueError),
+    ("months_0", ("CONTRACT", 0), 25),
+    ("months_2", ("CONTRACT", 2), 25),
+    ("months_3", ("CONTRACT", 3), 40),
+    ("months_11", ("CONTRACT", 11), 40),
+    ("months_12", ("CONTRACT", 12), 55),
+    ("months_35", ("CONTRACT", 35), 55),
+    ("months_36", ("CONTRACT", 36), 70),
+    ("self_23", ("SELF_EMPLOYED", 23), 40),
+    ("self_24", ("SELF_EMPLOYED", 24), 50),
+])
+class TestEmploymentStability(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
