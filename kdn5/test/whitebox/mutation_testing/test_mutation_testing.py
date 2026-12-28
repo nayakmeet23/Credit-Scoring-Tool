@@ -32,5 +32,12 @@ class TestKillPaymentHistoryMutants(unittest.TestCase):
         self.assertEqual(calculate_payment_history_score(17, 7, 2), 0.4)
 
 
+class TestKillUtilisationMutants(unittest.TestCase):
+
+    def test_kills_round_4_to_5(self):
+        """Mutant `round(..., 5)` - the ratio is rounded to 4 decimal places."""
+        self.assertEqual(calculate_credit_utilisation(1, 3), 0.3333)
+
+
 if __name__ == "__main__":
     unittest.main()

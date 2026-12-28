@@ -32,5 +32,16 @@ class TestPaymentHistoryScore(unittest.TestCase):
     pass
 
 
+# US-11: D1 negative | D2 limit == 0 | D3 balance > 0
+@cases(calculate_credit_utilisation, [
+    ("d1T", (0, -5), ValueError),
+    ("d2T_d3T", (10, 0), ValueError),
+    ("d2T_d3F", (0, 0), 0.0),
+    ("d2F", (300, 1200), 0.25),
+])
+class TestCreditUtilisation(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

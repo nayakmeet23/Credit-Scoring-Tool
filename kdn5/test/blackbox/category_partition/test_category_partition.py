@@ -52,5 +52,19 @@ class TestCalculatePaymentHistoryScoreFrames(unittest.TestCase):
     pass
 
 
+# US-11 calculate_credit_utilisation - 7 frames from tsl/US-11_calculate_credit_utilisation.tsl
+@tsl_frames(calculate_credit_utilisation, os.path.join(TSL, "US-11_calculate_credit_utilisation.tsl"), [
+    (1, (-1, 3000), ValueError),
+    (2, (750, -1), ValueError),
+    (3, (0, 0), 0.0),
+    (4, (0, 3000), 0.0),
+    (5, (750, 0), ValueError),
+    (6, (750, 3000), 0.25),
+    (7, (4500, 3000), 1.5),
+])
+class TestCalculateCreditUtilisationFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

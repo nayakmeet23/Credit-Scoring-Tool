@@ -38,5 +38,20 @@ class TestPaymentHistoryScore(unittest.TestCase):
     pass
 
 
+# US-11 calculate_credit_utilisation(balance, limit)
+# EC1 normal (0 < balance <= limit) | EC2 over the limit | EC3 no credit (0, 0)
+# EC4 balance on zero limit (I) | EC5 negative balance (I) | EC6 negative limit (I)
+@cases(calculate_credit_utilisation, [
+    ("ec1_normal", (500, 5000), 0.1),
+    ("ec2_over_limit", (6000, 5000), 1.2),
+    ("ec3_no_credit", (0, 0), 0.0),
+    ("ec4_balance_on_zero_limit", (100, 0), ValueError),
+    ("ec5_negative_balance", (-1, 100), ValueError),
+    ("ec6_negative_limit", (100, -1), ValueError),
+])
+class TestCreditUtilisation(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,16 @@
+# US-11 calculate_credit_utilisation(total_balance, total_limit)
+# As a credit analyst, I want credit utilisation calculated from balances and limits, so that over-reliance on credit is visible.
+
+Parameters:
+    Balance:
+        negative.                   [error]
+        zero.
+        positive.                   [property PositiveBalance]
+    Limit:
+        negative.                   [error]
+        zero.
+        positive.                   [property PositiveLimit]
+    Ratio:
+        within limit.               [if PositiveBalance && PositiveLimit]
+        over the limit.             [if PositiveBalance && PositiveLimit]
+        not applicable.             [if !(PositiveBalance && PositiveLimit)]

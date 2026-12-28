@@ -49,7 +49,13 @@ class CreditHistoryScorer:
 
         Raises ValueError for negative values or a balance with a zero limit.
         """
-        raise NotImplementedError("US-11 not implemented yet")
+        if total_balance < 0 or total_limit < 0:
+            raise ValueError("Balance and limit cannot be negative")
+        if total_limit == 0:
+            if total_balance > 0:
+                raise ValueError("A balance cannot exist on a zero credit limit")
+            return 0.0
+        return round(total_balance / total_limit, 4)
 
 
     @staticmethod

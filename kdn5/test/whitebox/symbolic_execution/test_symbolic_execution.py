@@ -69,5 +69,23 @@ class TestPaymentHistoryScore(unittest.TestCase):
     pass
 
 
+# US-11 symbols: b = balance, k = limit
+UTIL_PATHS = [
+    P("P1", [("b < 0", True)], {"b": -1, "k": 10}, ValueError),
+    P("P2", [("b < 0", False), ("k < 0", True)], {"b": 1, "k": -10}, ValueError),
+    P("P3", [("b < 0", False), ("k < 0", False), ("k == 0", True), ("b > 0", True)],
+      {"b": 1, "k": 0}, ValueError),
+    P("P4", [("b < 0", False), ("k < 0", False), ("k == 0", True), ("b > 0", False)],
+      {"b": 0, "k": 0}, 0.0),
+    P("P5", [("b < 0", False), ("k < 0", False), ("k == 0", False)], {"b": 25, "k": 100}, 0.25,
+      symbolic_output="round(b / k, 4)"),
+]
+
+
+@symbolic_cases(calculate_credit_utilisation, UTIL_PATHS, ["b", "k"])
+class TestCreditUtilisation(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
