@@ -62,5 +62,23 @@ class TestCreditUtilisation(unittest.TestCase):
                 self.assertAlmostEqual(ratio * limit, balance, delta=limit * 0.0001)
 
 
+class TestScoreCreditUtilisation(unittest.TestCase):
+    """US-12: oracle = band table + higher utilisation never scores higher."""
+
+    def test_random_ratios(self):
+        rng = random.Random(SEED)
+        bands = [(0.10, 100), (0.30, 80), (0.50, 60), (0.75, 30), (1.00, 10)]
+        for _ in range(RUNS):
+            ratio = round(rng.uniform(-0.5, 1.5), 3)
+            if ratio < 0:
+                with self.assertRaises(ValueError):
+                    score_credit_utilisation(ratio)
+                continue
+            expected = next((points for limit, points in bands if ratio <= limit), 0)
+            self.assertEqual(score_credit_utilisation(ratio), expected, ratio)
+            self.assertGreaterEqual(score_credit_utilisation(ratio),
+                                    score_credit_utilisation(ratio + 0.05))
+
+
 if __name__ == "__main__":
     unittest.main()

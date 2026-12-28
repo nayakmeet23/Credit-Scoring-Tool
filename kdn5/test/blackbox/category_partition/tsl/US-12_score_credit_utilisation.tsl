@@ -1,0 +1,64 @@
+
+Test Case 1  		<error>
+   Utilisation band :  negative
+
+
+Test Case 2  		(Key = 2.1.)
+   Utilisation band :  up to 10 percent
+   Position in band :  lower edge
+
+
+Test Case 3  		(Key = 2.2.)
+   Utilisation band :  up to 10 percent
+   Position in band :  upper edge
+
+
+Test Case 4  		(Key = 3.1.)
+   Utilisation band :  over 10 to 30 percent
+   Position in band :  lower edge
+
+
+Test Case 5  		(Key = 3.2.)
+   Utilisation band :  over 10 to 30 percent
+   Position in band :  upper edge
+
+
+Test Case 6  		(Key = 4.1.)
+   Utilisation band :  over 30 to 50 percent
+   Position in band :  lower edge
+
+
+Test Case 7  		(Key = 4.2.)
+   Utilisation band :  over 30 to 50 percent
+   Position in band :  upper edge
+
+
+Test Case 8  		(Key = 5.1.)
+   Utilisation band :  over 50 to 75 percent
+   Position in band :  lower edge
+
+
+Test Case 9  		(Key = 5.2.)
+   Utilisation band :  over 50 to 75 percent
+   Position in band :  upper edge
+
+
+Test Case 10 		(Key = 6.1.)
+   Utilisation band :  over 75 to 100 percent
+   Position in band :  lower edge
+
+
+Test Case 11 		(Key = 6.2.)
+   Utilisation band :  over 75 to 100 percent
+   Position in band :  upper edge
+
+
+Test Case 12 		(Key = 7.1.)
+   Utilisation band :  over the limit
+   Position in band :  lower edge
+
+
+Test Case 13 		(Key = 7.2.)
+   Utilisation band :  over the limit
+   Position in band :  upper edge
+

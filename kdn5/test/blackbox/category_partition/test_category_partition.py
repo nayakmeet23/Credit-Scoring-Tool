@@ -66,5 +66,25 @@ class TestCalculateCreditUtilisationFrames(unittest.TestCase):
     pass
 
 
+# US-12 score_credit_utilisation - 13 frames from tsl/US-12_score_credit_utilisation.tsl
+@tsl_frames(score_credit_utilisation, os.path.join(TSL, "US-12_score_credit_utilisation.tsl"), [
+    (1, (-0.01,), ValueError),
+    (2, (0.0,), 100),
+    (3, (0.1,), 100),
+    (4, (0.11,), 80),
+    (5, (0.3,), 80),
+    (6, (0.31,), 60),
+    (7, (0.5,), 60),
+    (8, (0.51,), 30),
+    (9, (0.75,), 30),
+    (10, (0.76,), 10),
+    (11, (1.0,), 10),
+    (12, (1.01,), 0),
+    (13, (5.0,), 0),
+])
+class TestScoreCreditUtilisationFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

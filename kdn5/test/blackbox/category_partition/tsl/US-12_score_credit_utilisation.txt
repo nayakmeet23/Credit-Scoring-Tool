@@ -1,0 +1,15 @@
+# US-12 score_credit_utilisation(utilisation)
+# As a credit analyst, I want utilisation converted into points by band, so that it can feed the credit history score.
+
+Parameters:
+    Utilisation band:
+        negative.                   [error]
+        up to 10 percent.
+        over 10 to 30 percent.
+        over 30 to 50 percent.
+        over 50 to 75 percent.
+        over 75 to 100 percent.
+        over the limit.
+    Position in band:
+        lower edge.
+        upper edge.

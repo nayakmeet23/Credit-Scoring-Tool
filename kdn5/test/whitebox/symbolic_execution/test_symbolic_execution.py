@@ -87,5 +87,23 @@ class TestCreditUtilisation(unittest.TestCase):
     pass
 
 
+# US-12 symbol: u = utilisation
+BANDS = ["u <= 0.10", "u <= 0.30", "u <= 0.50", "u <= 0.75", "u <= 1.00"]
+SCORE_UTIL_PATHS = [P("P1", [("u < 0", True)], {"u": -0.1}, ValueError)]
+for index, (points, value) in enumerate([(100, 0.05), (80, 0.2), (60, 0.4), (30, 0.6),
+                                         (10, 0.9)]):
+    SCORE_UTIL_PATHS.append(P(
+        "P{}".format(index + 2),
+        [("u < 0", False)] + [(band, False) for band in BANDS[:index]] + [(BANDS[index], True)],
+        {"u": value}, points))
+SCORE_UTIL_PATHS.append(P("P7", [("u < 0", False)] + [(band, False) for band in BANDS],
+                          {"u": 1.2}, 0))
+
+
+@symbolic_cases(score_credit_utilisation, SCORE_UTIL_PATHS, ["u"])
+class TestScoreCreditUtilisation(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
