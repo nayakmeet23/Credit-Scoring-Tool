@@ -45,5 +45,22 @@ class TestPaymentHistoryScore(unittest.TestCase):
                 self.assertLessEqual(worse, score)
 
 
+class TestCreditUtilisation(unittest.TestCase):
+    """US-11: oracle = ratio * limit gives back the balance."""
+
+    def test_random_balances(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            balance, limit = rng.randint(-100, 20000), rng.choice([0, rng.randint(-100, 20000)])
+            if balance < 0 or limit < 0 or (limit == 0 and balance > 0):
+                with self.assertRaises(ValueError):
+                    calculate_credit_utilisation(balance, limit)
+                continue
+            ratio = calculate_credit_utilisation(balance, limit)
+            self.assertGreaterEqual(ratio, 0)
+            if limit:
+                self.assertAlmostEqual(ratio * limit, balance, delta=limit * 0.0001)
+
+
 if __name__ == "__main__":
     unittest.main()

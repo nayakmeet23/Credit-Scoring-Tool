@@ -52,5 +52,27 @@ class TestCalculatePaymentHistoryScoreConditions(unittest.TestCase):
     pass
 
 
+# US-11 calculate_credit_utilisation - 3 decision(s)
+#   D1: total_balance < 0 or total_limit < 0   [c1 = total_balance < 0, c2 = total_limit < 0]
+#   D2: total_limit == 0   [c1 = total_limit == 0]
+#   D3: total_balance > 0   [c1 = total_balance > 0]
+@truth_table(calculate_credit_utilisation, "D1", [
+    ("TT", (-5, -5), ValueError),
+    ("TF", (-1, 0), ValueError),
+    ("FT", (0, -1), ValueError),
+    ("FF", (0, 0), 0.0),
+])
+@truth_table(calculate_credit_utilisation, "D2", [
+    ("T", (0, 0), 0.0),
+    ("F", (0, 1), 0.0),
+])
+@truth_table(calculate_credit_utilisation, "D3", [
+    ("T", (1, 0), ValueError),
+    ("F", (0, 0), 0.0),
+])
+class TestCalculateCreditUtilisationConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

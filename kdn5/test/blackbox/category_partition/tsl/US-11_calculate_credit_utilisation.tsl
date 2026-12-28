@@ -1,0 +1,38 @@
+
+Test Case 1  		<error>
+   Balance :  negative
+
+
+Test Case 2  		<error>
+   Limit :  negative
+
+
+Test Case 3  		(Key = 2.2.3.)
+   Balance    :  zero
+   Limit      :  zero
+   Ratio      :  not applicable
+
+
+Test Case 4  		(Key = 2.3.3.)
+   Balance    :  zero
+   Limit      :  positive
+   Ratio      :  not applicable
+
+
+Test Case 5  		(Key = 3.2.3.)
+   Balance    :  positive
+   Limit      :  zero
+   Ratio      :  not applicable
+
+
+Test Case 6  		(Key = 3.3.1.)
+   Balance    :  positive
+   Limit      :  positive
+   Ratio      :  within limit
+
+
+Test Case 7  		(Key = 3.3.2.)
+   Balance    :  positive
+   Limit      :  positive
+   Ratio      :  over the limit
+

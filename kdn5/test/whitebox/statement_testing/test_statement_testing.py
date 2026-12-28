@@ -32,5 +32,16 @@ class TestPaymentHistoryScore(unittest.TestCase):
     pass
 
 
+# US-11: S1 raise negative | S2 raise balance on zero limit | S3 return 0.0 | S4 return ratio
+@cases(calculate_credit_utilisation, [
+    ("s1_negative", (-1, 1), ValueError),
+    ("s2_zero_limit_balance", (5, 0), ValueError),
+    ("s3_zero_zero", (0, 0), 0.0),
+    ("s4_ratio", (1, 4), 0.25),
+])
+class TestCreditUtilisation(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

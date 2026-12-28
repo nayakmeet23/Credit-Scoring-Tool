@@ -42,5 +42,19 @@ class TestPaymentHistoryScore(unittest.TestCase):
         self.assertEqual(explore(self, calculate_payment_history_score, steps), 6)
 
 
+class TestCreditUtilisation(unittest.TestCase):
+    """US-11: 5 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((1200, 4000), 0.3, "b >= 0 & k >= 0 & k != 0", "negate k != 0"),
+            Step((1200, 0), ValueError, "... & k == 0 & b > 0", "negate b > 0"),
+            Step((0, 0), 0.0, "... & k == 0 & b == 0", "negate k >= 0"),
+            Step((0, -5), ValueError, "b >= 0 & k < 0", "negate b >= 0"),
+            Step((-5, -5), ValueError, "b < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, calculate_credit_utilisation, steps), 5)
+
+
 if __name__ == "__main__":
     unittest.main()
