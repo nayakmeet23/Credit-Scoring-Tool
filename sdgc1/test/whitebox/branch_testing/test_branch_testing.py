@@ -33,5 +33,18 @@ class TestOverallScore(unittest.TestCase):
     pass
 
 
+# US-29: D1 out of range | D2 >= 881 | D3 >= 721 | D4 >= 561 | D5 >= 421
+@cases(assign_risk_band, [
+    ("d1T", (-1,), ValueError),
+    ("d2T", (900,), "EXCELLENT"),
+    ("d2F_d3T", (750,), "GOOD"),
+    ("d3F_d4T", (600,), "FAIR"),
+    ("d4F_d5T", (450,), "POOR"),
+    ("d5F", (100,), "VERY_POOR"),
+])
+class TestRiskBand(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

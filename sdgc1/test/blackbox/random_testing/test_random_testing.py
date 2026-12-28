@@ -45,5 +45,21 @@ class TestOverallScore(unittest.TestCase):
                 self.assertLessEqual(score, 400)
 
 
+class TestRiskBand(unittest.TestCase):
+    """US-29: oracle = a higher score never gets a worse band."""
+
+    def test_random_scores(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            score = rng.randint(-50, 1050)
+            if not 0 <= score <= 999:
+                with self.assertRaises(ValueError):
+                    assign_risk_band(score)
+                continue
+            band = assign_risk_band(score)
+            higher = assign_risk_band(min(999, score + rng.randint(0, 100)))
+            self.assertGreaterEqual(BAND_ORDER.index(higher), BAND_ORDER.index(band))
+
+
 if __name__ == "__main__":
     unittest.main()

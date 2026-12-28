@@ -45,5 +45,21 @@ class TestOverallScore(unittest.TestCase):
         self.assertEqual(explore(self, calculate_overall_score, steps), 9)
 
 
+class TestRiskBand(unittest.TestCase):
+    """US-29: 7 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((640,), "FAIR", "0 <= x <= 999 & x < 881 & x < 721 & x >= 561", "negate x >= 561"),
+            Step((470,), "POOR", "... & x < 561 & x >= 421", "negate x >= 421"),
+            Step((120,), "VERY_POOR", "... & x < 421", "negate x < 721"),
+            Step((760,), "GOOD", "... & x >= 721", "negate x < 881"),
+            Step((930,), "EXCELLENT", "... & x >= 881", "negate x <= 999"),
+            Step((1930,), ValueError, "x >= 0 & x > 999", "negate x >= 0"),
+            Step((-30,), ValueError, "x < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, assign_risk_band, steps), 7)
+
+
 if __name__ == "__main__":
     unittest.main()

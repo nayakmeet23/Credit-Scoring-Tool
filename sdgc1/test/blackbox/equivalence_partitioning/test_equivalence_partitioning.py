@@ -39,5 +39,20 @@ class TestOverallScore(unittest.TestCase):
     pass
 
 
+# US-29 assign_risk_band(score)
+# EC1 881-999 | EC2 721-880 | EC3 561-720 | EC4 421-560 | EC5 0-420 | EC6 < 0 (I) | EC7 > 999 (I)
+@cases(assign_risk_band, [
+    ("ec1_excellent", (950,), "EXCELLENT"),
+    ("ec2_good", (800,), "GOOD"),
+    ("ec3_fair", (650,), "FAIR"),
+    ("ec4_poor", (500,), "POOR"),
+    ("ec5_very_poor", (200,), "VERY_POOR"),
+    ("ec6_negative", (-5,), ValueError),
+    ("ec7_above_999", (1200,), ValueError),
+])
+class TestRiskBand(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -37,5 +37,24 @@ class TestOverallScore(unittest.TestCase):
     pass
 
 
+# US-29 boundaries: 0, 420/421, 560/561, 720/721, 880/881, 999
+@cases(assign_risk_band, [
+    ("minus_1", (-1,), ValueError),
+    ("score_0", (0,), "VERY_POOR"),
+    ("score_420", (420,), "VERY_POOR"),
+    ("score_421", (421,), "POOR"),
+    ("score_560", (560,), "POOR"),
+    ("score_561", (561,), "FAIR"),
+    ("score_720", (720,), "FAIR"),
+    ("score_721", (721,), "GOOD"),
+    ("score_880", (880,), "GOOD"),
+    ("score_881", (881,), "EXCELLENT"),
+    ("score_999", (999,), "EXCELLENT"),
+    ("score_1000", (1000,), ValueError),
+])
+class TestRiskBand(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

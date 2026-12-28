@@ -31,5 +31,18 @@ class TestOverallScore(unittest.TestCase):
     pass
 
 
+# US-29: one statement per return
+@cases(assign_risk_band, [
+    ("s1_raise", (1001,), ValueError),
+    ("s2_excellent", (999,), "EXCELLENT"),
+    ("s3_good", (721,), "GOOD"),
+    ("s4_fair", (561,), "FAIR"),
+    ("s5_poor", (421,), "POOR"),
+    ("s6_very_poor", (1,), "VERY_POOR"),
+])
+class TestRiskBand(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

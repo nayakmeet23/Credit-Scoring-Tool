@@ -72,5 +72,25 @@ class TestOverallScore(unittest.TestCase):
     pass
 
 
+# US-29 assign_risk_band(x)
+RB = ["x >= 881", "x >= 721", "x >= 561", "x >= 421"]
+BAND_PATHS = [
+    P("P1", [("x < 0", True)], {"x": -1}, ValueError),
+    P("P2", [("x < 0", False), ("x > 999", True)], {"x": 1000}, ValueError),
+]
+for _n, (_band, _value) in enumerate([("EXCELLENT", 900), ("GOOD", 800), ("FAIR", 600),
+                                      ("POOR", 500)]):
+    BAND_PATHS.append(P("P{}".format(_n + 3),
+                        [("x < 0", False), ("x > 999", False)] + [(p, False) for p in RB[:_n]]
+                        + [(RB[_n], True)], {"x": _value}, _band))
+BAND_PATHS.append(P("P7", [("x < 0", False), ("x > 999", False)] + [(p, False) for p in RB],
+                    {"x": 300}, "VERY_POOR"))
+
+
+@symbolic_cases(assign_risk_band, BAND_PATHS, ["x"])
+class TestRiskBand(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
