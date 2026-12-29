@@ -173,5 +173,25 @@ class TestEmploymentStability(unittest.TestCase):
     pass
 
 
+# US-22 calculate_debt_to_income_ratio(d, i)
+DTI_PATHS = [
+    P("P1", [("d < 0", True)], {"d": -1, "i": 10}, ValueError),
+    P("P2", [("d < 0", False), ("i < 0", True)], {"d": 1, "i": -10}, ValueError),
+    P("P3", [("d < 0", False), ("i < 0", False), ("i == 0", True), ("d == 0", True)],
+      {"d": 0, "i": 0}, 0.0),
+    P("P4", [("d < 0", False), ("i < 0", False), ("i == 0", True), ("d == 0", False)],
+      {"d": 5, "i": 0}, 10.0),
+    P("P5", [("d < 0", False), ("i < 0", False), ("i == 0", False), ("d / i > 10", True)],
+      {"d": 500, "i": 10}, 10.0),
+    P("P6", [("d < 0", False), ("i < 0", False), ("i == 0", False), ("d / i > 10", False)],
+      {"d": 300, "i": 1000}, 0.3, symbolic_output="round(d / i, 4)"),
+]
+
+
+@symbolic_cases(calculate_debt_to_income_ratio, DTI_PATHS, ["d", "i"])
+class TestDebtToIncomeRatio(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

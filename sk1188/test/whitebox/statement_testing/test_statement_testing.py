@@ -60,5 +60,17 @@ class TestEmploymentStability(unittest.TestCase):
     pass
 
 
+# US-22: S1 raise | S2 0.0 | S3 10.0 (no income) | S4 ratio + cap | S5 return ratio
+@cases(calculate_debt_to_income_ratio, [
+    ("s1_raise", (-1, -1), ValueError),
+    ("s2_zero", (0, 0), 0.0),
+    ("s3_no_income", (1, 0), 10.0),
+    ("s4_cap", (11, 1), 10.0),
+    ("s5_ratio", (1, 4), 0.25),
+])
+class TestDebtToIncomeRatio(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

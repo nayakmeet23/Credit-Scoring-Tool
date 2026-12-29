@@ -1,0 +1,38 @@
+
+Test Case 1  		<error>
+   Debt payments :  negative
+
+
+Test Case 2  		<error>
+   Gross monthly income :  negative
+
+
+Test Case 3  		(Key = 2.2.3.)
+   Debt payments        :  zero
+   Gross monthly income :  zero
+   Ratio                :  not applicable
+
+
+Test Case 4  		(Key = 2.3.3.)
+   Debt payments        :  zero
+   Gross monthly income :  positive
+   Ratio                :  not applicable
+
+
+Test Case 5  		(Key = 3.2.3.)
+   Debt payments        :  positive
+   Gross monthly income :  zero
+   Ratio                :  not applicable
+
+
+Test Case 6  		(Key = 3.3.1.)
+   Debt payments        :  positive
+   Gross monthly income :  positive
+   Ratio                :  10 or less
+
+
+Test Case 7  		(Key = 3.3.2.)
+   Debt payments        :  positive
+   Gross monthly income :  positive
+   Ratio                :  above 10
+

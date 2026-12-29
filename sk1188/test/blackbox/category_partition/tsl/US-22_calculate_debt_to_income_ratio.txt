@@ -1,0 +1,16 @@
+# US-22 calculate_debt_to_income_ratio(monthly_debt_payments, gross_monthly_income)
+# As an underwriter, I want the debt-to-income ratio calculated, so that over-indebted applicants are identified.
+
+Parameters:
+    Debt payments:
+        negative.                   [error]
+        zero.
+        positive.                   [property Debt]
+    Gross monthly income:
+        negative.                   [error]
+        zero.
+        positive.                   [property Income]
+    Ratio:
+        10 or less.                 [if Debt && Income]
+        above 10.                   [if Debt && Income]
+        not applicable.             [if !(Debt && Income)]

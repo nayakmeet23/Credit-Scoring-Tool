@@ -91,5 +91,22 @@ class TestEmploymentStability(unittest.TestCase):
             self.assertTrue(0 <= result <= 100)
 
 
+class TestDebtToIncomeRatio(unittest.TestCase):
+    """US-22: oracle = ratio x income = debt (when not capped), cap at 10."""
+
+    def test_random_amounts(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            debt, income = rng.randint(-50, 5000), rng.choice([0, rng.randint(-50, 8000)])
+            if debt < 0 or income < 0:
+                with self.assertRaises(ValueError):
+                    calculate_debt_to_income_ratio(debt, income)
+                continue
+            ratio = calculate_debt_to_income_ratio(debt, income)
+            self.assertTrue(0 <= ratio <= 10)
+            if income and debt / income <= 10:
+                self.assertAlmostEqual(ratio * income, debt, delta=income * 0.0001)
+
+
 if __name__ == "__main__":
     unittest.main()

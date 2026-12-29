@@ -98,5 +98,19 @@ class TestScoreEmploymentStabilityFrames(unittest.TestCase):
     pass
 
 
+# US-22 calculate_debt_to_income_ratio - 7 frames from tsl/US-22_calculate_debt_to_income_ratio.tsl
+@tsl_frames(calculate_debt_to_income_ratio, os.path.join(TSL, "US-22_calculate_debt_to_income_ratio.tsl"), [
+    (1, (-1, 3000), ValueError),
+    (2, (600, -1), ValueError),
+    (3, (0, 0), 0.0),
+    (4, (0, 3000), 0.0),
+    (5, (600, 0), 10.0),
+    (6, (600, 3000), 0.2),
+    (7, (50000, 3000), 10.0),
+])
+class TestCalculateDebtToIncomeRatioFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

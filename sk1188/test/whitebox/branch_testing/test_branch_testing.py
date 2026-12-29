@@ -60,5 +60,17 @@ class TestEmploymentStability(unittest.TestCase):
     pass
 
 
+# US-22: D1 negative | D2 income == 0 | D3 debt == 0 | D4 ratio > 10
+@cases(calculate_debt_to_income_ratio, [
+    ("d1T", (-5, 10), ValueError),
+    ("d2T_d3T", (0, 0), 0.0),
+    ("d2T_d3F", (5, 0), 10.0),
+    ("d2F_d4T", (500, 10), 10.0),
+    ("d2F_d4F", (300, 1000), 0.3),
+])
+class TestDebtToIncomeRatio(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

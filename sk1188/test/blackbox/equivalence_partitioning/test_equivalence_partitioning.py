@@ -77,5 +77,20 @@ class TestEmploymentStability(unittest.TestCase):
     pass
 
 
+# US-22 calculate_debt_to_income_ratio(debts, income)
+# EC1 normal | EC2 no income no debt | EC3 debt with no income | EC4 ratio over 10
+# EC5 negative debt (I) | EC6 negative income (I)
+@cases(calculate_debt_to_income_ratio, [
+    ("ec1_normal", (500, 2500), 0.2),
+    ("ec2_nothing", (0, 0), 0.0),
+    ("ec3_debt_no_income", (100, 0), 10.0),
+    ("ec4_capped", (30000, 2000), 10.0),
+    ("ec5_negative_debt", (-1, 100), ValueError),
+    ("ec6_negative_income", (1, -100), ValueError),
+])
+class TestDebtToIncomeRatio(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -134,7 +134,16 @@ class AffordabilityCalculator:
 
         Raises ValueError for negative amounts.
         """
-        raise NotImplementedError("US-22 not implemented yet")
+        if monthly_debt_payments < 0 or gross_monthly_income < 0:
+            raise ValueError("Amounts cannot be negative")
+        if gross_monthly_income == 0:
+            if monthly_debt_payments == 0:
+                return 0.0
+            return MAX_DTI
+        ratio = monthly_debt_payments / gross_monthly_income
+        if ratio > MAX_DTI:
+            return MAX_DTI
+        return round(ratio, 4)
 
 
     @staticmethod
