@@ -78,5 +78,20 @@ class TestInterestRate(unittest.TestCase):
     pass
 
 
+# US-31 boundaries: score 0/999 (-1/1000), 560/561 and 720/721
+@cases(make_lending_decision, [
+    ("score_minus_1", (-1, "AFFORDABLE", "CLEAR", "CLEAN"), ValueError),
+    ("score_0", (0, "AFFORDABLE", "CLEAR", "CLEAN"), "DECLINE"),
+    ("score_560", (560, "AFFORDABLE", "CLEAR", "CLEAN"), "DECLINE"),
+    ("score_561", (561, "AFFORDABLE", "CLEAR", "CLEAN"), "REFER"),
+    ("score_720", (720, "AFFORDABLE", "CLEAR", "CLEAN"), "REFER"),
+    ("score_721", (721, "AFFORDABLE", "CLEAR", "CLEAN"), "APPROVE"),
+    ("score_999", (999, "AFFORDABLE", "CLEAR", "CLEAN"), "APPROVE"),
+    ("score_1000", (1000, "AFFORDABLE", "CLEAR", "CLEAN"), ValueError),
+])
+class TestLendingDecision(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

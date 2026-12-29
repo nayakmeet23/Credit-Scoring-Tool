@@ -60,5 +60,18 @@ class TestInterestRate(unittest.TestCase):
     pass
 
 
+# US-31: D1 invalid score | D2 block/severe | D3 unaffordable | D4 approve rule | D5 >= 561
+@cases(make_lending_decision, [
+    ("d1T", (1500, "AFFORDABLE", "CLEAR", "CLEAN"), ValueError),
+    ("d2T", (800, "AFFORDABLE", "CLEAR", "SEVERE"), "DECLINE"),
+    ("d2F_d3T", (800, "UNAFFORDABLE", "CLEAR", "CLEAN"), "DECLINE"),
+    ("d3F_d4T", (800, "AFFORDABLE", "CLEAR", "CLEAN"), "APPROVE"),
+    ("d4F_d5T", (800, "STRETCHED", "CLEAR", "CLEAN"), "REFER"),
+    ("d4F_d5F", (400, "STRETCHED", "CLEAR", "CLEAN"), "DECLINE"),
+])
+class TestLendingDecision(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

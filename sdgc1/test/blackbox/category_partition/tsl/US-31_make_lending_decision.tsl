@@ -1,0 +1,104 @@
+
+Test Case 1  		<error>
+   Score :  out of range
+
+
+Test Case 2  		<single>
+   Affordability :  UNAFFORDABLE
+
+
+Test Case 3  		<single>
+   Bankruptcy status :  HIGH_RISK
+
+
+Test Case 4  		<single>
+   Bankruptcy status :  BLOCK
+
+
+Test Case 5  		<single>
+   Default record :  SEVERE
+
+
+Test Case 6  		(Key = 2.1.1.1.)
+   Score             :  under 561
+   Affordability     :  AFFORDABLE
+   Bankruptcy status :  CLEAR
+   Default record    :  CLEAN
+
+
+Test Case 7  		(Key = 2.1.1.2.)
+   Score             :  under 561
+   Affordability     :  AFFORDABLE
+   Bankruptcy status :  CLEAR
+   Default record    :  RECENT
+
+
+Test Case 8  		(Key = 2.2.1.1.)
+   Score             :  under 561
+   Affordability     :  STRETCHED
+   Bankruptcy status :  CLEAR
+   Default record    :  CLEAN
+
+
+Test Case 9  		(Key = 2.2.1.2.)
+   Score             :  under 561
+   Affordability     :  STRETCHED
+   Bankruptcy status :  CLEAR
+   Default record    :  RECENT
+
+
+Test Case 10 		(Key = 3.1.1.1.)
+   Score             :  561 to 720
+   Affordability     :  AFFORDABLE
+   Bankruptcy status :  CLEAR
+   Default record    :  CLEAN
+
+
+Test Case 11 		(Key = 3.1.1.2.)
+   Score             :  561 to 720
+   Affordability     :  AFFORDABLE
+   Bankruptcy status :  CLEAR
+   Default record    :  RECENT
+
+
+Test Case 12 		(Key = 3.2.1.1.)
+   Score             :  561 to 720
+   Affordability     :  STRETCHED
+   Bankruptcy status :  CLEAR
+   Default record    :  CLEAN
+
+
+Test Case 13 		(Key = 3.2.1.2.)
+   Score             :  561 to 720
+   Affordability     :  STRETCHED
+   Bankruptcy status :  CLEAR
+   Default record    :  RECENT
+
+
+Test Case 14 		(Key = 4.1.1.1.)
+   Score             :  721 or more
+   Affordability     :  AFFORDABLE
+   Bankruptcy status :  CLEAR
+   Default record    :  CLEAN
+
+
+Test Case 15 		(Key = 4.1.1.2.)
+   Score             :  721 or more
+   Affordability     :  AFFORDABLE
+   Bankruptcy status :  CLEAR
+   Default record    :  RECENT
+
+
+Test Case 16 		(Key = 4.2.1.1.)
+   Score             :  721 or more
+   Affordability     :  STRETCHED
+   Bankruptcy status :  CLEAR
+   Default record    :  CLEAN
+
+
+Test Case 17 		(Key = 4.2.1.2.)
+   Score             :  721 or more
+   Affordability     :  STRETCHED
+   Bankruptcy status :  CLEAR
+   Default record    :  RECENT
+

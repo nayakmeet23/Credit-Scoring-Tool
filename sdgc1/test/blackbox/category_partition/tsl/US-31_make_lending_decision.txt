@@ -1,0 +1,21 @@
+# US-31 make_lending_decision(score, affordability_status, bankruptcy_status, default_category)
+# As a loan officer, I want an automatic approve/refer/decline decision, so that simple cases are decided instantly.
+
+Parameters:
+    Score:
+        out of range.               [error]
+        under 561.
+        561 to 720.
+        721 or more.
+    Affordability:
+        AFFORDABLE.
+        STRETCHED.
+        UNAFFORDABLE.               [single]
+    Bankruptcy status:
+        CLEAR.
+        HIGH_RISK.                  [single]
+        BLOCK.                      [single]
+    Default record:
+        CLEAN.
+        RECENT.
+        SEVERE.                     [single]

@@ -80,5 +80,30 @@ class TestInterestRate(unittest.TestCase):
             self.assertTrue(BASE_RATES[band] - 0.5 <= rate <= BASE_RATES[band] + 3.0)
 
 
+class TestLendingDecision(unittest.TestCase):
+    """US-31: oracle = independent rule table."""
+
+    def test_random_applications(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            score = rng.randint(-20, 1020)
+            affordability = rng.choice(["AFFORDABLE", "STRETCHED", "UNAFFORDABLE"])
+            bankruptcy = rng.choice(["CLEAR", "HIGH_RISK", "BLOCK"])
+            defaults = rng.choice(["CLEAN", "HISTORIC", "RECENT", "SEVERE"])
+            if not 0 <= score <= 999:
+                with self.assertRaises(ValueError):
+                    make_lending_decision(score, affordability, bankruptcy, defaults)
+                continue
+            if (bankruptcy == "BLOCK" or defaults == "SEVERE" or affordability == "UNAFFORDABLE"
+                    or score < 561):
+                expected = "DECLINE"
+            elif score >= 721 and affordability == "AFFORDABLE" and bankruptcy == "CLEAR":
+                expected = "APPROVE"
+            else:
+                expected = "REFER"
+            self.assertEqual(make_lending_decision(score, affordability, bankruptcy, defaults),
+                             expected)
+
+
 if __name__ == "__main__":
     unittest.main()

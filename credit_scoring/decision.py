@@ -105,7 +105,17 @@ class LendingDecisionEngine:
 
         Raises ValueError for a score outside 0-999.
         """
-        raise NotImplementedError("US-31 not implemented yet")
+        if score < 0 or score > 999:
+            raise ValueError("Score must be between 0 and 999")
+        if bankruptcy_status == "BLOCK" or default_category == "SEVERE":
+            return "DECLINE"
+        if affordability_status == "UNAFFORDABLE":
+            return "DECLINE"
+        if score >= 721 and affordability_status == "AFFORDABLE" and bankruptcy_status == "CLEAR":
+            return "APPROVE"
+        if score >= 561:
+            return "REFER"
+        return "DECLINE"
 
 
     @staticmethod
