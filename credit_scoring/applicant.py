@@ -117,7 +117,15 @@ class ApplicantManager:
 
         Raises ValueError if a name is missing or the sequence is outside 1-9999.
         """
-        raise NotImplementedError("US-04 not implemented yet")
+        if not first_name or not last_name:
+            raise ValueError("First name and last name are required")
+        if sequence < 1 or sequence > MAX_SEQUENCE:
+            raise ValueError("Sequence must be between 1 and 9999")
+        last_part = last_name.strip().upper()[:3]
+        first_part = first_name.strip().upper()[:2]
+        if len(last_part) < 3:
+            last_part = last_part + "X" * (3 - len(last_part))
+        return "{}{}-{:04d}".format(last_part, first_part, sequence)
 
 
     @staticmethod

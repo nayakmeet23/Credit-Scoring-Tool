@@ -100,5 +100,26 @@ class TestValidateEmail(unittest.TestCase):
         self.assertGreater(accepted, 0, "random generator never produced a valid e-mail")
 
 
+class TestGenerateApplicantId(unittest.TestCase):
+    """US-04: oracle = format and content properties of the id."""
+
+    def test_random_names_and_sequences(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            first = random_text(rng, string.ascii_letters, 0, 8)
+            last = random_text(rng, string.ascii_letters, 0, 8)
+            sequence = rng.randint(-10, 10010)
+            if not first or not last or not 1 <= sequence <= 9999:
+                with self.assertRaises(ValueError):
+                    generate_applicant_id(first, last, sequence)
+                continue
+            result = generate_applicant_id(first, last, sequence)
+            letters, number = result.split("-")
+            self.assertEqual(int(number), sequence)
+            self.assertEqual(len(number), 4)
+            self.assertTrue(letters.startswith(last.upper()[:3]))
+            self.assertTrue(letters[3:] == first.upper()[:2])
+
+
 if __name__ == "__main__":
     unittest.main()

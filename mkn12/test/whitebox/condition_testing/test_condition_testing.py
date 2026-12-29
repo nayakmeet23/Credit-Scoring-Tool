@@ -122,5 +122,30 @@ class TestValidateEmailConditions(unittest.TestCase):
     pass
 
 
+# US-04 generate_applicant_id - 3 decision(s)
+#   D1: not first_name or not last_name   [c1 = not first_name, c2 = not last_name]
+#   D2: sequence < 1 or sequence > MAX_SEQUENCE   [c1 = sequence < 1, c2 = sequence > MAX_SEQUENCE]
+#   D3: len(last_part) < 3   [c1 = len(last_part) < 3]
+@truth_table(generate_applicant_id, "D1", [
+    ("TT", ('', '', -4), ValueError),
+    ("TF", ('', 'Li', 1), ValueError),
+    ("FT", ('Sai', '', 42), ValueError),
+    ("FF", ('pk', 'uU', 6), 'UUXPK-0006'),
+])
+@truth_table(generate_applicant_id, "D2", [
+    ("TF", ('Jo', 'Li', 0), ValueError),
+    ("FT", ('Sai', 'Ng', 10001), ValueError),
+    ("FF", ('pk', 'uU', 6), 'UUXPK-0006'),
+], infeasible={
+    "TT": "the two conditions contradict: sequence < 1 and sequence > 9999 cannot both be true",
+})
+@truth_table(generate_applicant_id, "D3", [
+    ("T", ('pk', 'uU', 6), 'UUXPK-0006'),
+    ("F", ('A', 'Nayak', 5), 'NAYA-0005'),
+])
+class TestGenerateApplicantIdConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

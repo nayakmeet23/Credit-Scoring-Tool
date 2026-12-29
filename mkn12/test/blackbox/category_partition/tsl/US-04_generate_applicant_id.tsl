@@ -1,0 +1,64 @@
+
+Test Case 1  		<error>
+   First name :  empty
+
+
+Test Case 2  		<error>
+   Surname :  empty
+
+
+Test Case 3  		<error>
+   Sequence :  below 1
+
+
+Test Case 4  		<error>
+   Sequence :  above 9999
+
+
+Test Case 5  		(Key = 2.2.3.)
+   First name :  one letter
+   Surname    :  shorter than 3 letters
+   Sequence   :  1 to 9
+
+
+Test Case 6  		(Key = 2.2.4.)
+   First name :  one letter
+   Surname    :  shorter than 3 letters
+   Sequence   :  10 to 9999
+
+
+Test Case 7  		(Key = 2.3.3.)
+   First name :  one letter
+   Surname    :  3 or more letters
+   Sequence   :  1 to 9
+
+
+Test Case 8  		(Key = 2.3.4.)
+   First name :  one letter
+   Surname    :  3 or more letters
+   Sequence   :  10 to 9999
+
+
+Test Case 9  		(Key = 3.2.3.)
+   First name :  two or more letters
+   Surname    :  shorter than 3 letters
+   Sequence   :  1 to 9
+
+
+Test Case 10 		(Key = 3.2.4.)
+   First name :  two or more letters
+   Surname    :  shorter than 3 letters
+   Sequence   :  10 to 9999
+
+
+Test Case 11 		(Key = 3.3.3.)
+   First name :  two or more letters
+   Surname    :  3 or more letters
+   Sequence   :  1 to 9
+
+
+Test Case 12 		(Key = 3.3.4.)
+   First name :  two or more letters
+   Surname    :  3 or more letters
+   Sequence   :  10 to 9999
+

@@ -87,5 +87,20 @@ class TestValidateEmail(unittest.TestCase):
         self.assertEqual(explore(self, validate_email, steps), 9)
 
 
+class TestGenerateApplicantId(unittest.TestCase):
+    """US-04: 6 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step(("Sai", "Chenagani", 15), "CHESA-0015", "... & !(len(L3) < 3)", "negate len(L3) < 3"),
+            Step(("Sai", "Ng", 15), "NGXSA-0015", "... & len(L3) < 3", "negate seq > 9999"),
+            Step(("Sai", "Ng", 10001), ValueError, "... & !(seq<1) & seq>9999", "negate seq < 1"),
+            Step(("Sai", "Ng", -4), ValueError, "!noF & !noL & seq<1", "negate last name present"),
+            Step(("Sai", "", -4), ValueError, "!noF & noL", "negate first name present"),
+            Step(("", "", -4), ValueError, "noF", "nothing left to negate"),
+        ]
+        self.assertEqual(explore(self, generate_applicant_id, steps), 6)
+
+
 if __name__ == "__main__":
     unittest.main()

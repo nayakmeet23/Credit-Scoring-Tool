@@ -122,5 +122,24 @@ class TestValidateEmailFrames(unittest.TestCase):
     pass
 
 
+# US-04 generate_applicant_id - 12 frames from tsl/US-04_generate_applicant_id.tsl
+@tsl_frames(generate_applicant_id, os.path.join(TSL, "US-04_generate_applicant_id.tsl"), [
+    (1, ('', 'Nayak', 7), ValueError),
+    (2, ('Meet', '', 7), ValueError),
+    (3, ('Meet', 'Nayak', 0), ValueError),
+    (4, ('Meet', 'Nayak', 10000), ValueError),
+    (5, ('M', 'Li', 7), 'LIXM-0007'),
+    (6, ('M', 'Li', 9999), 'LIXM-9999'),
+    (7, ('M', 'Nayak', 7), 'NAYM-0007'),
+    (8, ('M', 'Nayak', 9999), 'NAYM-9999'),
+    (9, ('Meet', 'Li', 7), 'LIXME-0007'),
+    (10, ('Meet', 'Li', 9999), 'LIXME-9999'),
+    (11, ('Meet', 'Nayak', 7), 'NAYME-0007'),
+    (12, ('Meet', 'Nayak', 9999), 'NAYME-9999'),
+])
+class TestGenerateApplicantIdFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

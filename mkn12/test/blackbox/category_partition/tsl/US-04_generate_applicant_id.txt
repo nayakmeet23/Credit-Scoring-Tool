@@ -1,0 +1,17 @@
+# US-04 generate_applicant_id(first_name, last_name, sequence)
+# As a loan officer, I want every applicant to get a readable unique id, so that I can find their file quickly.
+
+Parameters:
+    First name:
+        empty.                      [error]
+        one letter.
+        two or more letters.
+    Surname:
+        empty.                      [error]
+        shorter than 3 letters.
+        3 or more letters.
+    Sequence:
+        below 1.                    [error]
+        above 9999.                 [error]
+        1 to 9.
+        10 to 9999.

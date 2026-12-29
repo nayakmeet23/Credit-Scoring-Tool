@@ -71,5 +71,23 @@ class TestValidateEmail(unittest.TestCase):
     pass
 
 
+# US-04 boundaries: sequence 1 and 9999, surname length 3, first name length 2
+@cases(generate_applicant_id, [
+    ("sequence_0", ("Meet", "Nayak", 0), ValueError),
+    ("sequence_1", ("Meet", "Nayak", 1), "NAYME-0001"),
+    ("sequence_2", ("Meet", "Nayak", 2), "NAYME-0002"),
+    ("sequence_9998", ("Meet", "Nayak", 9998), "NAYME-9998"),
+    ("sequence_9999", ("Meet", "Nayak", 9999), "NAYME-9999"),
+    ("sequence_10000", ("Meet", "Nayak", 10000), ValueError),
+    ("surname_length_1", ("Meet", "O", 5), "OXXME-0005"),
+    ("surname_length_2", ("Meet", "Li", 5), "LIXME-0005"),
+    ("surname_length_3", ("Meet", "Lee", 5), "LEEME-0005"),
+    ("surname_length_4", ("Meet", "Long", 5), "LONME-0005"),
+    ("first_name_length_1", ("A", "Nayak", 5), "NAYA-0005"),
+])
+class TestGenerateApplicantId(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
