@@ -58,5 +58,19 @@ class TestInterestRate(unittest.TestCase):
     pass
 
 
+# US-31: S1 raise | S2 DECLINE (block/severe) | S3 DECLINE (unaffordable) | S4 APPROVE
+#        S5 REFER | S6 DECLINE (score)
+@cases(make_lending_decision, [
+    ("s1_raise", (-1, "AFFORDABLE", "CLEAR", "CLEAN"), ValueError),
+    ("s2_block", (800, "AFFORDABLE", "BLOCK", "CLEAN"), "DECLINE"),
+    ("s3_unaffordable", (800, "UNAFFORDABLE", "CLEAR", "CLEAN"), "DECLINE"),
+    ("s4_approve", (800, "AFFORDABLE", "CLEAR", "CLEAN"), "APPROVE"),
+    ("s5_refer", (600, "AFFORDABLE", "CLEAR", "CLEAN"), "REFER"),
+    ("s6_low_score", (100, "AFFORDABLE", "CLEAR", "CLEAN"), "DECLINE"),
+])
+class TestLendingDecision(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

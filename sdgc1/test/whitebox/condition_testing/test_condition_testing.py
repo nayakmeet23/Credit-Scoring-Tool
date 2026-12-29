@@ -125,5 +125,46 @@ class TestDetermineInterestRateConditions(unittest.TestCase):
     pass
 
 
+# US-31 make_lending_decision - 5 decision(s)
+#   D1: score < 0 or score > 999   [c1 = score < 0, c2 = score > 999]
+#   D2: bankruptcy_status == "BLOCK" or default_category == "SEVERE"   [c1 = bankruptcy_status == "BLOCK", c2 = default_category == "SEVERE"]
+#   D3: affordability_status == "UNAFFORDABLE"   [c1 = affordability_status == "UNAFFORDABLE"]
+#   D4: score >= 721 and affordability_status == "AFFORDABLE" and bankruptcy_status == "CLEAR"   [c1 = score >= 721, c2 = affordability_status == "AFFORDABLE", c3 = bankruptcy_status == "CLEAR"]
+#   D5: score >= 561   [c1 = score >= 561]
+@truth_table(make_lending_decision, "D1", [
+    ("TF", (-5, 'STRETCHED', 'BLOCK', 'CLEAN'), ValueError),
+    ("FT", (1000, 'AFFORDABLE', 'CLEAR', 'CLEAN'), ValueError),
+    ("FF", (2, 'STRETCHED', 'BLOCK', 'CLEAN'), 'DECLINE'),
+], infeasible={
+    "TT": "the two conditions contradict: score < 0 and score > 999 cannot both be true",
+})
+@truth_table(make_lending_decision, "D2", [
+    ("TT", (71, 'STRETCHED', 'BLOCK', 'SEVERE'), 'DECLINE'),
+    ("TF", (2, 'STRETCHED', 'BLOCK', 'CLEAN'), 'DECLINE'),
+    ("FT", (603, 'STRETCHED', 'CLEAR', 'SEVERE'), 'DECLINE'),
+    ("FF", (0, 'AFFORDABLE', 'CLEAR', 'CLEAN'), 'DECLINE'),
+])
+@truth_table(make_lending_decision, "D3", [
+    ("T", (900, 'UNAFFORDABLE', 'CLEAR', 'CLEAN'), 'DECLINE'),
+    ("F", (0, 'AFFORDABLE', 'CLEAR', 'CLEAN'), 'DECLINE'),
+])
+@truth_table(make_lending_decision, "D4", [
+    ("TTT", (721, 'AFFORDABLE', 'CLEAR', 'CLEAN'), 'APPROVE'),
+    ("TTF", (800, 'AFFORDABLE', 'HIGH_RISK', 'CLEAN'), 'REFER'),
+    ("TFT", (900, 'STRETCHED', 'CLEAR', 'CLEAN'), 'REFER'),
+    ("TFF", (888, 'STRETCHED', 'HIGH_RISK', 'CLEAN'), 'REFER'),
+    ("FTT", (0, 'AFFORDABLE', 'CLEAR', 'CLEAN'), 'DECLINE'),
+    ("FTF", (12, 'AFFORDABLE', 'HIGH_RISK', 'CLEAN'), 'DECLINE'),
+    ("FFT", (28, 'STRETCHED', 'CLEAR', 'RECENT'), 'DECLINE'),
+    ("FFF", (94, 'STRETCHED', 'HIGH_RISK', 'CLEAN'), 'DECLINE'),
+])
+@truth_table(make_lending_decision, "D5", [
+    ("T", (900, 'STRETCHED', 'CLEAR', 'CLEAN'), 'REFER'),
+    ("F", (0, 'AFFORDABLE', 'CLEAR', 'CLEAN'), 'DECLINE'),
+])
+class TestMakeLendingDecisionConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

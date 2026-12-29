@@ -99,5 +99,29 @@ class TestDetermineInterestRateFrames(unittest.TestCase):
     pass
 
 
+# US-31 make_lending_decision - 17 frames from tsl/US-31_make_lending_decision.tsl
+@tsl_frames(make_lending_decision, os.path.join(TSL, "US-31_make_lending_decision.tsl"), [
+    (1, (-1, 'AFFORDABLE', 'CLEAR', 'CLEAN'), ValueError),
+    (2, (800, 'UNAFFORDABLE', 'CLEAR', 'CLEAN'), 'DECLINE'),
+    (3, (800, 'AFFORDABLE', 'HIGH_RISK', 'CLEAN'), 'REFER'),
+    (4, (800, 'AFFORDABLE', 'BLOCK', 'CLEAN'), 'DECLINE'),
+    (5, (800, 'AFFORDABLE', 'CLEAR', 'SEVERE'), 'DECLINE'),
+    (6, (500, 'AFFORDABLE', 'CLEAR', 'CLEAN'), 'DECLINE'),
+    (7, (500, 'AFFORDABLE', 'CLEAR', 'RECENT'), 'DECLINE'),
+    (8, (500, 'STRETCHED', 'CLEAR', 'CLEAN'), 'DECLINE'),
+    (9, (500, 'STRETCHED', 'CLEAR', 'RECENT'), 'DECLINE'),
+    (10, (650, 'AFFORDABLE', 'CLEAR', 'CLEAN'), 'REFER'),
+    (11, (650, 'AFFORDABLE', 'CLEAR', 'RECENT'), 'REFER'),
+    (12, (650, 'STRETCHED', 'CLEAR', 'CLEAN'), 'REFER'),
+    (13, (650, 'STRETCHED', 'CLEAR', 'RECENT'), 'REFER'),
+    (14, (800, 'AFFORDABLE', 'CLEAR', 'CLEAN'), 'APPROVE'),
+    (15, (800, 'AFFORDABLE', 'CLEAR', 'RECENT'), 'APPROVE'),
+    (16, (800, 'STRETCHED', 'CLEAR', 'CLEAN'), 'REFER'),
+    (17, (800, 'STRETCHED', 'CLEAR', 'RECENT'), 'REFER'),
+])
+class TestMakeLendingDecisionFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

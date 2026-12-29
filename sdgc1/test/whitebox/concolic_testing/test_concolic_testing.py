@@ -82,5 +82,33 @@ class TestInterestRate(unittest.TestCase):
         self.assertEqual(explore(self, determine_interest_rate, steps), 12)
 
 
+class TestLendingDecision(unittest.TestCase):
+    """US-31: 10 feasible paths (2 UNSAT branches)."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((800, "AFFORDABLE", "CLEAR", "CLEAN"), "APPROVE",
+                 "valid & !BLOCK & !SEVERE & !UNAFF & x>=721 & AFF & CLEAR", "negate CLEAR"),
+            Step((800, "AFFORDABLE", "HIGH_RISK", "CLEAN"), "REFER",
+                 "... & x>=721 & AFF & !CLEAR & x>=561 (x<561 UNSAT)", "negate AFF"),
+            Step((800, "STRETCHED", "HIGH_RISK", "CLEAN"), "REFER",
+                 "... & x>=721 & !AFF & x>=561 (x<561 UNSAT)", "negate x>=721"),
+            Step((600, "STRETCHED", "HIGH_RISK", "CLEAN"), "REFER", "... & x<721 & x>=561",
+                 "negate x>=561"),
+            Step((400, "STRETCHED", "HIGH_RISK", "CLEAN"), "DECLINE", "... & x<721 & x<561",
+                 "negate !UNAFF"),
+            Step((400, "UNAFFORDABLE", "HIGH_RISK", "CLEAN"), "DECLINE", "... & UNAFF",
+                 "negate !SEVERE"),
+            Step((400, "UNAFFORDABLE", "HIGH_RISK", "SEVERE"), "DECLINE", "valid & !BLOCK & SEVERE",
+                 "negate !BLOCK"),
+            Step((400, "UNAFFORDABLE", "BLOCK", "SEVERE"), "DECLINE", "valid & BLOCK",
+                 "negate x <= 999"),
+            Step((1400, "UNAFFORDABLE", "BLOCK", "SEVERE"), ValueError, "x >= 0 & x > 999",
+                 "negate x >= 0"),
+            Step((-4, "UNAFFORDABLE", "BLOCK", "SEVERE"), ValueError, "x < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, make_lending_decision, steps), 10)
+
+
 if __name__ == "__main__":
     unittest.main()

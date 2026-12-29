@@ -124,5 +124,40 @@ class TestInterestRate(unittest.TestCase):
     pass
 
 
+# US-31 make_lending_decision(x, a, k, d)
+D_START = [("x < 0", False), ("x > 999", False), ("k == 'BLOCK'", False),
+           ("d == 'SEVERE'", False), ("a == 'UNAFFORDABLE'", False)]
+
+
+def _dec(x, a="AFFORDABLE", k="CLEAR", d="CLEAN"):
+    return {"x": x, "a": a, "k": k, "d": d}
+
+
+DECISION_PATHS = [
+    P("P1", [("x < 0", True)], _dec(-1), ValueError),
+    P("P2", [("x < 0", False), ("x > 999", True)], _dec(1000), ValueError),
+    P("P3", D_START[:2] + [("k == 'BLOCK'", True)], _dec(900, k="BLOCK"), "DECLINE"),
+    P("P4", D_START[:3] + [("d == 'SEVERE'", True)], _dec(900, d="SEVERE"), "DECLINE"),
+    P("P5", D_START[:4] + [("a == 'UNAFFORDABLE'", True)], _dec(900, a="UNAFFORDABLE"), "DECLINE"),
+    P("P6", D_START + [("x >= 721", True), ("a == 'AFFORDABLE'", True), ("k == 'CLEAR'", True)],
+      _dec(900), "APPROVE"),
+    P("P7", D_START + [("x >= 721", True), ("a == 'AFFORDABLE'", True), ("k == 'CLEAR'", False),
+                       ("x >= 561", True)], _dec(900, k="HIGH_RISK"), "REFER"),
+    X("X1", D_START + [("x >= 721", True), ("a == 'AFFORDABLE'", True), ("k == 'CLEAR'", False),
+                       ("x >= 561", False)], "x >= 721 contradicts x < 561"),
+    P("P8", D_START + [("x >= 721", True), ("a == 'AFFORDABLE'", False), ("x >= 561", True)],
+      _dec(900, a="STRETCHED"), "REFER"),
+    X("X2", D_START + [("x >= 721", True), ("a == 'AFFORDABLE'", False), ("x >= 561", False)],
+      "x >= 721 contradicts x < 561"),
+    P("P9", D_START + [("x >= 721", False), ("x >= 561", True)], _dec(650), "REFER"),
+    P("P10", D_START + [("x >= 721", False), ("x >= 561", False)], _dec(450), "DECLINE"),
+]
+
+
+@symbolic_cases(make_lending_decision, DECISION_PATHS, ["x", "a", "k", "d"])
+class TestLendingDecision(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

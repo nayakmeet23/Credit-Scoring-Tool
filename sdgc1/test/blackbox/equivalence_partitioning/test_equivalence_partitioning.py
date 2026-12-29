@@ -74,5 +74,25 @@ class TestInterestRate(unittest.TestCase):
     pass
 
 
+# US-31 make_lending_decision(score, affordability, bankruptcy, default)
+# EC1 strong + affordable + clear (APPROVE) | EC2 undischarged bankrupt | EC3 SEVERE defaults
+# EC4 UNAFFORDABLE | EC5 strong but STRETCHED (REFER) | EC6 strong but HIGH_RISK bankruptcy
+# EC7 fair score (REFER) | EC8 low score (DECLINE) | EC9 score outside 0-999 (I)
+@cases(make_lending_decision, [
+    ("ec1_approve", (800, "AFFORDABLE", "CLEAR", "CLEAN"), "APPROVE"),
+    ("ec2_bankrupt", (800, "AFFORDABLE", "BLOCK", "CLEAN"), "DECLINE"),
+    ("ec3_severe_defaults", (800, "AFFORDABLE", "CLEAR", "SEVERE"), "DECLINE"),
+    ("ec4_unaffordable", (800, "UNAFFORDABLE", "CLEAR", "CLEAN"), "DECLINE"),
+    ("ec5_stretched", (800, "STRETCHED", "CLEAR", "CLEAN"), "REFER"),
+    ("ec6_high_risk", (800, "AFFORDABLE", "HIGH_RISK", "CLEAN"), "REFER"),
+    ("ec7_fair_score", (650, "AFFORDABLE", "CLEAR", "CLEAN"), "REFER"),
+    ("ec8_low_score", (500, "AFFORDABLE", "CLEAR", "CLEAN"), "DECLINE"),
+    ("ec9_score_too_high", (1000, "AFFORDABLE", "CLEAR", "CLEAN"), ValueError),
+    ("ec9_score_negative", (-1, "AFFORDABLE", "CLEAR", "CLEAN"), ValueError),
+])
+class TestLendingDecision(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
