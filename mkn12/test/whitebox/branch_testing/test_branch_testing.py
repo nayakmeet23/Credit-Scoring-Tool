@@ -60,5 +60,16 @@ class TestValidateEmail(unittest.TestCase):
     pass
 
 
+# US-04: D1 names missing | D2 sequence | D3 surname shorter than 3
+@cases(generate_applicant_id, [
+    ("d1T", ("Meet", "", 3), ValueError),
+    ("d1F_d2T", ("Meet", "Nayak", 10000), ValueError),
+    ("d1F_d2F_d3T", ("Meet", "Ng", 3), "NGXME-0003"),
+    ("d1F_d2F_d3F", ("Meet", "Nayak", 3), "NAYME-0003"),
+])
+class TestGenerateApplicantId(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -81,5 +81,21 @@ class TestValidateEmail(unittest.TestCase):
     pass
 
 
+# US-04 generate_applicant_id(first_name, last_name, sequence)
+# EC1 normal names, sequence 1-9999 | EC2 surname under 3 letters (padded)
+# EC3 missing first name | EC4 missing last name | EC5 sequence < 1
+# EC6 sequence > 9999
+@cases(generate_applicant_id, [
+    ("ec1_normal", ("Meet", "Nayak", 1), "NAYME-0001"),
+    ("ec2_short_surname_padded", ("Jo", "Li", 12), "LIXJO-0012"),
+    ("ec3_missing_first_name", ("", "Nayak", 1), ValueError),
+    ("ec4_missing_last_name", ("Meet", "", 1), ValueError),
+    ("ec5_sequence_below_range", ("Meet", "Nayak", 0), ValueError),
+    ("ec6_sequence_above_range", ("Meet", "Nayak", 10000), ValueError),
+])
+class TestGenerateApplicantId(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

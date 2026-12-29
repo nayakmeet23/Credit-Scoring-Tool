@@ -61,5 +61,15 @@ class TestValidateEmail(unittest.TestCase):
     pass
 
 
+# US-04: S1 raise names | S2 raise sequence | S3 build parts + pad + return
+@cases(generate_applicant_id, [
+    ("s1_missing_name", ("", "Li", 1), ValueError),
+    ("s2_bad_sequence", ("Jo", "Li", 0), ValueError),
+    ("s3_padding_and_return", ("Jo", "Li", 1), "LIXJO-0001"),
+])
+class TestGenerateApplicantId(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

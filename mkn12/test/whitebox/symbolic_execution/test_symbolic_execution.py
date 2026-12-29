@@ -124,5 +124,33 @@ class TestValidateEmail(unittest.TestCase):
     pass
 
 
+# --------------------------------------------------------------------------
+# US-04 generate_applicant_id(first_name, last_name, sequence)
+# --------------------------------------------------------------------------
+NO_FIRST, NO_LAST = "not first_name", "not last_name"
+SEQ_LOW, SEQ_HIGH = "sequence < 1", "sequence > 9999"
+PAD = "len(last_name.strip().upper()[:3]) < 3"
+NAMES_OK = [(NO_FIRST, False), (NO_LAST, False), (SEQ_LOW, False), (SEQ_HIGH, False)]
+ID_PATHS = [
+    P("P1", [(NO_FIRST, True)], {"first_name": "", "last_name": "Nayak", "sequence": 1},
+      ValueError),
+    P("P2", [(NO_FIRST, False), (NO_LAST, True)],
+      {"first_name": "Meet", "last_name": "", "sequence": 1}, ValueError),
+    P("P3", [(NO_FIRST, False), (NO_LAST, False), (SEQ_LOW, True)],
+      {"first_name": "Meet", "last_name": "Nayak", "sequence": 0}, ValueError),
+    P("P4", [(NO_FIRST, False), (NO_LAST, False), (SEQ_LOW, False), (SEQ_HIGH, True)],
+      {"first_name": "Meet", "last_name": "Nayak", "sequence": 10000}, ValueError),
+    P("P5", NAMES_OK + [(PAD, True)], {"first_name": "Jo", "last_name": "Li", "sequence": 7},
+      "LIXJO-0007", symbolic_output="L[:3]+'X'*(3-len) + F[:2] + '-' + seq"),
+    P("P6", NAMES_OK + [(PAD, False)], {"first_name": "Meet", "last_name": "Nayak", "sequence": 7},
+      "NAYME-0007", symbolic_output="L[:3] + F[:2] + '-' + seq"),
+]
+
+
+@symbolic_cases(generate_applicant_id, ID_PATHS, ["first_name", "last_name", "sequence"])
+class TestGenerateApplicantId(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
