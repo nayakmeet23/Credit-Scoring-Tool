@@ -57,5 +57,20 @@ class TestScoreCreditUtilisation(unittest.TestCase):
     pass
 
 
+# US-13: S1 raise negative | S2 raise average | S3 return 0 | S4 points=100 | S5 points=75
+#        S6 points=50 | S7 points=25 + minus 15 + return
+@cases(score_credit_history_length, [
+    ("s1_negative", (-1, -1), ValueError),
+    ("s2_average_too_big", (6, 7), ValueError),
+    ("s3_too_new", (0, 0), 0),
+    ("s4_100", (120, 60), 100),
+    ("s5_75", (60, 60), 75),
+    ("s6_50", (24, 24), 50),
+    ("s7_25_minus_15", (6, 0), 10),
+])
+class TestScoreCreditHistoryLength(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

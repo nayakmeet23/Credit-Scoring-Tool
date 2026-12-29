@@ -1,0 +1,16 @@
+# US-13 score_credit_history_length(oldest_account_months, average_account_months)
+# As a credit analyst, I want the length of credit history scored, so that thin files are treated with care.
+
+Parameters:
+    Oldest account:
+        negative.                   [error]
+        under 6 months.             [property Short]
+        6 to 23 months.
+        24 to 59 months.
+        60 to 119 months.
+        120 months or more.
+    Average account age:
+        negative.                   [error]
+        older than oldest.          [error]
+        under 12 months.
+        12 months or more.          [if !Short]

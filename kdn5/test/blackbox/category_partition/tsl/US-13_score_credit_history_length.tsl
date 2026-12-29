@@ -1,0 +1,57 @@
+
+Test Case 1  		<error>
+   Oldest account :  negative
+
+
+Test Case 2  		<error>
+   Average account age :  negative
+
+
+Test Case 3  		<error>
+   Average account age :  older than oldest
+
+
+Test Case 4  		(Key = 2.3.)
+   Oldest account      :  under 6 months
+   Average account age :  under 12 months
+
+
+Test Case 5  		(Key = 3.3.)
+   Oldest account      :  6 to 23 months
+   Average account age :  under 12 months
+
+
+Test Case 6  		(Key = 3.4.)
+   Oldest account      :  6 to 23 months
+   Average account age :  12 months or more
+
+
+Test Case 7  		(Key = 4.3.)
+   Oldest account      :  24 to 59 months
+   Average account age :  under 12 months
+
+
+Test Case 8  		(Key = 4.4.)
+   Oldest account      :  24 to 59 months
+   Average account age :  12 months or more
+
+
+Test Case 9  		(Key = 5.3.)
+   Oldest account      :  60 to 119 months
+   Average account age :  under 12 months
+
+
+Test Case 10 		(Key = 5.4.)
+   Oldest account      :  60 to 119 months
+   Average account age :  12 months or more
+
+
+Test Case 11 		(Key = 6.3.)
+   Oldest account      :  120 months or more
+   Average account age :  under 12 months
+
+
+Test Case 12 		(Key = 6.4.)
+   Oldest account      :  120 months or more
+   Average account age :  12 months or more
+

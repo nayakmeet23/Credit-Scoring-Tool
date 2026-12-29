@@ -109,5 +109,47 @@ class TestScoreCreditUtilisationConditions(unittest.TestCase):
     pass
 
 
+# US-13 score_credit_history_length - 7 decision(s)
+#   D1: oldest_account_months < 0 or average_account_months < 0   [c1 = oldest_account_months < 0, c2 = average_account_months < 0]
+#   D2: average_account_months > oldest_account_months   [c1 = average_account_months > oldest_account_months]
+#   D3: oldest_account_months < 6   [c1 = oldest_account_months < 6]
+#   D4: oldest_account_months >= 120   [c1 = oldest_account_months >= 120]
+#   D5: oldest_account_months >= 60   [c1 = oldest_account_months >= 60]
+#   D6: oldest_account_months >= 24   [c1 = oldest_account_months >= 24]
+#   D7: average_account_months < 12   [c1 = average_account_months < 12]
+@truth_table(score_credit_history_length, "D1", [
+    ("TT", (-3, -4), ValueError),
+    ("TF", (-3, 0), ValueError),
+    ("FT", (0, -1), ValueError),
+    ("FF", (5, 5), 0),
+])
+@truth_table(score_credit_history_length, "D2", [
+    ("T", (3, 4), ValueError),
+    ("F", (5, 5), 0),
+])
+@truth_table(score_credit_history_length, "D3", [
+    ("T", (5, 5), 0),
+    ("F", (6, 6), 10),
+])
+@truth_table(score_credit_history_length, "D4", [
+    ("T", (217, 4), 85),
+    ("F", (6, 6), 10),
+])
+@truth_table(score_credit_history_length, "D5", [
+    ("T", (65, 6), 60),
+    ("F", (6, 6), 10),
+])
+@truth_table(score_credit_history_length, "D6", [
+    ("T", (40, 8), 35),
+    ("F", (6, 6), 10),
+])
+@truth_table(score_credit_history_length, "D7", [
+    ("T", (6, 6), 10),
+    ("F", (50, 50), 50),
+])
+class TestScoreCreditHistoryLengthConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

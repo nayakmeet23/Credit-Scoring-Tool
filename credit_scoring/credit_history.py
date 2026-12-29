@@ -90,7 +90,23 @@ class CreditHistoryScorer:
 
         Raises ValueError for negative ages or an average older than the oldest.
         """
-        raise NotImplementedError("US-13 not implemented yet")
+        if oldest_account_months < 0 or average_account_months < 0:
+            raise ValueError("Account ages cannot be negative")
+        if average_account_months > oldest_account_months:
+            raise ValueError("Average account age cannot exceed the oldest account age")
+        if oldest_account_months < 6:
+            return 0
+        if oldest_account_months >= 120:
+            points = 100
+        elif oldest_account_months >= 60:
+            points = 75
+        elif oldest_account_months >= 24:
+            points = 50
+        else:
+            points = 25
+        if average_account_months < 12:
+            points -= 15
+        return points
 
 
     @staticmethod

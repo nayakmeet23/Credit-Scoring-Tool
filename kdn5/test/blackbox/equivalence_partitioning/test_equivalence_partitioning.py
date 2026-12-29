@@ -69,5 +69,22 @@ class TestScoreCreditUtilisation(unittest.TestCase):
     pass
 
 
+# US-13 score_credit_history_length(oldest, average)
+# oldest: EC1 < 6 | EC2 6-24 | EC3 24-60 | EC4 60-120 | EC5 >= 120
+# average: EC6 < 12 | EC7 >= 12 | invalid: EC8 negative | EC9 average > oldest
+@cases(score_credit_history_length, [
+    ("ec1_too_new", (5, 2), 0),
+    ("ec2_ec7_short", (12, 12), 25),
+    ("ec3_ec7_medium", (30, 20), 50),
+    ("ec4_ec7_long", (70, 30), 75),
+    ("ec5_ec7_very_long", (130, 70), 100),
+    ("ec5_ec6_young_average", (130, 10), 85),
+    ("ec8_negative", (-1, 0), ValueError),
+    ("ec9_average_above_oldest", (10, 20), ValueError),
+])
+class TestScoreCreditHistoryLength(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
