@@ -142,5 +142,32 @@ class TestScoreEmploymentStabilityConditions(unittest.TestCase):
     pass
 
 
+# US-22 calculate_debt_to_income_ratio - 4 decision(s)
+#   D1: monthly_debt_payments < 0 or gross_monthly_income < 0   [c1 = monthly_debt_payments < 0, c2 = gross_monthly_income < 0]
+#   D2: gross_monthly_income == 0   [c1 = gross_monthly_income == 0]
+#   D3: monthly_debt_payments == 0   [c1 = monthly_debt_payments == 0]
+#   D4: ratio > MAX_DTI   [c1 = ratio > MAX_DTI]
+@truth_table(calculate_debt_to_income_ratio, "D1", [
+    ("TT", (-1, -1), ValueError),
+    ("TF", (-1, 0), ValueError),
+    ("FT", (0, -1), ValueError),
+    ("FF", (0, 0), 0.0),
+])
+@truth_table(calculate_debt_to_income_ratio, "D2", [
+    ("T", (0, 0), 0.0),
+    ("F", (0, 1), 0.0),
+])
+@truth_table(calculate_debt_to_income_ratio, "D3", [
+    ("T", (0, 0), 0.0),
+    ("F", (1, 0), 10.0),
+])
+@truth_table(calculate_debt_to_income_ratio, "D4", [
+    ("T", (11, 1), 10.0),
+    ("F", (0, 1), 0.0),
+])
+class TestCalculateDebtToIncomeRatioConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -88,5 +88,20 @@ class TestEmploymentStability(unittest.TestCase):
         self.assertEqual(explore(self, score_employment_stability, steps), 12)
 
 
+class TestDebtToIncomeRatio(unittest.TestCase):
+    """US-22: 6 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((450, 3000), 0.15, "d,i >= 0 & i != 0 & d/i <= 10", "negate d/i <= 10"),
+            Step((45000, 3000), 10.0, "... & i != 0 & d/i > 10", "negate i != 0"),
+            Step((45000, 0), 10.0, "... & i == 0 & d != 0", "negate d != 0"),
+            Step((0, 0), 0.0, "... & i == 0 & d == 0", "negate i >= 0"),
+            Step((0, -1), ValueError, "d >= 0 & i < 0", "negate d >= 0"),
+            Step((-1, -1), ValueError, "d < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, calculate_debt_to_income_ratio, steps), 6)
+
+
 if __name__ == "__main__":
     unittest.main()

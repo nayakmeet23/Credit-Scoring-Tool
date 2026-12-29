@@ -73,5 +73,19 @@ class TestEmploymentStability(unittest.TestCase):
     pass
 
 
+# US-22 boundaries: income 0, ratio 10
+@cases(calculate_debt_to_income_ratio, [
+    ("income_0_debt_0", (0, 0), 0.0),
+    ("income_0_debt_1", (1, 0), 10.0),
+    ("income_1_debt_0", (0, 1), 0.0),
+    ("ratio_9_99", (999, 100), 9.99),
+    ("ratio_10", (1000, 100), 10.0),
+    ("ratio_10_01", (1001, 100), 10.0),
+    ("debt_minus_1", (-1, 0), ValueError),
+])
+class TestDebtToIncomeRatio(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
