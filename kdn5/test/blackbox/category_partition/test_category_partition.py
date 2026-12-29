@@ -86,5 +86,24 @@ class TestScoreCreditUtilisationFrames(unittest.TestCase):
     pass
 
 
+# US-13 score_credit_history_length - 12 frames from tsl/US-13_score_credit_history_length.tsl
+@tsl_frames(score_credit_history_length, os.path.join(TSL, "US-13_score_credit_history_length.tsl"), [
+    (1, (-1, 0), ValueError),
+    (2, (36, -1), ValueError),
+    (3, (36, 37), ValueError),
+    (4, (3, 3), 0),
+    (5, (12, 6), 10),
+    (6, (12, 12), 25),
+    (7, (36, 6), 35),
+    (8, (36, 12), 50),
+    (9, (90, 6), 60),
+    (10, (90, 12), 75),
+    (11, (150, 6), 85),
+    (12, (150, 12), 100),
+])
+class TestScoreCreditHistoryLengthFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

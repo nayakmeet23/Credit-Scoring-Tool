@@ -72,5 +72,27 @@ class TestScoreCreditUtilisation(unittest.TestCase):
         self.assertEqual(explore(self, score_credit_utilisation, steps), 7)
 
 
+class TestScoreCreditHistoryLength(unittest.TestCase):
+    """US-13: 12 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((40, 20), 50, "valid & o >= 6 & o < 120 & o < 60 & o >= 24 & a >= 12",
+                 "negate a >= 12"),
+            Step((40, 5), 35, "... & o >= 24 & a < 12", "negate o >= 24"),
+            Step((15, 5), 10, "... & o < 24 & a < 12", "negate a < 12"),
+            Step((15, 13), 25, "... & o < 24 & a >= 12", "negate o < 60"),
+            Step((90, 13), 75, "... & o >= 60 & a >= 12", "negate a >= 12"),
+            Step((90, 3), 60, "... & o >= 60 & a < 12", "negate o < 120"),
+            Step((140, 3), 85, "... & o >= 120 & a < 12", "negate a < 12"),
+            Step((140, 40), 100, "... & o >= 120 & a >= 12", "negate o >= 6"),
+            Step((3, 1), 0, "valid & o < 6", "negate a <= o"),
+            Step((3, 4), ValueError, "o, a >= 0 & a > o", "negate a >= 0"),
+            Step((3, -4), ValueError, "o >= 0 & a < 0", "negate o >= 0"),
+            Step((-3, -4), ValueError, "o < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, score_credit_history_length, steps), 12)
+
+
 if __name__ == "__main__":
     unittest.main()

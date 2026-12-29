@@ -80,5 +80,26 @@ class TestScoreCreditUtilisation(unittest.TestCase):
                                     score_credit_utilisation(ratio + 0.05))
 
 
+class TestScoreCreditHistoryLength(unittest.TestCase):
+    """US-13: oracle = independent table + longer history never scores lower."""
+
+    def test_random_histories(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            oldest, average = rng.randint(-5, 300), rng.randint(-5, 300)
+            if oldest < 0 or average < 0 or average > oldest:
+                with self.assertRaises(ValueError):
+                    score_credit_history_length(oldest, average)
+                continue
+            if oldest < 6:
+                expected = 0
+            else:
+                expected = [p for limit, p in [(120, 100), (60, 75), (24, 50), (0, 25)]
+                            if oldest >= limit][0] - (15 if average < 12 else 0)
+            self.assertEqual(score_credit_history_length(oldest, average), expected)
+            self.assertLessEqual(score_credit_history_length(oldest, average),
+                                 score_credit_history_length(oldest + 12, average))
+
+
 if __name__ == "__main__":
     unittest.main()

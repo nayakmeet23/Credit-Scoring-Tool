@@ -39,5 +39,23 @@ class TestKillUtilisationMutants(unittest.TestCase):
         self.assertEqual(calculate_credit_utilisation(1, 3), 0.3333)
 
 
+class TestKillHistoryLengthMutants(unittest.TestCase):
+
+    def test_kills_negative_check_0_to_minus_1(self):
+        """Mutant `oldest_account_months < -1` - a negative oldest age (-0.5) is rejected as negative.
+
+        The mutant still raises ValueError (from the "average older than oldest"
+        check), so only the error message tells the two apart - the officer
+        must be told the real problem.
+        """
+        with self.assertRaisesRegex(ValueError, "cannot be negative"):
+            score_credit_history_length(-0.5, 0)
+
+    def test_negative_fraction_of_average_rejected(self):
+        """Same check for the average account age (the matching mutant was already killed)."""
+        with self.assertRaises(ValueError):
+            score_credit_history_length(24, -0.5)
+
+
 if __name__ == "__main__":
     unittest.main()

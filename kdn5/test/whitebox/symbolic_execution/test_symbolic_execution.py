@@ -105,5 +105,33 @@ class TestScoreCreditUtilisation(unittest.TestCase):
     pass
 
 
+# US-13 symbols: o = oldest account months, a = average account months
+LEN_START = [("o < 0", False), ("a < 0", False), ("a > o", False), ("o < 6", False)]
+LEN_BANDS = [("o >= 120", 100), ("o >= 60", 75), ("o >= 24", 50), (None, 25)]
+LENGTH_PATHS = [
+    P("P1", [("o < 0", True)], {"o": -1, "a": 0}, ValueError),
+    P("P2", [("o < 0", False), ("a < 0", True)], {"o": 10, "a": -1}, ValueError),
+    P("P3", [("o < 0", False), ("a < 0", False), ("a > o", True)], {"o": 10, "a": 11}, ValueError),
+    P("P4", [("o < 0", False), ("a < 0", False), ("a > o", False), ("o < 6", True)],
+      {"o": 4, "a": 2}, 0),
+]
+_samples = {100: (150, 150), 75: (80, 80), 50: (30, 30), 25: (18, 18)}
+for band_index, (predicate, points) in enumerate(LEN_BANDS):
+    prefix = list(LEN_START) + [(p, False) for p, _ in LEN_BANDS[:band_index]]
+    if predicate:
+        prefix.append((predicate, True))
+    oldest, _ = _samples[points]
+    LENGTH_PATHS.append(P("P{}".format(5 + 2 * band_index), prefix + [("a < 12", True)],
+                          {"o": oldest, "a": 6}, points - 15,
+                          symbolic_output="{} - 15".format(points)))
+    LENGTH_PATHS.append(P("P{}".format(6 + 2 * band_index), prefix + [("a < 12", False)],
+                          {"o": oldest, "a": 12}, points, symbolic_output=str(points)))
+
+
+@symbolic_cases(score_credit_history_length, LENGTH_PATHS, ["o", "a"])
+class TestScoreCreditHistoryLength(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

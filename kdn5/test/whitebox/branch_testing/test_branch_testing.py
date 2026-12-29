@@ -57,5 +57,19 @@ class TestScoreCreditUtilisation(unittest.TestCase):
     pass
 
 
+# US-13: D1 negative | D2 average > oldest | D3 < 6 | D4 >= 120 | D5 >= 60 | D6 >= 24 | D7 avg < 12
+@cases(score_credit_history_length, [
+    ("d1T", (0, -1), ValueError),
+    ("d1F_d2T", (10, 11), ValueError),
+    ("d2F_d3T", (5, 5), 0),
+    ("d4T_d7F", (150, 100), 100),
+    ("d4F_d5T_d7T", (80, 6), 60),
+    ("d5F_d6T_d7F", (36, 20), 50),
+    ("d6F_d7T", (8, 4), 10),
+])
+class TestScoreCreditHistoryLength(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

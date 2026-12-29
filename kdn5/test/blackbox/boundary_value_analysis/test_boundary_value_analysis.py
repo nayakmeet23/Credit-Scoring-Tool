@@ -69,5 +69,25 @@ class TestScoreCreditUtilisation(unittest.TestCase):
     pass
 
 
+# US-13 boundaries: oldest 6, 24, 60, 120; average 12; average = oldest
+@cases(score_credit_history_length, [
+    ("oldest_5", (5, 5), 0),
+    ("oldest_6", (6, 6), 10),
+    ("oldest_23", (23, 12), 25),
+    ("oldest_24", (24, 12), 50),
+    ("oldest_59", (59, 12), 50),
+    ("oldest_60", (60, 12), 75),
+    ("oldest_119", (119, 12), 75),
+    ("oldest_120", (120, 12), 100),
+    ("average_11", (120, 11), 85),
+    ("average_12", (120, 12), 100),
+    ("average_equals_oldest", (50, 50), 50),
+    ("average_one_above_oldest", (50, 51), ValueError),
+    ("average_minus_1", (50, -1), ValueError),
+])
+class TestScoreCreditHistoryLength(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
