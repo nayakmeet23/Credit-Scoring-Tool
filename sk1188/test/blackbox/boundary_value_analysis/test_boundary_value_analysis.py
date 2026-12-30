@@ -87,5 +87,22 @@ class TestDebtToIncomeRatio(unittest.TestCase):
     pass
 
 
+# US-23 boundaries: 0, 0.20, 0.35, 0.45, 0.60 (lower edges belong to the next band)
+@cases(score_debt_to_income, [
+    ("minus_0_01", (-0.01,), ValueError),
+    ("dti_0", (0,), 100),
+    ("dti_0_19", (0.19,), 100),
+    ("dti_0_20", (0.20,), 75),
+    ("dti_0_34", (0.34,), 75),
+    ("dti_0_35", (0.35,), 45),
+    ("dti_0_44", (0.44,), 45),
+    ("dti_0_45", (0.45,), 20),
+    ("dti_0_59", (0.59,), 20),
+    ("dti_0_60", (0.60,), 0),
+])
+class TestScoreDebtToIncome(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

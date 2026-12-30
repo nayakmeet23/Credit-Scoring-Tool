@@ -72,5 +72,18 @@ class TestDebtToIncomeRatio(unittest.TestCase):
     pass
 
 
+# US-23: D1..D5 one decision per band
+@cases(score_debt_to_income, [
+    ("d1T", (-0.5,), ValueError),
+    ("d2T", (0.05,), 100),
+    ("d2F_d3T", (0.3,), 75),
+    ("d3F_d4T", (0.4,), 45),
+    ("d4F_d5T", (0.5,), 20),
+    ("d5F", (0.8,), 0),
+])
+class TestScoreDebtToIncome(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -103,5 +103,20 @@ class TestDebtToIncomeRatio(unittest.TestCase):
         self.assertEqual(explore(self, calculate_debt_to_income_ratio, steps), 6)
 
 
+class TestScoreDebtToIncome(unittest.TestCase):
+    """US-23: 6 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((0.38,), 45, "x >= 0 & x >= .20 & x >= .35 & x < .45", "negate x < .45"),
+            Step((0.52,), 20, "... & x >= .45 & x < .60", "negate x < .60"),
+            Step((0.71,), 0, "... & x >= .60", "negate x >= .35"),
+            Step((0.27,), 75, "... & x >= .20 & x < .35", "negate x >= .20"),
+            Step((0.11,), 100, "x >= 0 & x < .20", "negate x >= 0"),
+            Step((-0.11,), ValueError, "x < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, score_debt_to_income, steps), 6)
+
+
 if __name__ == "__main__":
     unittest.main()

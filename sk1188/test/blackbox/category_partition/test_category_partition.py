@@ -112,5 +112,23 @@ class TestCalculateDebtToIncomeRatioFrames(unittest.TestCase):
     pass
 
 
+# US-23 score_debt_to_income - 11 frames from tsl/US-23_score_debt_to_income.tsl
+@tsl_frames(score_debt_to_income, os.path.join(TSL, "US-23_score_debt_to_income.tsl"), [
+    (1, (-0.01,), ValueError),
+    (2, (0.0,), 100),
+    (3, (0.19,), 100),
+    (4, (0.2,), 75),
+    (5, (0.34,), 75),
+    (6, (0.35,), 45),
+    (7, (0.44,), 45),
+    (8, (0.45,), 20),
+    (9, (0.59,), 20),
+    (10, (0.6,), 0),
+    (11, (3.0,), 0),
+])
+class TestScoreDebtToIncomeFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

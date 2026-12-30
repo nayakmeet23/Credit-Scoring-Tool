@@ -1,0 +1,14 @@
+# US-23 score_debt_to_income(dti)
+# As a credit analyst, I want the debt-to-income ratio converted into points, so that it feeds the overall score.
+
+Parameters:
+    DTI band:
+        negative.                   [error]
+        under 20 percent.
+        20 to under 35 percent.
+        35 to under 45 percent.
+        45 to under 60 percent.
+        60 percent or more.
+    Position in band:
+        lower edge.
+        upper edge.
