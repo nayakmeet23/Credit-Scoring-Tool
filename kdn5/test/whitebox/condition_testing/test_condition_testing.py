@@ -151,5 +151,32 @@ class TestScoreCreditHistoryLengthConditions(unittest.TestCase):
     pass
 
 
+# US-14 calculate_enquiry_penalty - 4 decision(s)
+#   D1: hard_searches_6m < 0 or months_since_last_search < 0   [c1 = hard_searches_6m < 0, c2 = months_since_last_search < 0]
+#   D2: hard_searches_6m == 0   [c1 = hard_searches_6m == 0]
+#   D3: hard_searches_6m <= 5   [c1 = hard_searches_6m <= 5]
+#   D4: months_since_last_search >= 3   [c1 = months_since_last_search >= 3]
+@truth_table(calculate_enquiry_penalty, "D1", [
+    ("TT", (-1, -2), ValueError),
+    ("TF", (-1, 0), ValueError),
+    ("FT", (1, -1), ValueError),
+    ("FF", (4, 2), 40),
+])
+@truth_table(calculate_enquiry_penalty, "D2", [
+    ("T", (0, 0), 0),
+    ("F", (4, 2), 40),
+])
+@truth_table(calculate_enquiry_penalty, "D3", [
+    ("T", (4, 2), 40),
+    ("F", (6, 0), 50),
+])
+@truth_table(calculate_enquiry_penalty, "D4", [
+    ("T", (4, 3), 20),
+    ("F", (4, 2), 40),
+])
+class TestCalculateEnquiryPenaltyConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

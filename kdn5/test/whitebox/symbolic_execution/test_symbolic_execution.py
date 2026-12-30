@@ -133,5 +133,27 @@ class TestScoreCreditHistoryLength(unittest.TestCase):
     pass
 
 
+# US-14 symbols: h = hard searches, t = months since last search
+ENQ_OK = [("h < 0", False), ("t < 0", False), ("h == 0", False)]
+ENQUIRY_PATHS = [
+    P("P1", [("h < 0", True)], {"h": -1, "t": 0}, ValueError),
+    P("P2", [("h < 0", False), ("t < 0", True)], {"h": 1, "t": -1}, ValueError),
+    P("P3", [("h < 0", False), ("t < 0", False), ("h == 0", True)], {"h": 0, "t": 4}, 0),
+    P("P4", ENQ_OK + [("h <= 5", True), ("t >= 3", True)], {"h": 4, "t": 3}, 20,
+      symbolic_output="(10h) // 2"),
+    P("P5", ENQ_OK + [("h <= 5", True), ("t >= 3", False)], {"h": 4, "t": 1}, 40,
+      symbolic_output="10h"),
+    P("P6", ENQ_OK + [("h <= 5", False), ("t >= 3", True)], {"h": 9, "t": 3}, 25,
+      symbolic_output="50 // 2"),
+    P("P7", ENQ_OK + [("h <= 5", False), ("t >= 3", False)], {"h": 9, "t": 0}, 50,
+      symbolic_output="50"),
+]
+
+
+@symbolic_cases(calculate_enquiry_penalty, ENQUIRY_PATHS, ["h", "t"])
+class TestEnquiryPenalty(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -72,5 +72,16 @@ class TestScoreCreditHistoryLength(unittest.TestCase):
     pass
 
 
+# US-14: S1 raise | S2 return 0 | S3 penalty=10*n | S4 penalty=50 + halve + return
+@cases(calculate_enquiry_penalty, [
+    ("s1_raise", (0, -1), ValueError),
+    ("s2_zero", (0, 0), 0),
+    ("s3_per_search", (2, 0), 20),
+    ("s4_cap_and_halve", (7, 3), 25),
+])
+class TestEnquiryPenalty(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

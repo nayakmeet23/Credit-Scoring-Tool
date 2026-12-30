@@ -118,7 +118,17 @@ class CreditHistoryScorer:
 
         Raises ValueError for negative inputs.
         """
-        raise NotImplementedError("US-14 not implemented yet")
+        if hard_searches_6m < 0 or months_since_last_search < 0:
+            raise ValueError("Search counts and months cannot be negative")
+        if hard_searches_6m == 0:
+            return 0
+        if hard_searches_6m <= 5:
+            penalty = 10 * hard_searches_6m
+        else:
+            penalty = 50
+        if months_since_last_search >= 3:
+            penalty = penalty // 2
+        return penalty
 
 
     @staticmethod

@@ -1,0 +1,38 @@
+
+Test Case 1  		<error>
+   Hard searches in 6 months :  negative
+
+
+Test Case 2  		<error>
+   Months since last search :  negative
+
+
+Test Case 3  		(Key = 2.2.)
+   Hard searches in 6 months :  none
+   Months since last search  :  under 3
+
+
+Test Case 4  		(Key = 2.3.)
+   Hard searches in 6 months :  none
+   Months since last search  :  3 or more
+
+
+Test Case 5  		(Key = 3.2.)
+   Hard searches in 6 months :  1 to 5
+   Months since last search  :  under 3
+
+
+Test Case 6  		(Key = 3.3.)
+   Hard searches in 6 months :  1 to 5
+   Months since last search  :  3 or more
+
+
+Test Case 7  		(Key = 4.2.)
+   Hard searches in 6 months :  more than 5
+   Months since last search  :  under 3
+
+
+Test Case 8  		(Key = 4.3.)
+   Hard searches in 6 months :  more than 5
+   Months since last search  :  3 or more
+

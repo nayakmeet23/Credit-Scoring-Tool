@@ -86,5 +86,21 @@ class TestScoreCreditHistoryLength(unittest.TestCase):
     pass
 
 
+# US-14 calculate_enquiry_penalty(hard_searches, months_since_last)
+# searches: EC1 none | EC2 1-5 | EC3 more than 5 | EC4 negative (I)
+# months:   EC5 under 3 | EC6 3 or more | EC7 negative (I)
+@cases(calculate_enquiry_penalty, [
+    ("ec1_no_searches", (0, 1), 0),
+    ("ec2_ec5_some_recent", (3, 1), 30),
+    ("ec2_ec6_some_older", (3, 4), 15),
+    ("ec3_ec5_many_recent", (8, 0), 50),
+    ("ec3_ec6_many_older", (8, 5), 25),
+    ("ec4_negative_searches", (-2, 1), ValueError),
+    ("ec7_negative_months", (2, -1), ValueError),
+])
+class TestEnquiryPenalty(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

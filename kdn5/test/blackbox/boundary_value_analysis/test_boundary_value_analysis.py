@@ -89,5 +89,21 @@ class TestScoreCreditHistoryLength(unittest.TestCase):
     pass
 
 
+# US-14 boundaries: searches 0/1/5/6, months 2/3
+@cases(calculate_enquiry_penalty, [
+    ("searches_minus_1", (-1, 0), ValueError),
+    ("searches_0", (0, 0), 0),
+    ("searches_1", (1, 0), 10),
+    ("searches_5", (5, 0), 50),
+    ("searches_6", (6, 0), 50),
+    ("months_minus_1", (1, -1), ValueError),
+    ("months_2", (4, 2), 40),
+    ("months_3", (4, 3), 20),
+    ("months_3_odd_penalty", (1, 3), 5),
+])
+class TestEnquiryPenalty(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
