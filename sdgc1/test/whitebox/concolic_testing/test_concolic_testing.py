@@ -128,5 +128,37 @@ class TestMaxLoanAmount(unittest.TestCase):
         self.assertEqual(explore(self, calculate_max_loan_amount, steps), 7)
 
 
+class TestManualOverride(unittest.TestCase):
+    """US-33: 13 feasible paths (1 UNSAT branch)."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step(("REFER", "APPROVE", 2, REASON), "APPROVE", "valid & o != s & s != DECLINE & l >= 2",
+                 "negate l >= 2"),
+            Step(("REFER", "APPROVE", 1, REASON), PermissionError, "... & s != DECLINE & l < 2",
+                 "negate s != DECLINE"),
+            Step(("DECLINE", "REFER", 1, REASON), PermissionError,
+                 "... & s == DECLINE & o != APPROVE & l < 2", "negate l < 2"),
+            Step(("DECLINE", "REFER", 2, REASON), "REFER", "... & o != APPROVE & l >= 2",
+                 "negate o != APPROVE"),
+            Step(("DECLINE", "APPROVE", 2, REASON), PermissionError,
+                 "... & s == DECLINE & o == APPROVE & l < 3", "negate l < 3"),
+            Step(("DECLINE", "APPROVE", 3, REASON), "APPROVE",
+                 "... & l >= 3 & l >= 2 (l < 2 UNSAT)", "negate o != s"),
+            Step(("APPROVE", "APPROVE", 3, REASON), "APPROVE", "valid & o == s",
+                 "negate len(r) >= 10"),
+            Step(("APPROVE", "APPROVE", 3, "too short"), ValueError, "... & r & len(r.strip()) < 10",
+                 "negate r non-empty"),
+            Step(("APPROVE", "APPROVE", 3, ""), ValueError, "... & not r", "negate l <= 3"),
+            Step(("APPROVE", "APPROVE", 7, ""), ValueError, "decisions ok & l >= 1 & l > 3",
+                 "negate l >= 1"),
+            Step(("APPROVE", "APPROVE", 0, ""), ValueError, "decisions ok & l < 1",
+                 "negate o known"),
+            Step(("APPROVE", "LATER", 0, ""), ValueError, "s known & o unknown", "negate s known"),
+            Step(("SOON", "LATER", 0, ""), ValueError, "s unknown", "nothing left"),
+        ]
+        self.assertEqual(explore(self, apply_manual_override, steps), 13)
+
+
 if __name__ == "__main__":
     unittest.main()

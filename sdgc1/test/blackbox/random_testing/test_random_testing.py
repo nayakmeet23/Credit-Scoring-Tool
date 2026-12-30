@@ -123,5 +123,26 @@ class TestMaxLoanAmount(unittest.TestCase):
             self.assertLessEqual(amount, income * 0.6)
 
 
+class TestManualOverride(unittest.TestCase):
+    """US-33: oracle = independent permission rules."""
+
+    def test_random_overrides(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            system, override = rng.choice(DECISIONS), rng.choice(DECISIONS + ("OTHER",))
+            level = rng.randint(0, 4)
+            reason = rng.choice(["", "too short", "Checked payslips and bank statements"])
+            if override == "OTHER" or not 1 <= level <= 3 or len(reason.strip()) < 10:
+                with self.assertRaises(ValueError):
+                    apply_manual_override(system, override, level, reason)
+            elif override == system:
+                self.assertEqual(apply_manual_override(system, override, level, reason), system)
+            elif (system == "DECLINE" and override == "APPROVE" and level < 3) or level < 2:
+                with self.assertRaises(PermissionError):
+                    apply_manual_override(system, override, level, reason)
+            else:
+                self.assertEqual(apply_manual_override(system, override, level, reason), override)
+
+
 if __name__ == "__main__":
     unittest.main()

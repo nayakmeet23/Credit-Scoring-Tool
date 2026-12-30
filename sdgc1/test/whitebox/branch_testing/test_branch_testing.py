@@ -86,5 +86,20 @@ class TestMaxLoanAmount(unittest.TestCase):
     pass
 
 
+# US-33: D1 unknown decision | D2 level | D3 reason | D4 same | D5 decline->approve below 3
+#        D6 level < 2
+@cases(apply_manual_override, [
+    ("d1T", ("REFER", "NO", 2, REASON), ValueError),
+    ("d1F_d2T", ("REFER", "APPROVE", 0, REASON), ValueError),
+    ("d2F_d3T", ("REFER", "APPROVE", 2, "short"), ValueError),
+    ("d3F_d4T", ("DECLINE", "DECLINE", 2, REASON), "DECLINE"),
+    ("d4F_d5T", ("DECLINE", "APPROVE", 2, REASON), PermissionError),
+    ("d5F_d6T", ("REFER", "APPROVE", 1, REASON), PermissionError),
+    ("d5F_d6F", ("REFER", "APPROVE", 2, REASON), "APPROVE"),
+])
+class TestManualOverride(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

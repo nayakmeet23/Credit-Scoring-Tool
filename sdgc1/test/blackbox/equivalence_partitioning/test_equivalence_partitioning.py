@@ -111,5 +111,24 @@ class TestMaxLoanAmount(unittest.TestCase):
     pass
 
 
+# US-33 apply_manual_override(system, override, level, reason)
+# EC1 permitted override | EC2 senior turns DECLINE into APPROVE | EC3 non-senior tries that
+# EC4 level 1 override | EC5 same decision | EC6 unknown decision (I) | EC7 level outside 1-3 (I)
+# EC8 reason too short (I)
+@cases(apply_manual_override, [
+    ("ec1_permitted", ("REFER", "APPROVE", 2, "Strong savings history"), "APPROVE"),
+    ("ec2_senior", ("DECLINE", "APPROVE", 3, "Verified new employment contract"), "APPROVE"),
+    ("ec3_not_senior", ("DECLINE", "APPROVE", 2, "Verified new employment contract"),
+     PermissionError),
+    ("ec4_level_1", ("REFER", "DECLINE", 1, "Fraud markers on application"), PermissionError),
+    ("ec5_same_decision", ("APPROVE", "APPROVE", 1, "Confirmed by phone call"), "APPROVE"),
+    ("ec6_unknown_decision", ("REFER", "MAYBE", 2, "Needs more thought"), ValueError),
+    ("ec7_level_0", ("REFER", "APPROVE", 0, "Strong savings history"), ValueError),
+    ("ec8_short_reason", ("REFER", "APPROVE", 2, "ok"), ValueError),
+])
+class TestManualOverride(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -108,5 +108,21 @@ class TestMaxLoanAmount(unittest.TestCase):
     pass
 
 
+# US-33 boundaries: level 0/1/2/3/4, reason length 9/10 (after stripping)
+@cases(apply_manual_override, [
+    ("level_0", ("REFER", "APPROVE", 0, "0123456789"), ValueError),
+    ("level_1", ("REFER", "APPROVE", 1, "0123456789"), PermissionError),
+    ("level_2", ("REFER", "APPROVE", 2, "0123456789"), "APPROVE"),
+    ("level_2_decline_to_approve", ("DECLINE", "APPROVE", 2, "0123456789"), PermissionError),
+    ("level_3_decline_to_approve", ("DECLINE", "APPROVE", 3, "0123456789"), "APPROVE"),
+    ("level_4", ("REFER", "APPROVE", 4, "0123456789"), ValueError),
+    ("reason_9_chars", ("REFER", "APPROVE", 2, "012345678"), ValueError),
+    ("reason_10_chars", ("REFER", "APPROVE", 2, "0123456789"), "APPROVE"),
+    ("reason_9_chars_with_spaces", ("REFER", "APPROVE", 2, "  012345678  "), ValueError),
+])
+class TestManualOverride(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
