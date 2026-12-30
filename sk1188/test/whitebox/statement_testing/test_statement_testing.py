@@ -72,5 +72,18 @@ class TestDebtToIncomeRatio(unittest.TestCase):
     pass
 
 
+# US-23: one statement per band
+@cases(score_debt_to_income, [
+    ("s1_raise", (-1,), ValueError),
+    ("s2_100", (0.0,), 100),
+    ("s3_75", (0.2,), 75),
+    ("s4_45", (0.35,), 45),
+    ("s5_20", (0.45,), 20),
+    ("s6_0", (0.6,), 0),
+])
+class TestScoreDebtToIncome(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

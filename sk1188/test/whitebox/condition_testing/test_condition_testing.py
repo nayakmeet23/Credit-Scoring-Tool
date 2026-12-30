@@ -169,5 +169,35 @@ class TestCalculateDebtToIncomeRatioConditions(unittest.TestCase):
     pass
 
 
+# US-23 score_debt_to_income - 5 decision(s)
+#   D1: dti < 0   [c1 = dti < 0]
+#   D2: dti < 0.20   [c1 = dti < 0.20]
+#   D3: dti < 0.35   [c1 = dti < 0.35]
+#   D4: dti < 0.45   [c1 = dti < 0.45]
+#   D5: dti < 0.60   [c1 = dti < 0.60]
+@truth_table(score_debt_to_income, "D1", [
+    ("T", (-1,), ValueError),
+    ("F", (0,), 100),
+])
+@truth_table(score_debt_to_income, "D2", [
+    ("T", (0,), 100),
+    ("F", (3,), 0),
+])
+@truth_table(score_debt_to_income, "D3", [
+    ("T", (0.2,), 75),
+    ("F", (3,), 0),
+])
+@truth_table(score_debt_to_income, "D4", [
+    ("T", (0.4,), 45),
+    ("F", (3,), 0),
+])
+@truth_table(score_debt_to_income, "D5", [
+    ("T", (0.5,), 20),
+    ("F", (3,), 0),
+])
+class TestScoreDebtToIncomeConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

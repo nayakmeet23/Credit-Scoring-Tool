@@ -92,5 +92,19 @@ class TestDebtToIncomeRatio(unittest.TestCase):
     pass
 
 
+# US-23 score_debt_to_income(dti)
+# EC1 < 20% | EC2 20-35% | EC3 35-45% | EC4 45-60% | EC5 60%+ | EC6 negative (I)
+@cases(score_debt_to_income, [
+    ("ec1_low", (0.1,), 100),
+    ("ec2_moderate", (0.3,), 75),
+    ("ec3_high", (0.4,), 45),
+    ("ec4_very_high", (0.5,), 20),
+    ("ec5_extreme", (0.9,), 0),
+    ("ec6_negative", (-0.2,), ValueError),
+])
+class TestScoreDebtToIncome(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

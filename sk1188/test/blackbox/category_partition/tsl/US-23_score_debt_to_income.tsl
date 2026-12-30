@@ -1,0 +1,54 @@
+
+Test Case 1  		<error>
+   DTI band :  negative
+
+
+Test Case 2  		(Key = 2.1.)
+   DTI band         :  under 20 percent
+   Position in band :  lower edge
+
+
+Test Case 3  		(Key = 2.2.)
+   DTI band         :  under 20 percent
+   Position in band :  upper edge
+
+
+Test Case 4  		(Key = 3.1.)
+   DTI band         :  20 to under 35 percent
+   Position in band :  lower edge
+
+
+Test Case 5  		(Key = 3.2.)
+   DTI band         :  20 to under 35 percent
+   Position in band :  upper edge
+
+
+Test Case 6  		(Key = 4.1.)
+   DTI band         :  35 to under 45 percent
+   Position in band :  lower edge
+
+
+Test Case 7  		(Key = 4.2.)
+   DTI band         :  35 to under 45 percent
+   Position in band :  upper edge
+
+
+Test Case 8  		(Key = 5.1.)
+   DTI band         :  45 to under 60 percent
+   Position in band :  lower edge
+
+
+Test Case 9  		(Key = 5.2.)
+   DTI band         :  45 to under 60 percent
+   Position in band :  upper edge
+
+
+Test Case 10 		(Key = 6.1.)
+   DTI band         :  60 percent or more
+   Position in band :  lower edge
+
+
+Test Case 11 		(Key = 6.2.)
+   DTI band         :  60 percent or more
+   Position in band :  upper edge
+

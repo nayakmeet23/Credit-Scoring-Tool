@@ -193,5 +193,22 @@ class TestDebtToIncomeRatio(unittest.TestCase):
     pass
 
 
+# US-23 score_debt_to_income(x)
+DTI_BANDS = ["x < 0.20", "x < 0.35", "x < 0.45", "x < 0.60"]
+SCORE_DTI_PATHS = [P("P1", [("x < 0", True)], {"x": -0.1}, ValueError)]
+for _i, (_points, _value) in enumerate([(100, 0.1), (75, 0.3), (45, 0.4), (20, 0.5)]):
+    SCORE_DTI_PATHS.append(P(
+        "P{}".format(_i + 2),
+        [("x < 0", False)] + [(b, False) for b in DTI_BANDS[:_i]] + [(DTI_BANDS[_i], True)],
+        {"x": _value}, _points))
+SCORE_DTI_PATHS.append(P("P6", [("x < 0", False)] + [(b, False) for b in DTI_BANDS],
+                         {"x": 0.8}, 0))
+
+
+@symbolic_cases(score_debt_to_income, SCORE_DTI_PATHS, ["x"])
+class TestScoreDebtToIncome(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -153,7 +153,17 @@ class AffordabilityCalculator:
         <20%: 100, <35%: 75, <45%: 45, <60%: 20, 60%+: 0.
         Raises ValueError for a negative ratio.
         """
-        raise NotImplementedError("US-23 not implemented yet")
+        if dti < 0:
+            raise ValueError("Debt-to-income ratio cannot be negative")
+        if dti < 0.20:
+            return 100
+        if dti < 0.35:
+            return 75
+        if dti < 0.45:
+            return 45
+        if dti < 0.60:
+            return 20
+        return 0
 
 
     @staticmethod

@@ -108,5 +108,22 @@ class TestDebtToIncomeRatio(unittest.TestCase):
                 self.assertAlmostEqual(ratio * income, debt, delta=income * 0.0001)
 
 
+class TestScoreDebtToIncome(unittest.TestCase):
+    """US-23: oracle = band table + monotonic (higher DTI never scores higher)."""
+
+    def test_random_ratios(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            dti = round(rng.uniform(-0.3, 1.2), 3)
+            if dti < 0:
+                with self.assertRaises(ValueError):
+                    score_debt_to_income(dti)
+                continue
+            expected = next((p for limit, p in [(0.20, 100), (0.35, 75), (0.45, 45), (0.60, 20)]
+                             if dti < limit), 0)
+            self.assertEqual(score_debt_to_income(dti), expected)
+            self.assertGreaterEqual(score_debt_to_income(dti), score_debt_to_income(dti + 0.05))
+
+
 if __name__ == "__main__":
     unittest.main()
