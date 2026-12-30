@@ -152,5 +152,33 @@ class TestGenerateApplicantId(unittest.TestCase):
     pass
 
 
+# --------------------------------------------------------------------------
+# US-05 score_residential_stability(status, years_at_address)
+# --------------------------------------------------------------------------
+RES_HELPERS = {"BASE": RESIDENTIAL_BASE_POINTS}
+Y_NEG, UNKNOWN = "years_at_address < 0", "status.upper() not in BASE"
+GE5, GE2, LT1 = "years_at_address >= 5", "years_at_address >= 2", "years_at_address < 1"
+RES_OK = [(Y_NEG, False), (UNKNOWN, False)]
+RES_PATHS = [
+    P("P1", [(Y_NEG, True)], {"status": "RENTING", "years_at_address": -1}, ValueError),
+    P("P2", [(Y_NEG, False), (UNKNOWN, True)], {"status": "BOAT", "years_at_address": 1},
+      ValueError),
+    P("P3", RES_OK + [(GE5, True)], {"status": "HOMEOWNER", "years_at_address": 6}, 100,
+      symbolic_output="BASE[S] + 40"),
+    P("P4", RES_OK + [(GE5, False), (GE2, True)], {"status": "RENTING", "years_at_address": 3}, 50,
+      symbolic_output="BASE[S] + 20"),
+    P("P5", RES_OK + [(GE5, False), (GE2, False), (LT1, True)],
+      {"status": "MORTGAGE", "years_at_address": 0.5}, 40, symbolic_output="BASE[S] - 10"),
+    P("P6", RES_OK + [(GE5, False), (GE2, False), (LT1, False)],
+      {"status": "WITH_PARENTS", "years_at_address": 1}, 20, symbolic_output="BASE[S]"),
+]
+
+
+@symbolic_cases(score_residential_stability, RES_PATHS, ["status", "years_at_address"],
+                RES_HELPERS)
+class TestScoreResidentialStability(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

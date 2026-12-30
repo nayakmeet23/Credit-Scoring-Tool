@@ -102,5 +102,20 @@ class TestGenerateApplicantId(unittest.TestCase):
         self.assertEqual(explore(self, generate_applicant_id, steps), 6)
 
 
+class TestScoreResidentialStability(unittest.TestCase):
+    """US-05: 6 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step(("RENTING", 1.5), 30, "!(Y<0) & known & !(Y>=5) & !(Y>=2) & !(Y<1)", "negate Y<1"),
+            Step(("RENTING", 0.4), 20, "... & !(Y>=2) & (Y<1)", "negate Y>=2"),
+            Step(("RENTING", 2.5), 50, "... & !(Y>=5) & (Y>=2)", "negate Y>=5"),
+            Step(("RENTING", 9), 70, "!(Y<0) & known & (Y>=5)", "negate status known"),
+            Step(("YURT", 9), ValueError, "!(Y<0) & unknown status", "negate Y<0"),
+            Step(("YURT", -9), ValueError, "Y<0", "nothing left to negate"),
+        ]
+        self.assertEqual(explore(self, score_residential_stability, steps), 6)
+
+
 if __name__ == "__main__":
     unittest.main()

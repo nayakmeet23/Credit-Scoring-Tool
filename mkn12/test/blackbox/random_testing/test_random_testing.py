@@ -121,5 +121,23 @@ class TestGenerateApplicantId(unittest.TestCase):
             self.assertTrue(letters[3:] == first.upper()[:2])
 
 
+class TestScoreResidentialStability(unittest.TestCase):
+    """US-05: oracle = independent table lookup + adjustment."""
+
+    def test_random_status_and_years(self):
+        rng = random.Random(SEED)
+        statuses = list(RESIDENTIAL_BASE_POINTS) + ["boat", "renting", "Hostel"]
+        for _ in range(RUNS):
+            status = rng.choice(statuses)
+            years = round(rng.uniform(-3, 12), 2)
+            if years < 0 or status.upper() not in RESIDENTIAL_BASE_POINTS:
+                with self.assertRaises(ValueError):
+                    score_residential_stability(status, years)
+                continue
+            adjustment = 40 if years >= 5 else 20 if years >= 2 else 0 if years >= 1 else -10
+            self.assertEqual(score_residential_stability(status, years),
+                             RESIDENTIAL_BASE_POINTS[status.upper()] + adjustment)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -138,7 +138,19 @@ class ApplicantManager:
 
         Raises ValueError for negative years or an unknown status.
         """
-        raise NotImplementedError("US-05 not implemented yet")
+        if years_at_address < 0:
+            raise ValueError("Years at address cannot be negative")
+        key = status.upper()
+        if key not in RESIDENTIAL_BASE_POINTS:
+            raise ValueError("Unknown residential status: " + status)
+        points = RESIDENTIAL_BASE_POINTS[key]
+        if years_at_address >= 5:
+            points += 40
+        elif years_at_address >= 2:
+            points += 20
+        elif years_at_address < 1:
+            points -= 10
+        return points
 
 
     @staticmethod

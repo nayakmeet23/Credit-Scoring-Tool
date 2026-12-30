@@ -141,5 +141,24 @@ class TestGenerateApplicantIdFrames(unittest.TestCase):
     pass
 
 
+# US-05 score_residential_stability - 12 frames from tsl/US-05_score_residential_stability.tsl
+@tsl_frames(score_residential_stability, os.path.join(TSL, "US-05_score_residential_stability.tsl"), [
+    (1, ('LODGER', 1), ValueError),
+    (2, ('MORTGAGE', 1), 50),
+    (3, ('WITH_PARENTS', 1), 20),
+    (4, ('RENTING', -1), ValueError),
+    (5, ('HOMEOWNER', 0.5), 50),
+    (6, ('HOMEOWNER', 1), 60),
+    (7, ('HOMEOWNER', 3), 80),
+    (8, ('HOMEOWNER', 7), 100),
+    (9, ('RENTING', 0.5), 20),
+    (10, ('RENTING', 1), 30),
+    (11, ('RENTING', 3), 50),
+    (12, ('RENTING', 7), 70),
+])
+class TestScoreResidentialStabilityFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

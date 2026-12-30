@@ -1,0 +1,56 @@
+
+Test Case 1  		<error>
+   Residential status :  unknown
+
+
+Test Case 2  		<single>
+   Residential status :  MORTGAGE
+
+
+Test Case 3  		<single>
+   Residential status :  WITH_PARENTS
+
+
+Test Case 4  		<error>
+   Years at address :  negative
+
+
+Test Case 5  		(Key = 2.2.)
+   Residential status :  HOMEOWNER
+   Years at address   :  under 1
+
+
+Test Case 6  		(Key = 2.3.)
+   Residential status :  HOMEOWNER
+   Years at address   :  1 to under 2
+
+
+Test Case 7  		(Key = 2.4.)
+   Residential status :  HOMEOWNER
+   Years at address   :  2 to under 5
+
+
+Test Case 8  		(Key = 2.5.)
+   Residential status :  HOMEOWNER
+   Years at address   :  5 or more
+
+
+Test Case 9  		(Key = 3.2.)
+   Residential status :  RENTING
+   Years at address   :  under 1
+
+
+Test Case 10 		(Key = 3.3.)
+   Residential status :  RENTING
+   Years at address   :  1 to under 2
+
+
+Test Case 11 		(Key = 3.4.)
+   Residential status :  RENTING
+   Years at address   :  2 to under 5
+
+
+Test Case 12 		(Key = 3.5.)
+   Residential status :  RENTING
+   Years at address   :  5 or more
+

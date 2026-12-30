@@ -147,5 +147,35 @@ class TestGenerateApplicantIdConditions(unittest.TestCase):
     pass
 
 
+# US-05 score_residential_stability - 5 decision(s)
+#   D1: years_at_address < 0   [c1 = years_at_address < 0]
+#   D2: key not in RESIDENTIAL_BASE_POINTS   [c1 = key not in RESIDENTIAL_BASE_POINTS]
+#   D3: years_at_address >= 5   [c1 = years_at_address >= 5]
+#   D4: years_at_address >= 2   [c1 = years_at_address >= 2]
+#   D5: years_at_address < 1   [c1 = years_at_address < 1]
+@truth_table(score_residential_stability, "D1", [
+    ("T", ('YURT', -9), ValueError),
+    ("F", ('YURT', 9), ValueError),
+])
+@truth_table(score_residential_stability, "D2", [
+    ("T", ('YURT', 9), ValueError),
+    ("F", ('RENTING', 0), 20),
+])
+@truth_table(score_residential_stability, "D3", [
+    ("T", ('RENTING', 5), 70),
+    ("F", ('RENTING', 0), 20),
+])
+@truth_table(score_residential_stability, "D4", [
+    ("T", ('RENTING', 2), 50),
+    ("F", ('RENTING', 0), 20),
+])
+@truth_table(score_residential_stability, "D5", [
+    ("T", ('RENTING', 0), 20),
+    ("F", ('RENTING', 1), 30),
+])
+class TestScoreResidentialStabilityConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -71,5 +71,17 @@ class TestGenerateApplicantId(unittest.TestCase):
     pass
 
 
+# US-05: S1 raise years | S2 raise status | S3 +40 | S4 +20 | S5 -10 | S6 return
+@cases(score_residential_stability, [
+    ("s1_negative_years", ("RENTING", -1), ValueError),
+    ("s2_unknown_status", ("BOAT", 1), ValueError),
+    ("s3_plus_40", ("RENTING", 5), 70),
+    ("s4_plus_20", ("RENTING", 2), 50),
+    ("s5_minus_10_and_return", ("RENTING", 0), 20),
+])
+class TestScoreResidentialStability(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
