@@ -210,5 +210,47 @@ class TestScoreDebtToIncome(unittest.TestCase):
     pass
 
 
+# US-24 calculate_disposable_income(n, h, d, k)
+# The dependants loop is unrolled: iteration i is taken while k > i. Inside the
+# loop the test `child < 2` uses the concrete counter, so it adds no new
+# symbolic branch. k is bounded by 10, so there are 11 loop paths (P6-P16).
+D_OK = [("n < 0", False), ("h < 0", False), ("d < 0", False), ("k < 0", False), ("k > 10", False)]
+DISPOSABLE_PATHS = [
+    P("P1", [("n < 0", True)], {"n": -1, "h": 0, "d": 0, "k": 0}, ValueError),
+    P("P2", [("n < 0", False), ("h < 0", True)], {"n": 0, "h": -1, "d": 0, "k": 0}, ValueError),
+    P("P3", [("n < 0", False), ("h < 0", False), ("d < 0", True)], {"n": 0, "h": 0, "d": -1, "k": 0},
+      ValueError),
+    P("P4", D_OK[:3] + [("k < 0", True)], {"n": 0, "h": 0, "d": 0, "k": -1}, ValueError),
+    P("P5", D_OK[:4] + [("k > 10", True)], {"n": 0, "h": 0, "d": 0, "k": 11}, ValueError),
+    P("P6", D_OK + [("k > 0", False)], {"n": 4000, "h": 1000, "d": 200, "k": 0}, 2050,
+      symbolic_output="n - h - d - (750 + 300k)  [loop runs 0 times]"),
+    P("P7", D_OK + [("k > 0", True), ("k > 1", False)], {"n": 4000, "h": 1000, "d": 200, "k": 1}, 1750,
+      symbolic_output="n - h - d - (750 + 300k)  [loop runs 1 time]"),
+    P("P8", D_OK + [("k > 0", True), ("k > 1", True), ("k > 2", False)], {"n": 4000, "h": 1000, "d": 200, "k": 2}, 1450,
+      symbolic_output="n - h - d - (750 + 300k)  [loop runs 2 times]"),
+    P("P9", D_OK + [("k > 0", True), ("k > 1", True), ("k > 2", True), ("k > 3", False)], {"n": 4000, "h": 1000, "d": 200, "k": 3}, 1250,
+      symbolic_output="n - h - d - (1350 + 200(k-2))  [loop runs 3 times]"),
+    P("P10", D_OK + [("k > 0", True), ("k > 1", True), ("k > 2", True), ("k > 3", True), ("k > 4", False)], {"n": 4000, "h": 1000, "d": 200, "k": 4}, 1050,
+      symbolic_output="n - h - d - (1350 + 200(k-2))  [loop runs 4 times]"),
+    P("P11", D_OK + [("k > 0", True), ("k > 1", True), ("k > 2", True), ("k > 3", True), ("k > 4", True), ("k > 5", False)], {"n": 4000, "h": 1000, "d": 200, "k": 5}, 850,
+      symbolic_output="n - h - d - (1350 + 200(k-2))  [loop runs 5 times]"),
+    P("P12", D_OK + [("k > 0", True), ("k > 1", True), ("k > 2", True), ("k > 3", True), ("k > 4", True), ("k > 5", True), ("k > 6", False)], {"n": 4000, "h": 1000, "d": 200, "k": 6}, 650,
+      symbolic_output="n - h - d - (1350 + 200(k-2))  [loop runs 6 times]"),
+    P("P13", D_OK + [("k > 0", True), ("k > 1", True), ("k > 2", True), ("k > 3", True), ("k > 4", True), ("k > 5", True), ("k > 6", True), ("k > 7", False)], {"n": 4000, "h": 1000, "d": 200, "k": 7}, 450,
+      symbolic_output="n - h - d - (1350 + 200(k-2))  [loop runs 7 times]"),
+    P("P14", D_OK + [("k > 0", True), ("k > 1", True), ("k > 2", True), ("k > 3", True), ("k > 4", True), ("k > 5", True), ("k > 6", True), ("k > 7", True), ("k > 8", False)], {"n": 4000, "h": 1000, "d": 200, "k": 8}, 250,
+      symbolic_output="n - h - d - (1350 + 200(k-2))  [loop runs 8 times]"),
+    P("P15", D_OK + [("k > 0", True), ("k > 1", True), ("k > 2", True), ("k > 3", True), ("k > 4", True), ("k > 5", True), ("k > 6", True), ("k > 7", True), ("k > 8", True), ("k > 9", False)], {"n": 4000, "h": 1000, "d": 200, "k": 9}, 50,
+      symbolic_output="n - h - d - (1350 + 200(k-2))  [loop runs 9 times]"),
+    P("P16", D_OK + [("k > 0", True), ("k > 1", True), ("k > 2", True), ("k > 3", True), ("k > 4", True), ("k > 5", True), ("k > 6", True), ("k > 7", True), ("k > 8", True), ("k > 9", True), ("k > 10", False)], {"n": 4000, "h": 1000, "d": 200, "k": 10}, -150,
+      symbolic_output="n - h - d - (1350 + 200(k-2))  [loop runs 10 times]"),
+]
+
+
+@symbolic_cases(calculate_disposable_income, DISPOSABLE_PATHS, ["n", "h", "d", "k"])
+class TestDisposableIncome(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -199,5 +199,34 @@ class TestScoreDebtToIncomeConditions(unittest.TestCase):
     pass
 
 
+# US-24 calculate_disposable_income - 3 decision(s)
+#   D1: net_monthly_income < 0 or housing_cost < 0 or monthly_debt_payments < 0   [c1 = net_monthly_income < 0, c2 = housing_cost < 0, c3 = monthly_debt_payments < 0]
+#   D2: dependants < 0 or dependants > MAX_DEPENDANTS   [c1 = dependants < 0, c2 = dependants > MAX_DEPENDANTS]
+#   D3: child < 2   [c1 = child < 2]
+@truth_table(calculate_disposable_income, "D1", [
+    ("TTT", (-2600, -800, -150, -1), ValueError),
+    ("TFF", (-1, 0, 0, 0), ValueError),
+    ("FTT", (2600, -800, -150, -1), ValueError),
+    ("FTF", (0, -1, 0, 0), ValueError),
+    ("FFT", (0, 0, -1, 0), ValueError),
+    ("FFF", (0, 0, 0, 0), -750),
+    ("TTF", (-1, -1, 0, 0), ValueError),
+    ("TFT", (-1, 0, -1, 0), ValueError),
+])
+@truth_table(calculate_disposable_income, "D2", [
+    ("TF", (0, 0, 0, -1), ValueError),
+    ("FT", (0, 0, 0, 11), ValueError),
+    ("FF", (0, 0, 0, 0), -750),
+], infeasible={
+    "TT": "the two conditions contradict: dependants < 0 and dependants > 10 cannot both be true",
+})
+@truth_table(calculate_disposable_income, "D3", [
+    ("T", (3000, 0, 0, 2), 1650),
+    ("F", (3000, 0, 0, 3), 1450),
+])
+class TestCalculateDisposableIncomeConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

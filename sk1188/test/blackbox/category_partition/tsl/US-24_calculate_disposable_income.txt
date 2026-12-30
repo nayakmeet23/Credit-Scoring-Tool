@@ -1,0 +1,21 @@
+# US-24 calculate_disposable_income(net_monthly_income, housing_cost, monthly_debt_payments, dependants)
+# As an underwriter, I want disposable income calculated after housing, debts and living costs, so that I know what the applicant can spare.
+
+Parameters:
+    Net monthly income:
+        negative.                   [error]
+        zero.                       [single]
+        positive.
+    Housing cost:
+        negative.                   [error]
+        zero.                       [single]
+        positive.
+    Debt payments:
+        negative.                   [error]
+        zero.
+        positive.
+    Dependants:
+        outside 0 to 10.            [error]
+        none.
+        1 or 2.
+        3 to 10.

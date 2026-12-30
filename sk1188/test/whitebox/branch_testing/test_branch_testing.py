@@ -85,5 +85,16 @@ class TestScoreDebtToIncome(unittest.TestCase):
     pass
 
 
+# US-24: D1 negative amounts | D2 dependants out of range | D3 3+ dependants
+@cases(calculate_disposable_income, [
+    ("d1T", (100, 100, -100, 0), ValueError),
+    ("d1F_d2T", (100, 100, 100, -2), ValueError),
+    ("d2F_d3T", (3000, 500, 100, 6), 250),
+    ("d2F_d3F", (3000, 500, 100, 1), 1350),
+])
+class TestDisposableIncome(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

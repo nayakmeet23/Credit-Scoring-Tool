@@ -1,0 +1,66 @@
+
+Test Case 1  		<error>
+   Net monthly income :  negative
+
+
+Test Case 2  		<single>
+   Net monthly income :  zero
+
+
+Test Case 3  		<error>
+   Housing cost :  negative
+
+
+Test Case 4  		<single>
+   Housing cost :  zero
+
+
+Test Case 5  		<error>
+   Debt payments :  negative
+
+
+Test Case 6  		<error>
+   Dependants :  outside 0 to 10
+
+
+Test Case 7  		(Key = 3.3.2.2.)
+   Net monthly income :  positive
+   Housing cost       :  positive
+   Debt payments      :  zero
+   Dependants         :  none
+
+
+Test Case 8  		(Key = 3.3.2.3.)
+   Net monthly income :  positive
+   Housing cost       :  positive
+   Debt payments      :  zero
+   Dependants         :  1 or 2
+
+
+Test Case 9  		(Key = 3.3.2.4.)
+   Net monthly income :  positive
+   Housing cost       :  positive
+   Debt payments      :  zero
+   Dependants         :  3 to 10
+
+
+Test Case 10 		(Key = 3.3.3.2.)
+   Net monthly income :  positive
+   Housing cost       :  positive
+   Debt payments      :  positive
+   Dependants         :  none
+
+
+Test Case 11 		(Key = 3.3.3.3.)
+   Net monthly income :  positive
+   Housing cost       :  positive
+   Debt payments      :  positive
+   Dependants         :  1 or 2
+
+
+Test Case 12 		(Key = 3.3.3.4.)
+   Net monthly income :  positive
+   Housing cost       :  positive
+   Debt payments      :  positive
+   Dependants         :  3 to 10
+

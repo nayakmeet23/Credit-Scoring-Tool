@@ -104,5 +104,20 @@ class TestScoreDebtToIncome(unittest.TestCase):
     pass
 
 
+# US-24 boundaries: dependants 0/2/3/10/11, result 0
+@cases(calculate_disposable_income, [
+    ("dependants_minus_1", (3000, 0, 0, -1), ValueError),
+    ("dependants_0", (3000, 0, 0, 0), 2250),
+    ("dependants_2", (3000, 0, 0, 2), 1650),
+    ("dependants_3", (3000, 0, 0, 3), 1450),
+    ("dependants_10", (3000, 0, 0, 10), 50),
+    ("dependants_11", (3000, 0, 0, 11), ValueError),
+    ("result_exactly_0", (1750, 500, 500, 0), 0),
+    ("net_0", (0, 0, 0, 0), -750),
+])
+class TestDisposableIncome(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
