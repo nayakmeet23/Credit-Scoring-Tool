@@ -160,5 +160,21 @@ class TestScoreResidentialStabilityFrames(unittest.TestCase):
     pass
 
 
+# US-06 register_applicant - 9 frames from tsl/US-06_register_applicant.tsl
+@tsl_frames(register_applicant, os.path.join(TSL, "US-06_register_applicant.tsl"), [
+    (1, lambda: (registry_with_one(email="MEET@example.com"), new_applicant()), ValueError),
+    (2, lambda: ({}, without(new_applicant(), "age")), ValueError),
+    (3, lambda: ({}, new_applicant(email="meet.example.com")), ValueError),
+    (4, lambda: ({}, new_applicant(age=17)), ValueError),
+    (5, lambda: ({}, new_applicant(age=72, loan_term_years=5)), ValueError),
+    (6, lambda: ({}, new_applicant()), 'NAYME-0001'),
+    (7, lambda: ({}, new_applicant(postcode="LE4 6PZ")), 'NAYME-0001'),
+    (8, lambda: (registry_with_one(email="other@example.com"), new_applicant()), 'NAYME-0002'),
+    (9, lambda: (registry_with_one(email="other@example.com"), new_applicant(postcode="LE4 6PZ")), 'NAYME-0002'),
+])
+class TestRegisterApplicantFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

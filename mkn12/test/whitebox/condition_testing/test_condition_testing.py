@@ -177,5 +177,102 @@ class TestScoreResidentialStabilityConditions(unittest.TestCase):
     pass
 
 
+# US-06 register_applicant - 4 decision(s)
+#   D1: missing   [c1 = missing]
+#   D2: not ApplicantManager.validate_email(applicant["email"])   [c1 = not ApplicantManager.validate_email(applicant["email"])]
+#   D3: existing["email"].lower() == applicant["email"].lower()   [c1 = existing["email"].lower() == applicant["email"].lower()]
+#   D4: ApplicantManager.validate_applicant_age(applicant["age"], applicant["loan_term_years"]) != "VALID"   [c1 = ApplicantManager.validate_applicant_age(applicant["age"], applicant["loan_term_years"]) != "VALID"]
+@truth_table(register_applicant, "D1", [
+    ("T", ({}, {}), ValueError),
+    ("F", ({},
+         {'age': 24,
+          'email': 'x',
+          'first_name': 'Meet',
+          'last_name': 'Nayak',
+          'loan_term_years': 5,
+          'postcode': 'le4 6pz',
+          'residential_status': 'RENTING',
+          'years_at_address': 2}), ValueError),
+])
+@truth_table(register_applicant, "D2", [
+    ("T", ({},
+         {'age': 24,
+          'email': 'x',
+          'first_name': 'Meet',
+          'last_name': 'Nayak',
+          'loan_term_years': 5,
+          'postcode': 'le4 6pz',
+          'residential_status': 'RENTING',
+          'years_at_address': 2}), ValueError),
+    ("F", ({},
+         {'age': 17,
+          'email': 'meet@example.com',
+          'first_name': 'Meet',
+          'last_name': 'Nayak',
+          'loan_term_years': 1,
+          'postcode': 'le4 6pz',
+          'residential_status': 'RENTING',
+          'years_at_address': 2}), ValueError),
+])
+@truth_table(register_applicant, "D3", [
+    ("T", ({'NAYME-0001': {'age': 24,
+                         'applicant_id': 'NAYME-0001',
+                         'email': 'meet@example.com',
+                         'first_name': 'Meet',
+                         'last_name': 'Nayak',
+                         'loan_term_years': 5,
+                         'postcode': 'LE4 6PZ',
+                         'residential_status': 'RENTING',
+                         'years_at_address': 2}},
+         {'age': 24,
+          'email': 'MEET@example.com',
+          'first_name': 'Meet',
+          'last_name': 'Nayak',
+          'loan_term_years': 5,
+          'postcode': 'le4 6pz',
+          'residential_status': 'RENTING',
+          'years_at_address': 2}), ValueError),
+    ("F", ({'NAYME-0001': {'age': 24,
+                         'applicant_id': 'NAYME-0001',
+                         'email': 'meet@example.com',
+                         'first_name': 'Meet',
+                         'last_name': 'Nayak',
+                         'loan_term_years': 5,
+                         'postcode': 'LE4 6PZ',
+                         'residential_status': 'RENTING',
+                         'years_at_address': 2}},
+         {'age': 5,
+          'email': 'q@q.com',
+          'first_name': 'Meet',
+          'last_name': 'Nayak',
+          'loan_term_years': 5,
+          'postcode': 'le4 6pz',
+          'residential_status': 'RENTING',
+          'years_at_address': 2}), ValueError),
+])
+@truth_table(register_applicant, "D4", [
+    ("T", ({},
+         {'age': 17,
+          'email': 'meet@example.com',
+          'first_name': 'Meet',
+          'last_name': 'Nayak',
+          'loan_term_years': 1,
+          'postcode': 'le4 6pz',
+          'residential_status': 'RENTING',
+          'years_at_address': 2}), ValueError),
+    ("F", ({},
+         {'age': 18,
+          'email': 'meet@example.com',
+          'first_name': 'Meet',
+          'last_name': 'Nayak',
+          'loan_term_years': 1,
+          'postcode': 'le4 6pz',
+          'residential_status': 'RENTING',
+          'years_at_address': 2}), 'NAYME-0001'),
+])
+class TestRegisterApplicantConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

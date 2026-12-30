@@ -1,0 +1,21 @@
+# US-06 register_applicant(registry, applicant)
+# As a loan officer, I want to register a new applicant with all checks applied, so that only valid, unique applicants enter the system.
+
+Parameters:
+    Registry:
+        empty.
+        other applicants.
+        same e-mail registered.     [error]
+    Fields:
+        a field missing.            [error]
+        complete.
+    E-mail:
+        invalid.                    [error]
+        valid.
+    Age eligibility:
+        underage.                   [error]
+        too old at maturity.        [error]
+        eligible.
+    Postcode:
+        lower case with space.
+        already standard.

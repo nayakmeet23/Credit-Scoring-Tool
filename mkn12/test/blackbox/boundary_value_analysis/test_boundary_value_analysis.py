@@ -105,5 +105,23 @@ class TestScoreResidentialStability(unittest.TestCase):
     pass
 
 
+# US-06 boundaries: age 17/18, maturity 75/76, registry size 0/1
+@cases(register_applicant, [
+    ("age_17", lambda: ({}, new_applicant(age=17, loan_term_years=1)), ValueError),
+    ("age_18", lambda: ({}, new_applicant(age=18, loan_term_years=1)), "NAYME-0001"),
+    ("maturity_75", lambda: ({}, new_applicant(age=70, loan_term_years=5)), "NAYME-0001"),
+    ("maturity_76", lambda: ({}, new_applicant(age=71, loan_term_years=5)), ValueError),
+    ("registry_size_0", lambda: ({}, new_applicant()), "NAYME-0001"),
+    ("registry_size_1",
+     lambda: (registry_with_one(), new_applicant(email="b@example.com")), "NAYME-0002"),
+    ("email_differs_by_one_char",
+     lambda: (registry_with_one(), new_applicant(email="meet@example.co")), "NAYME-0002"),
+    ("email_same_except_case",
+     lambda: (registry_with_one(), new_applicant(email="MEET@example.com")), ValueError),
+])
+class TestRegisterApplicant(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

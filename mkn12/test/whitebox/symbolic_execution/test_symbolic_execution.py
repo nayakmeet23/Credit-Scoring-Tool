@@ -180,5 +180,58 @@ class TestScoreResidentialStability(unittest.TestCase):
     pass
 
 
+# --------------------------------------------------------------------------
+# US-06 register_applicant(registry, applicant) - loop unrolled to 2 iterations
+# --------------------------------------------------------------------------
+def _two_records(second_email):
+    registry = registry_with_one()
+    registry["OTHER-0002"] = stored_record(applicant_id="OTHER-0002", email=second_email)
+    return registry
+
+
+REG_HELPERS = {"REQUIRED_FIELDS": REQUIRED_FIELDS, "validate_email": validate_email,
+               "validate_applicant_age": validate_applicant_age}
+MISSING = "[f for f in REQUIRED_FIELDS if f not in applicant] != []"
+BAD_EMAIL = "not validate_email(applicant['email'])"
+IT1, IT2, IT3 = "len(registry) >= 1", "len(registry) >= 2", "len(registry) >= 3"
+DUP1 = "list(registry.values())[0]['email'].lower() == applicant['email'].lower()"
+DUP2 = "list(registry.values())[1]['email'].lower() == applicant['email'].lower()"
+BAD_AGE = "validate_applicant_age(applicant['age'], applicant['loan_term_years']) != 'VALID'"
+START = [(MISSING, False), (BAD_EMAIL, False)]
+REG_PATHS = [
+    P("P1", [(MISSING, True)], {"registry": {}, "applicant": {"age": 30}}, ValueError),
+    P("P2", [(MISSING, False), (BAD_EMAIL, True)],
+      {"registry": {}, "applicant": new_applicant(email="bad")}, ValueError),
+    P("P3", START + [(IT1, False), (BAD_AGE, True)],
+      {"registry": {}, "applicant": new_applicant(age=10)}, ValueError),
+    P("P4", START + [(IT1, False), (BAD_AGE, False)],
+      {"registry": {}, "applicant": new_applicant()}, "NAYME-0001"),
+    P("P5", START + [(IT1, True), (DUP1, True)],
+      {"registry": registry_with_one(), "applicant": new_applicant()}, ValueError),
+    P("P6", START + [(IT1, True), (DUP1, False), (IT2, False), (BAD_AGE, True)],
+      {"registry": registry_with_one(), "applicant": new_applicant(email="x@y.com", age=90)},
+      ValueError),
+    P("P7", START + [(IT1, True), (DUP1, False), (IT2, False), (BAD_AGE, False)],
+      {"registry": registry_with_one(), "applicant": new_applicant(email="x@y.com")},
+      "NAYME-0002"),
+    P("P8", START + [(IT1, True), (DUP1, False), (IT2, True), (DUP2, True)],
+      {"registry": _two_records("x@y.com"), "applicant": new_applicant(email="X@y.com")},
+      ValueError),
+    P("P9", START + [(IT1, True), (DUP1, False), (IT2, True), (DUP2, False), (IT3, False),
+                     (BAD_AGE, True)],
+      {"registry": _two_records("x@y.com"), "applicant": new_applicant(email="z@y.com", age=1)},
+      ValueError),
+    P("P10", START + [(IT1, True), (DUP1, False), (IT2, True), (DUP2, False), (IT3, False),
+                      (BAD_AGE, False)],
+      {"registry": _two_records("x@y.com"), "applicant": new_applicant(email="z@y.com")},
+      "NAYME-0003"),
+]
+
+
+@symbolic_cases(register_applicant, REG_PATHS, ["registry", "applicant"], REG_HELPERS)
+class TestRegisterApplicant(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -84,5 +84,19 @@ class TestScoreResidentialStability(unittest.TestCase):
     pass
 
 
+# US-06: D0 field in applicant (comprehension) | D1 missing | D2 bad e-mail
+#        D3 loop has another record | D4 duplicate | D5 age not VALID
+@cases(register_applicant, [
+    ("d0F_d1T", lambda: ({}, {"email": "a@b.com"}), ValueError),
+    ("d0T_d1F_d2T", lambda: ({}, new_applicant(email="ab")), ValueError),
+    ("d3T_d4T", lambda: (registry_with_one(), new_applicant()), ValueError),
+    ("d3T_d4F_d3F_d5T",
+     lambda: (registry_with_one(), new_applicant(email="z@z.com", age=80)), ValueError),
+    ("d3F_d5F", lambda: ({}, new_applicant()), "NAYME-0001"),
+])
+class TestRegisterApplicant(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

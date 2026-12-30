@@ -83,5 +83,18 @@ class TestScoreResidentialStability(unittest.TestCase):
     pass
 
 
+# US-06: S1 raise missing | S2 raise e-mail | S3 loop body + raise duplicate
+#        S4 raise age | S5 build record + store + return
+@cases(register_applicant, [
+    ("s1_missing", lambda: ({}, {}), ValueError),
+    ("s2_bad_email", lambda: ({}, new_applicant(email="x")), ValueError),
+    ("s3_duplicate", lambda: (registry_with_one(), new_applicant()), ValueError),
+    ("s4_age", lambda: ({}, new_applicant(age=12)), ValueError),
+    ("s5_success", lambda: (registry_with_one(), new_applicant(email="n@example.com")), "NAYME-0002"),
+])
+class TestRegisterApplicant(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

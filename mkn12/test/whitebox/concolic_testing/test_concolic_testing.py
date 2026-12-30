@@ -117,5 +117,44 @@ class TestScoreResidentialStability(unittest.TestCase):
         self.assertEqual(explore(self, score_residential_stability, steps), 6)
 
 
+def _two_records(second_email):
+    registry = registry_with_one()
+    registry["OTHER-0002"] = stored_record(applicant_id="OTHER-0002", email=second_email)
+    return registry
+
+
+class TestRegisterApplicant(unittest.TestCase):
+    """US-06: 10 feasible paths (registry loop bounded to 2 iterations).
+
+    Inputs are built fresh for every run because the function changes the
+    registry.
+    """
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step(lambda: ({}, new_applicant()), "NAYME-0001",
+                 "!missing & email ok & len(R)=0 & age VALID", "negate age VALID"),
+            Step(lambda: ({}, new_applicant(age=12)), ValueError,
+                 "... & len(R)=0 & age not VALID", "negate len(R)>=1 (add a record)"),
+            Step(lambda: (registry_with_one(), new_applicant()), ValueError,
+                 "... & len(R)>=1 & dup1", "negate dup1"),
+            Step(lambda: (registry_with_one(), new_applicant(email="q@q.com")), "NAYME-0002",
+                 "... & !dup1 & len(R)<2 & age VALID", "negate age VALID"),
+            Step(lambda: (registry_with_one(), new_applicant(email="q@q.com", age=99)), ValueError,
+                 "... & !dup1 & len(R)<2 & age not VALID", "negate len(R)<2"),
+            Step(lambda: (_two_records("w@w.com"), new_applicant(email="w@w.com")), ValueError,
+                 "... & !dup1 & len(R)>=2 & dup2", "negate dup2"),
+            Step(lambda: (_two_records("w@w.com"), new_applicant(email="q@q.com")), "NAYME-0003",
+                 "... & !dup2 & age VALID", "negate age VALID"),
+            Step(lambda: (_two_records("w@w.com"), new_applicant(email="q@q.com", age=8)),
+                 ValueError, "... & !dup2 & age not VALID", "negate e-mail valid"),
+            Step(lambda: ({}, new_applicant(email="q@")), ValueError,
+                 "!missing & email invalid", "negate fields present"),
+            Step(lambda: ({}, {"email": "q@q.com"}), ValueError, "missing fields",
+                 "nothing left to negate"),
+        ]
+        self.assertEqual(explore(self, register_applicant, steps), 10)
+
+
 if __name__ == "__main__":
     unittest.main()
