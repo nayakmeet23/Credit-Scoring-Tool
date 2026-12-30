@@ -105,5 +105,21 @@ class TestEnquiryPenalty(unittest.TestCase):
     pass
 
 
+# US-15 boundaries: defaults 0/1/2/3, months 11/12 and 71/72
+@cases(assess_default_record, [
+    ("defaults_0_no_ccj", (0, 50, False), "CLEAN"),
+    ("defaults_1", (1, 50, False), "HISTORIC"),
+    ("defaults_2", (2, 50, False), "HISTORIC"),
+    ("defaults_3", (3, 50, False), "RECENT"),
+    ("months_11", (1, 11, False), "RECENT"),
+    ("months_12", (1, 12, False), "HISTORIC"),
+    ("ccj_months_71", (0, 71, True), "SEVERE"),
+    ("ccj_months_72", (0, 72, True), "HISTORIC"),
+    ("months_minus_1", (0, -1, True), ValueError),
+])
+class TestAssessDefaultRecord(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

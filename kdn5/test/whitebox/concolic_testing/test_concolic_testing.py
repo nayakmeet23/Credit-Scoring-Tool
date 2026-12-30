@@ -110,5 +110,28 @@ class TestEnquiryPenalty(unittest.TestCase):
         self.assertEqual(explore(self, calculate_enquiry_penalty, steps), 7)
 
 
+class TestAssessDefaultRecord(unittest.TestCase):
+    """US-15: 11 feasible paths (4 branches are UNSAT - see tree X1-X4)."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((1, 30, False), "HISTORIC", "valid & d > 0 & !ccj & d < 3 & m >= 12",
+                 "negate m >= 12"),
+            Step((1, 5, False), "RECENT", "... & !ccj & d < 3 & m < 12", "negate d < 3"),
+            Step((4, 5, False), "RECENT", "... & !ccj & d >= 3", "negate !ccj"),
+            Step((4, 5, True), "SEVERE", "valid & d > 0 & ccj & m < 72", "negate m < 72"),
+            Step((4, 90, True), "RECENT", "... & ccj & m >= 72 & d >= 3", "negate d >= 3"),
+            Step((2, 90, True), "HISTORIC", "... & m >= 72 & d < 3 & m >= 12 (m < 12 UNSAT)",
+                 "negate d > 0"),
+            Step((0, 90, True), "HISTORIC", "valid & d == 0 & ccj & m >= 72 (d>=3, m<12 UNSAT)",
+                 "negate m >= 72"),
+            Step((0, 10, True), "SEVERE", "valid & d == 0 & ccj & m < 72", "negate ccj"),
+            Step((0, 10, False), "CLEAN", "valid & d == 0 & !ccj", "negate m >= 0"),
+            Step((0, -1, False), ValueError, "d >= 0 & m < 0", "negate d >= 0"),
+            Step((-1, -1, False), ValueError, "d < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, assess_default_record, steps), 11)
+
+
 if __name__ == "__main__":
     unittest.main()

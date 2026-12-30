@@ -118,5 +118,27 @@ class TestEnquiryPenalty(unittest.TestCase):
             self.assertLessEqual(calculate_enquiry_penalty(searches, months + 3), penalty)
 
 
+class TestAssessDefaultRecord(unittest.TestCase):
+    """US-15: oracle = independent decision table."""
+
+    def test_random_records(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            defaults, months, ccj = rng.randint(-1, 6), rng.randint(-1, 120), rng.random() < 0.4
+            if defaults < 0 or months < 0:
+                with self.assertRaises(ValueError):
+                    assess_default_record(defaults, months, ccj)
+                continue
+            if defaults == 0 and not ccj:
+                expected = "CLEAN"
+            elif ccj and months < 72:
+                expected = "SEVERE"
+            elif defaults >= 3 or months < 12:
+                expected = "RECENT"
+            else:
+                expected = "HISTORIC"
+            self.assertEqual(assess_default_record(defaults, months, ccj), expected)
+
+
 if __name__ == "__main__":
     unittest.main()

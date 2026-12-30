@@ -155,5 +155,42 @@ class TestEnquiryPenalty(unittest.TestCase):
     pass
 
 
+# US-15 symbols: d = defaults, m = months since last adverse event, ccj = has CCJ
+D_OK = [("d < 0", False), ("m < 0", False)]
+ZERO_CCJ = D_OK + [("d == 0", True), ("not ccj", False)]
+SOME = D_OK + [("d == 0", False)]
+DEFAULT_PATHS = [
+    P("P1", [("d < 0", True)], {"d": -1, "m": 0, "ccj": False}, ValueError),
+    P("P2", [("d < 0", False), ("m < 0", True)], {"d": 0, "m": -1, "ccj": False}, ValueError),
+    P("P3", D_OK + [("d == 0", True), ("not ccj", True)], {"d": 0, "m": 5, "ccj": False}, "CLEAN"),
+    X("X1", ZERO_CCJ + [("ccj", False)], "'not ccj' is False, so ccj cannot be False"),
+    P("P4", ZERO_CCJ + [("ccj", True), ("m < 72", True)], {"d": 0, "m": 30, "ccj": True},
+      "SEVERE"),
+    X("X2", ZERO_CCJ + [("ccj", True), ("m < 72", False), ("d >= 3", True)],
+      "d == 0 contradicts d >= 3"),
+    X("X3", ZERO_CCJ + [("ccj", True), ("m < 72", False), ("d >= 3", False), ("m < 12", True)],
+      "m >= 72 contradicts m < 12"),
+    P("P5", ZERO_CCJ + [("ccj", True), ("m < 72", False), ("d >= 3", False), ("m < 12", False)],
+      {"d": 0, "m": 80, "ccj": True}, "HISTORIC"),
+    P("P6", SOME + [("ccj", True), ("m < 72", True)], {"d": 1, "m": 30, "ccj": True}, "SEVERE"),
+    P("P7", SOME + [("ccj", True), ("m < 72", False), ("d >= 3", True)],
+      {"d": 3, "m": 80, "ccj": True}, "RECENT"),
+    X("X4", SOME + [("ccj", True), ("m < 72", False), ("d >= 3", False), ("m < 12", True)],
+      "m >= 72 contradicts m < 12"),
+    P("P8", SOME + [("ccj", True), ("m < 72", False), ("d >= 3", False), ("m < 12", False)],
+      {"d": 2, "m": 80, "ccj": True}, "HISTORIC"),
+    P("P9", SOME + [("ccj", False), ("d >= 3", True)], {"d": 4, "m": 30, "ccj": False}, "RECENT"),
+    P("P10", SOME + [("ccj", False), ("d >= 3", False), ("m < 12", True)],
+      {"d": 1, "m": 6, "ccj": False}, "RECENT"),
+    P("P11", SOME + [("ccj", False), ("d >= 3", False), ("m < 12", False)],
+      {"d": 1, "m": 30, "ccj": False}, "HISTORIC"),
+]
+
+
+@symbolic_cases(assess_default_record, DEFAULT_PATHS, ["d", "m", "ccj"])
+class TestAssessDefaultRecord(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

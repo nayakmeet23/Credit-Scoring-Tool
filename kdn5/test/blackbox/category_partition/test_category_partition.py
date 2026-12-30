@@ -120,5 +120,27 @@ class TestCalculateEnquiryPenaltyFrames(unittest.TestCase):
     pass
 
 
+# US-15 assess_default_record - 15 frames from tsl/US-15_assess_default_record.tsl
+@tsl_frames(assess_default_record, os.path.join(TSL, "US-15_assess_default_record.tsl"), [
+    (1, (-1, 24, False), ValueError),
+    (2, (4, 24, False), 'RECENT'),
+    (3, (1, -1, False), ValueError),
+    (4, (0, 6, True), 'SEVERE'),
+    (5, (0, 6, False), 'CLEAN'),
+    (6, (0, 24, True), 'SEVERE'),
+    (7, (0, 24, False), 'CLEAN'),
+    (8, (0, 100, True), 'HISTORIC'),
+    (9, (0, 100, False), 'CLEAN'),
+    (10, (1, 6, True), 'SEVERE'),
+    (11, (1, 6, False), 'RECENT'),
+    (12, (1, 24, True), 'SEVERE'),
+    (13, (1, 24, False), 'HISTORIC'),
+    (14, (1, 100, True), 'HISTORIC'),
+    (15, (1, 100, False), 'HISTORIC'),
+])
+class TestAssessDefaultRecordFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

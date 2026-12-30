@@ -143,7 +143,15 @@ class CreditHistoryScorer:
 
         Raises ValueError for negative inputs.
         """
-        raise NotImplementedError("US-15 not implemented yet")
+        if defaults_count < 0 or months_since_last_adverse < 0:
+            raise ValueError("Defaults and months cannot be negative")
+        if defaults_count == 0 and not has_ccj:
+            return "CLEAN"
+        if has_ccj and months_since_last_adverse < 72:
+            return "SEVERE"
+        if defaults_count >= 3 or months_since_last_adverse < 12:
+            return "RECENT"
+        return "HISTORIC"
 
 
     @staticmethod
