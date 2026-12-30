@@ -94,5 +94,22 @@ class TestLendingDecision(unittest.TestCase):
     pass
 
 
+# US-32 calculate_max_loan_amount(band, income, debt)
+# EC1 normal limit | EC2 limit under 1,000 | EC3 limit over 50,000 | EC4 VERY_POOR
+# EC5 negative amount (I) | EC6 unknown band (I)
+@cases(calculate_max_loan_amount, [
+    ("ec1_excellent", ("EXCELLENT", 50000, 2000), 28000),
+    ("ec1_rounded_down", ("GOOD", 33333, 0), 14900),
+    ("ec2_too_small", ("POOR", 5000, 0), 0),
+    ("ec3_capped", ("EXCELLENT", 200000, 0), 50000),
+    ("ec4_very_poor", ("VERY_POOR", 50000, 0), 0),
+    ("ec5_negative_income", ("GOOD", -1, 0), ValueError),
+    ("ec5_negative_debt", ("GOOD", 1000, -1), ValueError),
+    ("ec6_unknown_band", ("SUPERB", 50000, 0), ValueError),
+])
+class TestMaxLoanAmount(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

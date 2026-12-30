@@ -73,5 +73,18 @@ class TestLendingDecision(unittest.TestCase):
     pass
 
 
+# US-32: D1 negative | D2 VERY_POOR | D3 unknown | D4 < 1,000 | D5 > 50,000
+@cases(calculate_max_loan_amount, [
+    ("d1T", ("GOOD", 0, -1), ValueError),
+    ("d1F_d2T", ("VERY_POOR", 0, 0), 0),
+    ("d2F_d3T", ("NONE", 0, 0), ValueError),
+    ("d3F_d4T", ("GOOD", 1000, 0), 0),
+    ("d4F_d5T", ("GOOD", 200000, 0), 50000),
+    ("d4F_d5F", ("GOOD", 20000, 0), 9000),
+])
+class TestMaxLoanAmount(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

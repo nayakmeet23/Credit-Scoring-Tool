@@ -93,5 +93,20 @@ class TestLendingDecision(unittest.TestCase):
     pass
 
 
+# US-32 boundaries: limit around 1,000 and 50,000; income 0, debt equal to the limit
+@cases(calculate_max_loan_amount, [
+    ("limit_999_99", ("FAIR", 3333.3, 0), 0),
+    ("limit_1000_2", ("FAIR", 3334, 0), 1000),
+    ("limit_49999_99", ("EXCELLENT", 83333.3, 0), 49900),
+    ("limit_50000", ("EXCELLENT", 83333.34, 0), 50000),
+    ("limit_50000_02", ("EXCELLENT", 83333.37, 0), 50000),
+    ("income_0", ("GOOD", 0, 0), 0),
+    ("debt_equals_limit", ("GOOD", 40000, 18000), 0),
+    ("income_minus_1", ("GOOD", -1, 0), ValueError),
+])
+class TestMaxLoanAmount(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -105,5 +105,23 @@ class TestLendingDecision(unittest.TestCase):
                              expected)
 
 
+class TestMaxLoanAmount(unittest.TestCase):
+    """US-32: oracle = 0 or 1,000-50,000, a multiple of 100, never above income x multiplier."""
+
+    def test_random_incomes(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            band = rng.choice(BAND_ORDER)
+            income, debt = rng.randint(-100, 150000), rng.randint(-100, 20000)
+            if income < 0 or debt < 0:
+                with self.assertRaises(ValueError):
+                    calculate_max_loan_amount(band, income, debt)
+                continue
+            amount = calculate_max_loan_amount(band, income, debt)
+            self.assertTrue(amount == 0 or 1000 <= amount <= 50000)
+            self.assertEqual(amount % 100, 0)
+            self.assertLessEqual(amount, income * 0.6)
+
+
 if __name__ == "__main__":
     unittest.main()

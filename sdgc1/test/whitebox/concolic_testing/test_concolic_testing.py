@@ -110,5 +110,23 @@ class TestLendingDecision(unittest.TestCase):
         self.assertEqual(explore(self, make_lending_decision, steps), 10)
 
 
+class TestMaxLoanAmount(unittest.TestCase):
+    """US-32: 7 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step(("FAIR", 40000, 1000), 11000, "valid band & 1000 <= limit <= 50000",
+                 "negate limit <= 50000"),
+            Step(("FAIR", 400000, 1000), 50000, "... & limit > 50000", "negate limit >= 1000"),
+            Step(("FAIR", 4000, 1000), 0, "... & limit < 1000", "negate b in M"),
+            Step(("SILVER", 4000, 1000), ValueError, "amounts ok & b unknown",
+                 "negate b != VERY_POOR"),
+            Step(("VERY_POOR", 4000, 1000), 0, "amounts ok & VERY_POOR", "negate d >= 0"),
+            Step(("VERY_POOR", 4000, -1), ValueError, "i >= 0 & d < 0", "negate i >= 0"),
+            Step(("VERY_POOR", -1, -1), ValueError, "i < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, calculate_max_loan_amount, steps), 7)
+
+
 if __name__ == "__main__":
     unittest.main()

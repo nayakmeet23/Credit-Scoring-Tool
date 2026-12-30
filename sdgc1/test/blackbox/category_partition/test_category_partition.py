@@ -123,5 +123,30 @@ class TestMakeLendingDecisionFrames(unittest.TestCase):
     pass
 
 
+# US-32 calculate_max_loan_amount - 18 frames from tsl/US-32_calculate_max_loan_amount.tsl
+@tsl_frames(calculate_max_loan_amount, os.path.join(TSL, "US-32_calculate_max_loan_amount.tsl"), [
+    (1, ('BEST', 40000, 0), ValueError),
+    (2, ('GOOD', 40000, 0), 18000),
+    (3, ('FAIR', 40000, 0), 12000),
+    (4, ('VERY_POOR', 40000, 0), 0),
+    (5, ('GOOD', -1, 0), ValueError),
+    (6, ('GOOD', 40000, -1), ValueError),
+    (7, ('EXCELLENT', 5000, 0), 3000),
+    (8, ('EXCELLENT', 5000, 3000), 0),
+    (9, ('EXCELLENT', 40000, 0), 24000),
+    (10, ('EXCELLENT', 40000, 3000), 21000),
+    (11, ('EXCELLENT', 200000, 0), 50000),
+    (12, ('EXCELLENT', 200000, 3000), 50000),
+    (13, ('POOR', 5000, 0), 0),
+    (14, ('POOR', 5000, 3000), 0),
+    (15, ('POOR', 40000, 0), 6000),
+    (16, ('POOR', 40000, 3000), 3000),
+    (17, ('POOR', 200000, 0), 30000),
+    (18, ('POOR', 200000, 3000), 27000),
+])
+class TestCalculateMaxLoanAmountFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

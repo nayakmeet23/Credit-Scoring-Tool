@@ -1,0 +1,96 @@
+
+Test Case 1  		<error>
+   Risk band :  unknown
+
+
+Test Case 2  		<single>
+   Risk band :  GOOD
+
+
+Test Case 3  		<single>
+   Risk band :  FAIR
+
+
+Test Case 4  		<single>
+   Risk band :  VERY_POOR
+
+
+Test Case 5  		<error>
+   Annual income :  negative
+
+
+Test Case 6  		<error>
+   Existing unsecured debt :  negative
+
+
+Test Case 7  		(Key = 2.2.2.)
+   Risk band               :  EXCELLENT
+   Annual income           :  low
+   Existing unsecured debt :  none
+
+
+Test Case 8  		(Key = 2.2.3.)
+   Risk band               :  EXCELLENT
+   Annual income           :  low
+   Existing unsecured debt :  some
+
+
+Test Case 9  		(Key = 2.3.2.)
+   Risk band               :  EXCELLENT
+   Annual income           :  typical
+   Existing unsecured debt :  none
+
+
+Test Case 10 		(Key = 2.3.3.)
+   Risk band               :  EXCELLENT
+   Annual income           :  typical
+   Existing unsecured debt :  some
+
+
+Test Case 11 		(Key = 2.4.2.)
+   Risk band               :  EXCELLENT
+   Annual income           :  high
+   Existing unsecured debt :  none
+
+
+Test Case 12 		(Key = 2.4.3.)
+   Risk band               :  EXCELLENT
+   Annual income           :  high
+   Existing unsecured debt :  some
+
+
+Test Case 13 		(Key = 3.2.2.)
+   Risk band               :  POOR
+   Annual income           :  low
+   Existing unsecured debt :  none
+
+
+Test Case 14 		(Key = 3.2.3.)
+   Risk band               :  POOR
+   Annual income           :  low
+   Existing unsecured debt :  some
+
+
+Test Case 15 		(Key = 3.3.2.)
+   Risk band               :  POOR
+   Annual income           :  typical
+   Existing unsecured debt :  none
+
+
+Test Case 16 		(Key = 3.3.3.)
+   Risk band               :  POOR
+   Annual income           :  typical
+   Existing unsecured debt :  some
+
+
+Test Case 17 		(Key = 3.4.2.)
+   Risk band               :  POOR
+   Annual income           :  high
+   Existing unsecured debt :  none
+
+
+Test Case 18 		(Key = 3.4.3.)
+   Risk band               :  POOR
+   Annual income           :  high
+   Existing unsecured debt :  some
+

@@ -127,7 +127,18 @@ class LendingDecisionEngine:
 
         Raises ValueError for negative amounts or an unknown band.
         """
-        raise NotImplementedError("US-32 not implemented yet")
+        if annual_income < 0 or existing_unsecured_debt < 0:
+            raise ValueError("Amounts cannot be negative")
+        if risk_band == "VERY_POOR":
+            return 0
+        if risk_band not in LOAN_MULTIPLIERS:
+            raise ValueError("Unknown risk band: " + str(risk_band))
+        limit = annual_income * LOAN_MULTIPLIERS[risk_band] - existing_unsecured_debt
+        if limit < MIN_LOAN:
+            return 0
+        if limit > MAX_LOAN:
+            return MAX_LOAN
+        return int(limit // 100 * 100)
 
 
     @staticmethod
