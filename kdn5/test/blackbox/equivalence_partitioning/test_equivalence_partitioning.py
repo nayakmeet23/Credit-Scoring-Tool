@@ -102,5 +102,22 @@ class TestEnquiryPenalty(unittest.TestCase):
     pass
 
 
+# US-15 assess_default_record(defaults, months_since_last, has_ccj)
+# EC1 clean | EC2 recent CCJ (SEVERE) | EC3 3+ defaults | EC4 last event < 12 months
+# EC5 old isolated events (HISTORIC) | EC6 old CCJ (HISTORIC) | EC7 negative input (I)
+@cases(assess_default_record, [
+    ("ec1_clean", (0, 0, False), "CLEAN"),
+    ("ec2_recent_ccj", (0, 30, True), "SEVERE"),
+    ("ec3_many_defaults", (3, 40, False), "RECENT"),
+    ("ec4_recent_default", (1, 6, False), "RECENT"),
+    ("ec5_old_default", (1, 40, False), "HISTORIC"),
+    ("ec6_old_ccj", (2, 80, True), "HISTORIC"),
+    ("ec7_negative_defaults", (-1, 0, False), ValueError),
+    ("ec7_negative_months", (1, -1, False), ValueError),
+])
+class TestAssessDefaultRecord(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

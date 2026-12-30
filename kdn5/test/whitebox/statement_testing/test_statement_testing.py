@@ -83,5 +83,17 @@ class TestEnquiryPenalty(unittest.TestCase):
     pass
 
 
+# US-15: S1 raise | S2 CLEAN | S3 SEVERE | S4 RECENT | S5 HISTORIC
+@cases(assess_default_record, [
+    ("s1_raise", (-1, 1, False), ValueError),
+    ("s2_clean", (0, 1, False), "CLEAN"),
+    ("s3_severe", (1, 1, True), "SEVERE"),
+    ("s4_recent", (1, 1, False), "RECENT"),
+    ("s5_historic", (1, 20, False), "HISTORIC"),
+])
+class TestAssessDefaultRecord(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -82,5 +82,17 @@ class TestEnquiryPenalty(unittest.TestCase):
     pass
 
 
+# US-15: D1 negative | D2 clean | D3 recent CCJ | D4 3+ defaults or recent
+@cases(assess_default_record, [
+    ("d1T", (0, -2, True), ValueError),
+    ("d1F_d2T", (0, 2, False), "CLEAN"),
+    ("d2F_d3T", (0, 2, True), "SEVERE"),
+    ("d3F_d4T", (5, 50, False), "RECENT"),
+    ("d3F_d4F", (1, 50, False), "HISTORIC"),
+])
+class TestAssessDefaultRecord(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,17 @@
+# US-15 assess_default_record(defaults_count, months_since_last_adverse, has_ccj)
+# As a risk manager, I want defaults and CCJs classified by severity, so that serious adverse history is handled correctly.
+
+Parameters:
+    Defaults:
+        negative.                   [error]
+        none.
+        1 or 2.
+        3 or more.                  [single]
+    Months since last adverse event:
+        negative.                   [error]
+        under 12.
+        12 to 71.
+        72 or more.
+    County Court Judgment:
+        yes.
+        no.

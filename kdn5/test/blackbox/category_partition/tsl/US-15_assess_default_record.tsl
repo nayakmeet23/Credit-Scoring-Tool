@@ -1,0 +1,84 @@
+
+Test Case 1  		<error>
+   Defaults :  negative
+
+
+Test Case 2  		<single>
+   Defaults :  3 or more
+
+
+Test Case 3  		<error>
+   Months since last adverse event :  negative
+
+
+Test Case 4  		(Key = 2.2.1.)
+   Defaults                        :  none
+   Months since last adverse event :  under 12
+   County Court Judgment           :  yes
+
+
+Test Case 5  		(Key = 2.2.2.)
+   Defaults                        :  none
+   Months since last adverse event :  under 12
+   County Court Judgment           :  no
+
+
+Test Case 6  		(Key = 2.3.1.)
+   Defaults                        :  none
+   Months since last adverse event :  12 to 71
+   County Court Judgment           :  yes
+
+
+Test Case 7  		(Key = 2.3.2.)
+   Defaults                        :  none
+   Months since last adverse event :  12 to 71
+   County Court Judgment           :  no
+
+
+Test Case 8  		(Key = 2.4.1.)
+   Defaults                        :  none
+   Months since last adverse event :  72 or more
+   County Court Judgment           :  yes
+
+
+Test Case 9  		(Key = 2.4.2.)
+   Defaults                        :  none
+   Months since last adverse event :  72 or more
+   County Court Judgment           :  no
+
+
+Test Case 10 		(Key = 3.2.1.)
+   Defaults                        :  1 or 2
+   Months since last adverse event :  under 12
+   County Court Judgment           :  yes
+
+
+Test Case 11 		(Key = 3.2.2.)
+   Defaults                        :  1 or 2
+   Months since last adverse event :  under 12
+   County Court Judgment           :  no
+
+
+Test Case 12 		(Key = 3.3.1.)
+   Defaults                        :  1 or 2
+   Months since last adverse event :  12 to 71
+   County Court Judgment           :  yes
+
+
+Test Case 13 		(Key = 3.3.2.)
+   Defaults                        :  1 or 2
+   Months since last adverse event :  12 to 71
+   County Court Judgment           :  no
+
+
+Test Case 14 		(Key = 3.4.1.)
+   Defaults                        :  1 or 2
+   Months since last adverse event :  72 or more
+   County Court Judgment           :  yes
+
+
+Test Case 15 		(Key = 3.4.2.)
+   Defaults                        :  1 or 2
+   Months since last adverse event :  72 or more
+   County Court Judgment           :  no
+

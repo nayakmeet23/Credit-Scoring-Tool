@@ -178,5 +178,38 @@ class TestCalculateEnquiryPenaltyConditions(unittest.TestCase):
     pass
 
 
+# US-15 assess_default_record - 4 decision(s)
+#   D1: defaults_count < 0 or months_since_last_adverse < 0   [c1 = defaults_count < 0, c2 = months_since_last_adverse < 0]
+#   D2: defaults_count == 0 and not has_ccj   [c1 = defaults_count == 0, c2 = not has_ccj]
+#   D3: has_ccj and months_since_last_adverse < 72   [c1 = has_ccj, c2 = months_since_last_adverse < 72]
+#   D4: defaults_count >= 3 or months_since_last_adverse < 12   [c1 = defaults_count >= 3, c2 = months_since_last_adverse < 12]
+@truth_table(assess_default_record, "D1", [
+    ("TT", (-1, -1, False), ValueError),
+    ("TF", (-1, 4, True), ValueError),
+    ("FT", (0, -1, True), ValueError),
+    ("FF", (0, 5, True), 'SEVERE'),
+])
+@truth_table(assess_default_record, "D2", [
+    ("TT", (0, 0, False), 'CLEAN'),
+    ("TF", (0, 5, True), 'SEVERE'),
+    ("FT", (2, 3, False), 'RECENT'),
+    ("FF", (5, 5, True), 'SEVERE'),
+])
+@truth_table(assess_default_record, "D3", [
+    ("TT", (0, 5, True), 'SEVERE'),
+    ("TF", (0, 72, True), 'HISTORIC'),
+    ("FT", (2, 3, False), 'RECENT'),
+    ("FF", (4, 90, False), 'RECENT'),
+])
+@truth_table(assess_default_record, "D4", [
+    ("TT", (6, 4, False), 'RECENT'),
+    ("TF", (4, 90, True), 'RECENT'),
+    ("FT", (2, 3, False), 'RECENT'),
+    ("FF", (0, 72, True), 'HISTORIC'),
+])
+class TestAssessDefaultRecordConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
