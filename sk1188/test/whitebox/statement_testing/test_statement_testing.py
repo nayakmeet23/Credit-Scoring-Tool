@@ -85,5 +85,15 @@ class TestScoreDebtToIncome(unittest.TestCase):
     pass
 
 
+# US-24: S1 raise amounts | S2 raise dependants | S3 living costs + discount + return
+@cases(calculate_disposable_income, [
+    ("s1_amounts", (-1, 0, 0, 0), ValueError),
+    ("s2_dependants", (0, 0, 0, 20), ValueError),
+    ("s3_discount_and_return", (5000, 1000, 0, 3), 2450),
+])
+class TestDisposableIncome(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

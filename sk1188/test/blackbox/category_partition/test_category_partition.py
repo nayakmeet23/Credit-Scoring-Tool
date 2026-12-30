@@ -130,5 +130,24 @@ class TestScoreDebtToIncomeFrames(unittest.TestCase):
     pass
 
 
+# US-24 calculate_disposable_income - 12 frames from tsl/US-24_calculate_disposable_income.tsl
+@tsl_frames(calculate_disposable_income, os.path.join(TSL, "US-24_calculate_disposable_income.tsl"), [
+    (1, (-1, 900, 0, 0), ValueError),
+    (2, (0, 900, 0, 0), -1650),
+    (3, (3200, -1, 0, 0), ValueError),
+    (4, (3200, 0, 0, 0), 2450),
+    (5, (3200, 900, -1, 0), ValueError),
+    (6, (3200, 900, 0, 11), ValueError),
+    (7, (3200, 900, 0, 0), 1550),
+    (8, (3200, 900, 0, 2), 950),
+    (9, (3200, 900, 0, 5), 350),
+    (10, (3200, 900, 250, 0), 1300),
+    (11, (3200, 900, 250, 2), 700),
+    (12, (3200, 900, 250, 5), 100),
+])
+class TestCalculateDisposableIncomeFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

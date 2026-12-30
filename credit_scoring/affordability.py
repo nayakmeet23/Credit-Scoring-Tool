@@ -177,7 +177,17 @@ class AffordabilityCalculator:
 
         Raises ValueError for negative amounts or dependants outside 0-10.
         """
-        raise NotImplementedError("US-24 not implemented yet")
+        if net_monthly_income < 0 or housing_cost < 0 or monthly_debt_payments < 0:
+            raise ValueError("Amounts cannot be negative")
+        if dependants < 0 or dependants > MAX_DEPENDANTS:
+            raise ValueError("Dependants must be between 0 and 10")
+        living_costs = LIVING_COST_SINGLE
+        for child in range(dependants):
+            if child < 2:
+                living_costs += LIVING_COST_PER_DEPENDANT
+            else:
+                living_costs += LIVING_COST_PER_DEPENDANT - 100
+        return round(net_monthly_income - housing_cost - monthly_debt_payments - living_costs, 2)
 
 
     @staticmethod

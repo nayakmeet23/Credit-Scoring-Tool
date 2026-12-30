@@ -106,5 +106,23 @@ class TestScoreDebtToIncome(unittest.TestCase):
     pass
 
 
+# US-24 calculate_disposable_income(net, housing, debts, dependants)
+# EC1 positive result, no dependants | EC2 1-2 dependants | EC3 3+ dependants (discount)
+# EC4 negative result | EC5 negative amount (I) | EC6 dependants out of 0-10 (I)
+@cases(calculate_disposable_income, [
+    ("ec1_single", (2500, 800, 200, 0), 750),
+    ("ec2_two_dependants", (2500, 800, 200, 2), 150),
+    ("ec3_three_dependants", (3500, 900, 100, 3), 950),
+    ("ec4_shortfall", (1500, 900, 300, 1), -750),
+    ("ec5_negative_net", (-1, 0, 0, 0), ValueError),
+    ("ec5_negative_housing", (1000, -1, 0, 0), ValueError),
+    ("ec5_negative_debts", (1000, 0, -1, 0), ValueError),
+    ("ec6_negative_dependants", (1000, 0, 0, -1), ValueError),
+    ("ec6_too_many_dependants", (1000, 0, 0, 11), ValueError),
+])
+class TestDisposableIncome(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

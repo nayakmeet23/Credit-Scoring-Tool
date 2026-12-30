@@ -118,5 +118,23 @@ class TestScoreDebtToIncome(unittest.TestCase):
         self.assertEqual(explore(self, score_debt_to_income, steps), 6)
 
 
+class TestDisposableIncome(unittest.TestCase):
+    """US-24: the dependants loop gives one path per iteration count; 8 explored here."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((2600, 800, 150, 1), 600, "all valid & k > 0 & not k > 1 (loop once)", "negate not k > 1"),
+            Step((2600, 800, 150, 3), 100, "all valid & k > 2 & not k > 3 (else branch in loop)",
+                 "negate k > 0"),
+            Step((2600, 800, 150, 0), 900, "all valid & not k > 0 (loop skipped)", "negate k <= 10"),
+            Step((2600, 800, 150, 12), ValueError, "amounts ok & k >= 0 & k > 10", "negate k >= 0"),
+            Step((2600, 800, 150, -1), ValueError, "amounts ok & k < 0", "negate d >= 0"),
+            Step((2600, 800, -150, -1), ValueError, "n,h ok & d < 0", "negate h >= 0"),
+            Step((2600, -800, -150, -1), ValueError, "n ok & h < 0", "negate n >= 0"),
+            Step((-2600, -800, -150, -1), ValueError, "n < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, calculate_disposable_income, steps), 8)
+
+
 if __name__ == "__main__":
     unittest.main()

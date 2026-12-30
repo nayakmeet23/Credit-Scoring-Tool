@@ -125,5 +125,23 @@ class TestScoreDebtToIncome(unittest.TestCase):
             self.assertGreaterEqual(score_debt_to_income(dti), score_debt_to_income(dti + 0.05))
 
 
+class TestDisposableIncome(unittest.TestCase):
+    """US-24: oracle = each extra pound of cost lowers the result by exactly one pound."""
+
+    def test_random_households(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            net, housing, debts = rng.randint(-10, 6000), rng.randint(-10, 2000), rng.randint(-10, 1500)
+            dependants = rng.randint(-1, 11)
+            if min(net, housing, debts) < 0 or not 0 <= dependants <= 10:
+                with self.assertRaises(ValueError):
+                    calculate_disposable_income(net, housing, debts, dependants)
+                continue
+            result = calculate_disposable_income(net, housing, debts, dependants)
+            self.assertAlmostEqual(
+                calculate_disposable_income(net, housing + 1, debts, dependants), result - 1)
+            self.assertLessEqual(result, net - housing - debts - 750)
+
+
 if __name__ == "__main__":
     unittest.main()
