@@ -1,0 +1,84 @@
+
+Test Case 1  		<error>
+   System decision :  invalid
+
+
+Test Case 2  		<single>
+   System decision :  APPROVE
+
+
+Test Case 3  		<error>
+   Override decision :  invalid
+
+
+Test Case 4  		<single>
+   Override decision :  DECLINE
+
+
+Test Case 5  		<error>
+   Underwriter level :  outside 1 to 3
+
+
+Test Case 6  		<single>
+   Underwriter level :  1
+
+
+Test Case 7  		<error>
+   Reason :  too short
+
+
+Test Case 8  		(Key = 2.2.2.2.)
+   System decision   :  REFER
+   Override decision :  APPROVE
+   Underwriter level :  2
+   Reason            :  10 or more characters
+
+
+Test Case 9  		(Key = 2.2.3.2.)
+   System decision   :  REFER
+   Override decision :  APPROVE
+   Underwriter level :  3
+   Reason            :  10 or more characters
+
+
+Test Case 10 		(Key = 2.3.2.2.)
+   System decision   :  REFER
+   Override decision :  REFER
+   Underwriter level :  2
+   Reason            :  10 or more characters
+
+
+Test Case 11 		(Key = 2.3.3.2.)
+   System decision   :  REFER
+   Override decision :  REFER
+   Underwriter level :  3
+   Reason            :  10 or more characters
+
+
+Test Case 12 		(Key = 3.2.2.2.)
+   System decision   :  DECLINE
+   Override decision :  APPROVE
+   Underwriter level :  2
+   Reason            :  10 or more characters
+
+
+Test Case 13 		(Key = 3.2.3.2.)
+   System decision   :  DECLINE
+   Override decision :  APPROVE
+   Underwriter level :  3
+   Reason            :  10 or more characters
+
+
+Test Case 14 		(Key = 3.3.2.2.)
+   System decision   :  DECLINE
+   Override decision :  REFER
+   Underwriter level :  2
+   Reason            :  10 or more characters
+
+
+Test Case 15 		(Key = 3.3.3.2.)
+   System decision   :  DECLINE
+   Override decision :  REFER
+   Underwriter level :  3
+   Reason            :  10 or more characters
+

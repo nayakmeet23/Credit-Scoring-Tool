@@ -85,5 +85,20 @@ class TestMaxLoanAmount(unittest.TestCase):
     pass
 
 
+# US-33: S1 raise decision | S2 raise level | S3 raise reason | S4 return same
+#        S5 raise senior | S6 raise level 2 | S7 return override
+@cases(apply_manual_override, [
+    ("s1_decision", ("YES", "REFER", 2, REASON), ValueError),
+    ("s2_level", ("REFER", "APPROVE", 9, REASON), ValueError),
+    ("s3_reason", ("REFER", "APPROVE", 2, ""), ValueError),
+    ("s4_same", ("REFER", "REFER", 1, REASON), "REFER"),
+    ("s5_senior_needed", ("DECLINE", "APPROVE", 1, REASON), PermissionError),
+    ("s6_level_2_needed", ("APPROVE", "REFER", 1, REASON), PermissionError),
+    ("s7_override", ("APPROVE", "REFER", 2, REASON), "REFER"),
+])
+class TestManualOverride(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

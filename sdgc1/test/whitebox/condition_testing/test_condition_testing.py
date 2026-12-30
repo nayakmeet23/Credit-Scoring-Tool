@@ -198,5 +198,55 @@ class TestCalculateMaxLoanAmountConditions(unittest.TestCase):
     pass
 
 
+# US-33 apply_manual_override - 6 decision(s)
+#   D1: system_decision not in DECISIONS or override_decision not in DECISIONS   [c1 = system_decision not in DECISIONS, c2 = override_decision not in DECISIONS]
+#   D2: underwriter_level < 1 or underwriter_level > 3   [c1 = underwriter_level < 1, c2 = underwriter_level > 3]
+#   D3: not reason or len(reason.strip()) < 10   [c1 = not reason, c2 = len(reason.strip()) < 10]
+#   D4: override_decision == system_decision   [c1 = override_decision == system_decision]
+#   D5: system_decision == "DECLINE" and override_decision == "APPROVE" and underwriter_level < 3   [c1 = system_decision == "DECLINE", c2 = override_decision == "APPROVE", c3 = underwriter_level < 3]
+#   D6: underwriter_level < 2   [c1 = underwriter_level < 2]
+@truth_table(apply_manual_override, "D1", [
+    ("TT", ('SOON', 'LATER', 0, ''), ValueError),
+    ("TF", ('?', 'REFER', 2, 'Customer provided extra documents'), ValueError),
+    ("FT", ('REFER', 'OTHER', 1, ''), ValueError),
+    ("FF", ('REFER', 'REFER', 0, ''), ValueError),
+])
+@truth_table(apply_manual_override, "D2", [
+    ("TF", ('REFER', 'REFER', 0, ''), ValueError),
+    ("FT", ('REFER', 'REFER', 4, ''), ValueError),
+    ("FF", ('REFER', 'REFER', 2, ''), ValueError),
+], infeasible={
+    "TT": "the two conditions contradict: underwriter_level < 1 and underwriter_level > 3 cannot both be true",
+})
+@truth_table(apply_manual_override, "D3", [
+    ("TT", ('REFER', 'REFER', 2, ''), ValueError),
+    ("FT", ('REFER', 'APPROVE', 2, 'ok'), ValueError),
+    ("FF", ('REFER', 'APPROVE', 1, '0123456789'), PermissionError),
+    ("T?", ('REFER', 'APPROVE', 3, None), ValueError),
+], infeasible={
+    "TF": "c1 True means reason is empty (or None); an empty reason has length 0 so c2 is True, and for None c2 cannot be evaluated",
+})
+@truth_table(apply_manual_override, "D4", [
+    ("T", ('APPROVE', 'APPROVE', 1, 'Confirmed by phone call'), 'APPROVE'),
+    ("F", ('REFER', 'APPROVE', 1, '0123456789'), PermissionError),
+])
+@truth_table(apply_manual_override, "D5", [
+    ("TTT", ('DECLINE', 'APPROVE', 2, '0123456789'), PermissionError),
+    ("TTF", ('DECLINE', 'APPROVE', 3, '0123456789'), 'APPROVE'),
+    ("TFT", ('DECLINE', 'REFER', 1, 'Customer provided extra documents'), PermissionError),
+    ("TFF", ('DECLINE', 'REFER', 3, 'Checked payslips and bank statements'), 'REFER'),
+    ("FTT", ('REFER', 'APPROVE', 1, '0123456789'), PermissionError),
+    ("FTF", ('REFER', 'APPROVE', 3, 'Checked payslips and bank statements'), 'APPROVE'),
+    ("FFT", ('REFER', 'DECLINE', 1, 'Fraud markers on application'), PermissionError),
+    ("FFF", ('APPROVE', 'DECLINE', 3, 'Customer provided extra documents'), 'DECLINE'),
+])
+@truth_table(apply_manual_override, "D6", [
+    ("T", ('REFER', 'APPROVE', 1, '0123456789'), PermissionError),
+    ("F", ('REFER', 'APPROVE', 2, '0123456789'), 'APPROVE'),
+])
+class TestApplyManualOverrideConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

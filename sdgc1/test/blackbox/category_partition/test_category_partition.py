@@ -148,5 +148,27 @@ class TestCalculateMaxLoanAmountFrames(unittest.TestCase):
     pass
 
 
+# US-33 apply_manual_override - 15 frames from tsl/US-33_apply_manual_override.tsl
+@tsl_frames(apply_manual_override, os.path.join(TSL, "US-33_apply_manual_override.tsl"), [
+    (1, ('MAYBE', 'APPROVE', 2, 'Customer provided extra documents'), ValueError),
+    (2, ('APPROVE', 'APPROVE', 2, 'Customer provided extra documents'), 'APPROVE'),
+    (3, ('REFER', 'MAYBE', 2, 'Customer provided extra documents'), ValueError),
+    (4, ('REFER', 'DECLINE', 2, 'Customer provided extra documents'), 'DECLINE'),
+    (5, ('REFER', 'APPROVE', 4, 'Customer provided extra documents'), ValueError),
+    (6, ('REFER', 'APPROVE', 1, 'Customer provided extra documents'), PermissionError),
+    (7, ('REFER', 'APPROVE', 2, 'too short'), ValueError),
+    (8, ('REFER', 'APPROVE', 2, 'Customer provided extra documents'), 'APPROVE'),
+    (9, ('REFER', 'APPROVE', 3, 'Customer provided extra documents'), 'APPROVE'),
+    (10, ('REFER', 'REFER', 2, 'Customer provided extra documents'), 'REFER'),
+    (11, ('REFER', 'REFER', 3, 'Customer provided extra documents'), 'REFER'),
+    (12, ('DECLINE', 'APPROVE', 2, 'Customer provided extra documents'), PermissionError),
+    (13, ('DECLINE', 'APPROVE', 3, 'Customer provided extra documents'), 'APPROVE'),
+    (14, ('DECLINE', 'REFER', 2, 'Customer provided extra documents'), 'REFER'),
+    (15, ('DECLINE', 'REFER', 3, 'Customer provided extra documents'), 'REFER'),
+])
+class TestApplyManualOverrideFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

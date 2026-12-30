@@ -1,0 +1,22 @@
+# US-33 apply_manual_override(system_decision, override_decision, underwriter_level, reason)
+# As a senior underwriter, I want to override automated decisions with a recorded reason, so that edge cases get human judgement under control.
+
+Parameters:
+    System decision:
+        invalid.                    [error]
+        REFER.
+        DECLINE.
+        APPROVE.                    [single]
+    Override decision:
+        invalid.                    [error]
+        APPROVE.
+        REFER.
+        DECLINE.                    [single]
+    Underwriter level:
+        outside 1 to 3.             [error]
+        2.
+        3.
+        1.                          [single]
+    Reason:
+        too short.                  [error]
+        10 or more characters.

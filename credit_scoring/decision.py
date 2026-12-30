@@ -152,7 +152,19 @@ class LendingDecisionEngine:
         Raises ValueError for invalid decisions, level or reason, and
         PermissionError when the underwriter's level is too low.
         """
-        raise NotImplementedError("US-33 not implemented yet")
+        if system_decision not in DECISIONS or override_decision not in DECISIONS:
+            raise ValueError("Unknown decision")
+        if underwriter_level < 1 or underwriter_level > 3:
+            raise ValueError("Underwriter level must be 1, 2 or 3")
+        if not reason or len(reason.strip()) < 10:
+            raise ValueError("A reason of at least 10 characters is required")
+        if override_decision == system_decision:
+            return system_decision
+        if system_decision == "DECLINE" and override_decision == "APPROVE" and underwriter_level < 3:
+            raise PermissionError("Only a level 3 underwriter can approve a declined application")
+        if underwriter_level < 2:
+            raise PermissionError("Overrides need a level 2 underwriter or above")
+        return override_decision
 
 
     @staticmethod

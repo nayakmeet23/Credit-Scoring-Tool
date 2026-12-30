@@ -180,5 +180,50 @@ class TestMaxLoanAmount(unittest.TestCase):
     pass
 
 
+# US-33 apply_manual_override(s, o, l, r)
+OVR_HELPERS = {"DECISIONS": DECISIONS}
+REASON = "Customer provided extra documents"
+O_START = [("s not in DECISIONS", False), ("o not in DECISIONS", False), ("l < 1", False),
+           ("l > 3", False), ("not r", False), ("len(r.strip()) < 10", False)]
+DIFF = O_START + [("o == s", False)]
+
+
+def _ovr(s, o, l, r=REASON):
+    return {"s": s, "o": o, "l": l, "r": r}
+
+
+OVERRIDE_PATHS = [
+    P("P1", O_START[:0] + [("s not in DECISIONS", True)], _ovr("X", "APPROVE", 2), ValueError),
+    P("P2", O_START[:1] + [("o not in DECISIONS", True)], _ovr("REFER", "X", 2), ValueError),
+    P("P3", O_START[:2] + [("l < 1", True)], _ovr("REFER", "APPROVE", 0), ValueError),
+    P("P4", O_START[:3] + [("l > 3", True)], _ovr("REFER", "APPROVE", 4), ValueError),
+    P("P5", O_START[:4] + [("not r", True)], _ovr("REFER", "APPROVE", 2, ""), ValueError),
+    P("P6", O_START[:5] + [("len(r.strip()) < 10", True)], _ovr("REFER", "APPROVE", 2, "short"),
+      ValueError),
+    P("P7", O_START + [("o == s", True)], _ovr("REFER", "REFER", 1), "REFER",
+      symbolic_output="s"),
+    P("P8", DIFF + [("s == 'DECLINE'", True), ("o == 'APPROVE'", True), ("l < 3", True)],
+      _ovr("DECLINE", "APPROVE", 2), PermissionError),
+    P("P9", DIFF + [("s == 'DECLINE'", True), ("o == 'APPROVE'", True), ("l < 3", False),
+                    ("l < 2", False)], _ovr("DECLINE", "APPROVE", 3), "APPROVE",
+      symbolic_output="o"),
+    X("X1", DIFF + [("s == 'DECLINE'", True), ("o == 'APPROVE'", True), ("l < 3", False),
+                    ("l < 2", True)], "l >= 3 contradicts l < 2"),
+    P("P10", DIFF + [("s == 'DECLINE'", True), ("o == 'APPROVE'", False), ("l < 2", True)],
+      _ovr("DECLINE", "REFER", 1), PermissionError),
+    P("P11", DIFF + [("s == 'DECLINE'", True), ("o == 'APPROVE'", False), ("l < 2", False)],
+      _ovr("DECLINE", "REFER", 2), "REFER", symbolic_output="o"),
+    P("P12", DIFF + [("s == 'DECLINE'", False), ("l < 2", True)], _ovr("APPROVE", "DECLINE", 1),
+      PermissionError),
+    P("P13", DIFF + [("s == 'DECLINE'", False), ("l < 2", False)], _ovr("APPROVE", "DECLINE", 3),
+      "DECLINE", symbolic_output="o"),
+]
+
+
+@symbolic_cases(apply_manual_override, OVERRIDE_PATHS, ["s", "o", "l", "r"], OVR_HELPERS)
+class TestManualOverride(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
