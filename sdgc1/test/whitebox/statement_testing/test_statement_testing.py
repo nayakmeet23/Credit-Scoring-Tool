@@ -72,5 +72,18 @@ class TestLendingDecision(unittest.TestCase):
     pass
 
 
+# US-32: S1 raise amounts | S2 0 (very poor) | S3 raise band | S4 0 (small) | S5 cap | S6 round
+@cases(calculate_max_loan_amount, [
+    ("s1_raise", ("GOOD", -5, 0), ValueError),
+    ("s2_very_poor", ("VERY_POOR", 10, 0), 0),
+    ("s3_band", ("Z", 10, 0), ValueError),
+    ("s4_small", ("POOR", 10, 0), 0),
+    ("s5_cap", ("EXCELLENT", 1000000, 0), 50000),
+    ("s6_rounded", ("FAIR", 10050, 0), 3000),
+])
+class TestMaxLoanAmount(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,20 @@
+# US-32 calculate_max_loan_amount(risk_band, annual_income, existing_unsecured_debt)
+# As a loan officer, I want the maximum loan amount calculated, so that I can offer a smaller loan when the request is too high.
+
+Parameters:
+    Risk band:
+        unknown.                    [error]
+        EXCELLENT.
+        POOR.
+        GOOD.                       [single]
+        FAIR.                       [single]
+        VERY_POOR.                  [single]
+    Annual income:
+        negative.                   [error]
+        low.
+        typical.
+        high.
+    Existing unsecured debt:
+        negative.                   [error]
+        none.
+        some.

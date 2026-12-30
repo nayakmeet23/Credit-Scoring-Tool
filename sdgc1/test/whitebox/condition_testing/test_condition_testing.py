@@ -166,5 +166,37 @@ class TestMakeLendingDecisionConditions(unittest.TestCase):
     pass
 
 
+# US-32 calculate_max_loan_amount - 5 decision(s)
+#   D1: annual_income < 0 or existing_unsecured_debt < 0   [c1 = annual_income < 0, c2 = existing_unsecured_debt < 0]
+#   D2: risk_band == "VERY_POOR"   [c1 = risk_band == "VERY_POOR"]
+#   D3: risk_band not in LOAN_MULTIPLIERS   [c1 = risk_band not in LOAN_MULTIPLIERS]
+#   D4: limit < MIN_LOAN   [c1 = limit < MIN_LOAN]
+#   D5: limit > MAX_LOAN   [c1 = limit > MAX_LOAN]
+@truth_table(calculate_max_loan_amount, "D1", [
+    ("TT", ('VERY_POOR', -1, -1), ValueError),
+    ("TF", ('GOOD', -1, 0), ValueError),
+    ("FT", ('GOOD', 0, -1), ValueError),
+    ("FF", ('Z', 10, 0), ValueError),
+])
+@truth_table(calculate_max_loan_amount, "D2", [
+    ("T", ('VERY_POOR', 0, 0), 0),
+    ("F", ('Z', 10, 0), ValueError),
+])
+@truth_table(calculate_max_loan_amount, "D3", [
+    ("T", ('Z', 10, 0), ValueError),
+    ("F", ('GOOD', 0, 0), 0),
+])
+@truth_table(calculate_max_loan_amount, "D4", [
+    ("T", ('GOOD', 0, 0), 0),
+    ("F", ('FAIR', 3334, 0), 1000),
+])
+@truth_table(calculate_max_loan_amount, "D5", [
+    ("T", ('GOOD', 200000, 0), 50000),
+    ("F", ('FAIR', 3334, 0), 1000),
+])
+class TestCalculateMaxLoanAmountConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

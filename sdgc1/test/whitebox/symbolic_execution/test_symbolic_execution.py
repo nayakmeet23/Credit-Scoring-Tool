@@ -159,5 +159,26 @@ class TestLendingDecision(unittest.TestCase):
     pass
 
 
+# US-32 calculate_max_loan_amount(b, i, d)
+LOAN_HELPERS = {"M": LOAN_MULTIPLIERS}
+L_START = [("i < 0", False), ("d < 0", False), ("b == 'VERY_POOR'", False), ("b not in M", False)]
+LOAN_PATHS = [
+    P("P1", [("i < 0", True)], {"b": "GOOD", "i": -1, "d": 0}, ValueError),
+    P("P2", [("i < 0", False), ("d < 0", True)], {"b": "GOOD", "i": 0, "d": -1}, ValueError),
+    P("P3", L_START[:2] + [("b == 'VERY_POOR'", True)], {"b": "VERY_POOR", "i": 30000, "d": 0}, 0),
+    P("P4", L_START[:3] + [("b not in M", True)], {"b": "TOP", "i": 30000, "d": 0}, ValueError),
+    P("P5", L_START + [("i * M[b] - d < 1000", True)], {"b": "POOR", "i": 6000, "d": 0}, 0),
+    P("P6", L_START + [("i * M[b] - d < 1000", False), ("i * M[b] - d > 50000", True)],
+      {"b": "GOOD", "i": 150000, "d": 0}, 50000),
+    P("P7", L_START + [("i * M[b] - d < 1000", False), ("i * M[b] - d > 50000", False)],
+      {"b": "GOOD", "i": 30000, "d": 2550}, 10900, symbolic_output="floor((i*M[b] - d)/100)*100"),
+]
+
+
+@symbolic_cases(calculate_max_loan_amount, LOAN_PATHS, ["b", "i", "d"], LOAN_HELPERS)
+class TestMaxLoanAmount(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
