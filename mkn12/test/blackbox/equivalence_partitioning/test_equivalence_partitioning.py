@@ -97,5 +97,22 @@ class TestGenerateApplicantId(unittest.TestCase):
     pass
 
 
+# US-05 score_residential_stability(status, years_at_address)
+# status: EC1 HOMEOWNER | EC2 MORTGAGE | EC3 RENTING | EC4 WITH_PARENTS
+#         EC5 lower-case valid | EC6 unknown (I)
+# years:  EC7 >= 5 | EC8 2-5 | EC9 1-2 | EC10 0-1 | EC11 negative (I)
+@cases(score_residential_stability, [
+    ("ec1_ec7_homeowner_long", ("HOMEOWNER", 6), 100),
+    ("ec2_ec9_mortgage_medium_short", ("MORTGAGE", 1.5), 50),
+    ("ec3_ec8_renting_medium", ("RENTING", 3), 50),
+    ("ec4_ec10_with_parents_new", ("WITH_PARENTS", 0), 10),
+    ("ec5_lower_case_status", ("renting", 1), 30),
+    ("ec6_unknown_status", ("CARAVAN", 2), ValueError),
+    ("ec11_negative_years", ("RENTING", -1), ValueError),
+])
+class TestScoreResidentialStability(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

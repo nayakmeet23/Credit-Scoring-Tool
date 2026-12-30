@@ -1,0 +1,16 @@
+# US-05 score_residential_stability(status, years_at_address)
+# As a credit analyst, I want residential stability scored, so that settled applicants are recognised in the score.
+
+Parameters:
+    Residential status:
+        unknown.                    [error]
+        HOMEOWNER.
+        RENTING.
+        MORTGAGE.                   [single]
+        WITH_PARENTS.               [single]
+    Years at address:
+        negative.                   [error]
+        under 1.
+        1 to under 2.
+        2 to under 5.
+        5 or more.

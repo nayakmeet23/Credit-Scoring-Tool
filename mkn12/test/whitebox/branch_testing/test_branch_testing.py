@@ -71,5 +71,18 @@ class TestGenerateApplicantId(unittest.TestCase):
     pass
 
 
+# US-05: D1 years < 0 | D2 unknown status | D3 >= 5 | D4 >= 2 | D5 < 1
+@cases(score_residential_stability, [
+    ("d1T", ("MORTGAGE", -2), ValueError),
+    ("d1F_d2T", ("CASTLE", 2), ValueError),
+    ("d2F_d3T", ("MORTGAGE", 7), 90),
+    ("d3F_d4T", ("MORTGAGE", 4), 70),
+    ("d4F_d5T", ("MORTGAGE", 0.5), 40),
+    ("d4F_d5F", ("MORTGAGE", 1.5), 50),
+])
+class TestScoreResidentialStability(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

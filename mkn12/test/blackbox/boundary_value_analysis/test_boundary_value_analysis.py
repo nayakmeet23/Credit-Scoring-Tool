@@ -89,5 +89,21 @@ class TestGenerateApplicantId(unittest.TestCase):
     pass
 
 
+# US-05 boundaries: years 0, 1, 2 and 5
+@cases(score_residential_stability, [
+    ("years_minus_1", ("RENTING", -1), ValueError),
+    ("years_0", ("RENTING", 0), 20),
+    ("years_0_99", ("RENTING", 0.99), 20),
+    ("years_1", ("RENTING", 1), 30),
+    ("years_1_99", ("RENTING", 1.99), 30),
+    ("years_2", ("RENTING", 2), 50),
+    ("years_4_99", ("RENTING", 4.99), 50),
+    ("years_5", ("RENTING", 5), 70),
+    ("years_6", ("RENTING", 6), 70),
+])
+class TestScoreResidentialStability(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
