@@ -105,5 +105,20 @@ class TestScoreCreditHistoryLengthFrames(unittest.TestCase):
     pass
 
 
+# US-14 calculate_enquiry_penalty - 8 frames from tsl/US-14_calculate_enquiry_penalty.tsl
+@tsl_frames(calculate_enquiry_penalty, os.path.join(TSL, "US-14_calculate_enquiry_penalty.tsl"), [
+    (1, (-1, 1), ValueError),
+    (2, (3, -1), ValueError),
+    (3, (0, 1), 0),
+    (4, (0, 4), 0),
+    (5, (3, 1), 30),
+    (6, (3, 4), 15),
+    (7, (8, 1), 50),
+    (8, (8, 4), 25),
+])
+class TestCalculateEnquiryPenaltyFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

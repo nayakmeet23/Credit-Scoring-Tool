@@ -71,5 +71,16 @@ class TestScoreCreditHistoryLength(unittest.TestCase):
     pass
 
 
+# US-14: D1 negative | D2 no searches | D3 <= 5 | D4 months >= 3
+@cases(calculate_enquiry_penalty, [
+    ("d1T", (-3, 0), ValueError),
+    ("d1F_d2T", (0, 2), 0),
+    ("d3T_d4F", (4, 2), 40),
+    ("d3F_d4T", (6, 3), 25),
+])
+class TestEnquiryPenalty(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

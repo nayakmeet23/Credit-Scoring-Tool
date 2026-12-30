@@ -94,5 +94,21 @@ class TestScoreCreditHistoryLength(unittest.TestCase):
         self.assertEqual(explore(self, score_credit_history_length, steps), 12)
 
 
+class TestEnquiryPenalty(unittest.TestCase):
+    """US-14: 7 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((2, 5), 10, "valid & h > 0 & h <= 5 & t >= 3", "negate t >= 3"),
+            Step((2, 1), 20, "... & h <= 5 & t < 3", "negate h <= 5"),
+            Step((7, 1), 50, "... & h > 5 & t < 3", "negate t < 3"),
+            Step((7, 4), 25, "... & h > 5 & t >= 3", "negate h > 0"),
+            Step((0, 4), 0, "valid & h == 0", "negate t >= 0"),
+            Step((0, -4), ValueError, "h >= 0 & t < 0", "negate h >= 0"),
+            Step((-1, -4), ValueError, "h < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, calculate_enquiry_penalty, steps), 7)
+
+
 if __name__ == "__main__":
     unittest.main()

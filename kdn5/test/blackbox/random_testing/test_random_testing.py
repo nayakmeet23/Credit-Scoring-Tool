@@ -101,5 +101,22 @@ class TestScoreCreditHistoryLength(unittest.TestCase):
                                  score_credit_history_length(oldest + 12, average))
 
 
+class TestEnquiryPenalty(unittest.TestCase):
+    """US-14: oracle = 0 <= penalty <= 50 and an older search never costs more."""
+
+    def test_random_searches(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            searches, months = rng.randint(-2, 15), rng.randint(-2, 12)
+            if searches < 0 or months < 0:
+                with self.assertRaises(ValueError):
+                    calculate_enquiry_penalty(searches, months)
+                continue
+            penalty = calculate_enquiry_penalty(searches, months)
+            self.assertTrue(0 <= penalty <= 50)
+            self.assertEqual(penalty == 0, searches == 0)
+            self.assertLessEqual(calculate_enquiry_penalty(searches, months + 3), penalty)
+
+
 if __name__ == "__main__":
     unittest.main()
