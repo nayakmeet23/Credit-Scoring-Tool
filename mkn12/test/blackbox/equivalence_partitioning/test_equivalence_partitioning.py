@@ -114,5 +114,22 @@ class TestScoreResidentialStability(unittest.TestCase):
     pass
 
 
+# US-06 register_applicant(registry, applicant)
+# EC1 valid new applicant | EC2 missing field | EC3 invalid e-mail
+# EC4 duplicate e-mail | EC5 underage | EC6 too old at maturity
+@cases(register_applicant, [
+    ("ec1_valid_first_applicant", lambda: ({}, new_applicant()), "NAYME-0001"),
+    ("ec1_valid_second_applicant",
+     lambda: (registry_with_one(), new_applicant(email="other@example.com")), "NAYME-0002"),
+    ("ec2_missing_field", lambda: ({}, {"first_name": "Meet"}), ValueError),
+    ("ec3_invalid_email", lambda: ({}, new_applicant(email="not-an-email")), ValueError),
+    ("ec4_duplicate_email", lambda: (registry_with_one(), new_applicant()), ValueError),
+    ("ec5_underage", lambda: ({}, new_applicant(age=16)), ValueError),
+    ("ec6_too_old_at_maturity", lambda: ({}, new_applicant(age=72, loan_term_years=5)), ValueError),
+])
+class TestRegisterApplicant(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -139,5 +139,31 @@ class TestScoreResidentialStability(unittest.TestCase):
                              RESIDENTIAL_BASE_POINTS[status.upper()] + adjustment)
 
 
+class TestRegisterApplicant(unittest.TestCase):
+    """US-06: oracle = registry invariants after each random registration."""
+
+    def test_random_registrations(self):
+        rng = random.Random(SEED)
+        registry = {}
+        for number in range(RUNS):
+            applicant = new_applicant(
+                first_name=random_text(rng, string.ascii_letters, 1, 6),
+                last_name=random_text(rng, string.ascii_letters, 1, 8),
+                email=rng.choice(["user{}@example.com", "bad{}", "user{}@example.com"]).format(
+                    rng.randint(0, 60)),
+                age=rng.randint(10, 90),
+                loan_term_years=rng.randint(1, 25))
+            size_before = len(registry)
+            try:
+                applicant_id = register_applicant(registry, applicant)
+            except ValueError:
+                self.assertEqual(len(registry), size_before)
+                continue
+            self.assertEqual(len(registry), size_before + 1)
+            self.assertEqual(registry[applicant_id]["email"], applicant["email"])
+            emails = [r["email"].lower() for r in registry.values()]
+            self.assertEqual(len(emails), len(set(emails)), "duplicate e-mails stored")
+
+
 if __name__ == "__main__":
     unittest.main()

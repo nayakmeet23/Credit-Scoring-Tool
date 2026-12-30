@@ -1,0 +1,52 @@
+
+Test Case 1  		<error>
+   Registry :  same e-mail registered
+
+
+Test Case 2  		<error>
+   Fields :  a field missing
+
+
+Test Case 3  		<error>
+   E-mail :  invalid
+
+
+Test Case 4  		<error>
+   Age eligibility :  underage
+
+
+Test Case 5  		<error>
+   Age eligibility :  too old at maturity
+
+
+Test Case 6  		(Key = 1.2.2.3.1.)
+   Registry        :  empty
+   Fields          :  complete
+   E-mail          :  valid
+   Age eligibility :  eligible
+   Postcode        :  lower case with space
+
+
+Test Case 7  		(Key = 1.2.2.3.2.)
+   Registry        :  empty
+   Fields          :  complete
+   E-mail          :  valid
+   Age eligibility :  eligible
+   Postcode        :  already standard
+
+
+Test Case 8  		(Key = 2.2.2.3.1.)
+   Registry        :  other applicants
+   Fields          :  complete
+   E-mail          :  valid
+   Age eligibility :  eligible
+   Postcode        :  lower case with space
+
+
+Test Case 9  		(Key = 2.2.2.3.2.)
+   Registry        :  other applicants
+   Fields          :  complete
+   E-mail          :  valid
+   Age eligibility :  eligible
+   Postcode        :  already standard
+

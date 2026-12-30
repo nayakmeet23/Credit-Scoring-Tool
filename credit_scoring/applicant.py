@@ -162,7 +162,23 @@ class ApplicantManager:
 
         Returns the new applicant id. Raises ValueError when any check fails.
         """
-        raise NotImplementedError("US-06 not implemented yet")
+        missing = [field for field in REQUIRED_FIELDS if field not in applicant]
+        if missing:
+            raise ValueError("Missing fields: " + ", ".join(missing))
+        if not ApplicantManager.validate_email(applicant["email"]):
+            raise ValueError("Invalid e-mail address")
+        for existing in registry.values():
+            if existing["email"].lower() == applicant["email"].lower():
+                raise ValueError("An applicant with this e-mail already exists")
+        if ApplicantManager.validate_applicant_age(applicant["age"], applicant["loan_term_years"]) != "VALID":
+            raise ValueError("Applicant is not eligible because of age")
+        record = dict(applicant)
+        record["postcode"] = ApplicantManager.normalise_uk_postcode(applicant["postcode"])
+        record["applicant_id"] = ApplicantManager.generate_applicant_id(
+            applicant["first_name"], applicant["last_name"], len(registry) + 1
+        )
+        registry[record["applicant_id"]] = record
+        return record["applicant_id"]
 
 
     @staticmethod
