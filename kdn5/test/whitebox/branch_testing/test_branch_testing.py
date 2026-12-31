@@ -94,5 +94,19 @@ class TestAssessDefaultRecord(unittest.TestCase):
     pass
 
 
+# US-16: D1 years < 0 | D2 discharged without bankruptcy | D3 not bankrupt
+#        D4 not discharged | D5 years < 6
+@cases(check_bankruptcy_status, [
+    ("d1T", (True, True, -3), ValueError),
+    ("d1F_d2T", (False, True, 1), ValueError),
+    ("d2F_d3T", (False, False, 1), "CLEAR"),
+    ("d3F_d4T", (True, False, 1), "BLOCK"),
+    ("d4F_d5T", (True, True, 1), "HIGH_RISK"),
+    ("d4F_d5F", (True, True, 9), "CLEAR"),
+])
+class TestCheckBankruptcyStatus(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

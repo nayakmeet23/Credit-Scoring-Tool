@@ -142,5 +142,19 @@ class TestAssessDefaultRecordFrames(unittest.TestCase):
     pass
 
 
+# US-16 check_bankruptcy_status - 7 frames from tsl/US-16_check_bankruptcy_status.tsl
+@tsl_frames(check_bankruptcy_status, os.path.join(TSL, "US-16_check_bankruptcy_status.tsl"), [
+    (1, (True, True, -1), ValueError),
+    (2, (True, True, 2), 'HIGH_RISK'),
+    (3, (True, True, 8), 'CLEAR'),
+    (4, (True, False, 0), 'BLOCK'),
+    (5, (False, True, 2), ValueError),
+    (6, (False, True, 8), ValueError),
+    (7, (False, False, 0), 'CLEAR'),
+])
+class TestCheckBankruptcyStatusFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

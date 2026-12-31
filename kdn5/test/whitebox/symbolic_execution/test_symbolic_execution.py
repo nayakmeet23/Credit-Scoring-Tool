@@ -192,5 +192,30 @@ class TestAssessDefaultRecord(unittest.TestCase):
     pass
 
 
+# US-16 symbols: b = is bankrupt, s = is discharged, y = years since discharge
+Y_OK = [("y < 0", False)]
+DISCHARGED_BANKRUPT = Y_OK + [("s", True), ("not b", False)]
+NOT_DISCHARGED = Y_OK + [("s", False)]
+BANKRUPTCY_PATHS = [
+    P("P1", [("y < 0", True)], {"b": True, "s": True, "y": -1}, ValueError),
+    P("P2", Y_OK + [("s", True), ("not b", True)], {"b": False, "s": True, "y": 0}, ValueError),
+    X("X1", DISCHARGED_BANKRUPT + [("not b", True)], "'not b' was already False"),
+    X("X2", DISCHARGED_BANKRUPT + [("not b", False), ("not s", True)], "s is True"),
+    P("P3", DISCHARGED_BANKRUPT + [("not b", False), ("not s", False), ("y < 6", True)],
+      {"b": True, "s": True, "y": 2}, "HIGH_RISK"),
+    P("P4", DISCHARGED_BANKRUPT + [("not b", False), ("not s", False), ("y < 6", False)],
+      {"b": True, "s": True, "y": 7}, "CLEAR"),
+    P("P5", NOT_DISCHARGED + [("not b", True)], {"b": False, "s": False, "y": 0}, "CLEAR"),
+    P("P6", NOT_DISCHARGED + [("not b", False), ("not s", True)], {"b": True, "s": False, "y": 0},
+      "BLOCK"),
+    X("X3", NOT_DISCHARGED + [("not b", False), ("not s", False)], "s is False"),
+]
+
+
+@symbolic_cases(check_bankruptcy_status, BANKRUPTCY_PATHS, ["b", "s", "y"])
+class TestCheckBankruptcyStatus(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
