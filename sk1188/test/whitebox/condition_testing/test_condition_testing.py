@@ -251,5 +251,30 @@ class TestCalculateMaxAffordablePaymentConditions(unittest.TestCase):
     pass
 
 
+# US-26 calculate_monthly_repayment - 3 decision(s)
+#   D1: principal <= 0 or term_months <= 0   [c1 = principal <= 0, c2 = term_months <= 0]
+#   D2: annual_rate_percent < 0 or annual_rate_percent > 100   [c1 = annual_rate_percent < 0, c2 = annual_rate_percent > 100]
+#   D3: annual_rate_percent == 0   [c1 = annual_rate_percent == 0]
+@truth_table(calculate_monthly_repayment, "D1", [
+    ("TT", (0, -2, 0), ValueError),
+    ("TF", (0, 1, 1), ValueError),
+    ("FT", (1000, 5, 0), ValueError),
+    ("FF", (1, 10, 1), 1.01),
+])
+@truth_table(calculate_monthly_repayment, "D2", [
+    ("TF", (100, -1, 1), ValueError),
+    ("FT", (5000, 250, 60), ValueError),
+    ("FF", (1, 10, 1), 1.01),
+], infeasible={
+    "TT": "the two conditions contradict: annual_rate_percent < 0 and annual_rate_percent > 100 cannot both be true",
+})
+@truth_table(calculate_monthly_repayment, "D3", [
+    ("T", (900, 0, 9), 100.0),
+    ("F", (1, 10, 1), 1.01),
+])
+class TestCalculateMonthlyRepaymentConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

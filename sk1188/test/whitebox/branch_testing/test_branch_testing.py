@@ -107,5 +107,16 @@ class TestMaxAffordablePayment(unittest.TestCase):
     pass
 
 
+# US-26: D1 principal/term | D2 rate range | D3 zero rate
+@cases(calculate_monthly_repayment, [
+    ("d1T", (1000, 5, -1), ValueError),
+    ("d1F_d2T", (1000, 150, 12), ValueError),
+    ("d2F_d3T", (1000, 0, 10), 100.0),
+    ("d2F_d3F", (10000, 5.9, 48), 234.39),
+])
+class TestMonthlyRepayment(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

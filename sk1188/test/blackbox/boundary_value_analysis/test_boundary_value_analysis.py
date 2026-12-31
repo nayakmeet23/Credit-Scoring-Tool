@@ -135,5 +135,21 @@ class TestMaxAffordablePayment(unittest.TestCase):
     pass
 
 
+# US-26 boundaries: principal 0/1, term 0/1, rate 0/0.1/100/100.1
+@cases(calculate_monthly_repayment, [
+    ("principal_0", (0, 10, 12), ValueError),
+    ("principal_1_term_1", (1, 10, 1), 1.01),
+    ("term_0", (1000, 10, 0), ValueError),
+    ("rate_minus_0_1", (1000, -0.1, 12), ValueError),
+    ("rate_0", (1200, 0, 12), 100.0),
+    ("rate_0_1", (1000, 0.1, 12), 83.38),
+    ("rate_99_9", (1000, 99.9, 12), 134.94),
+    ("rate_100", (1000, 100, 12), 135.0),
+    ("rate_100_1", (1000, 100.1, 12), ValueError),
+])
+class TestMonthlyRepayment(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

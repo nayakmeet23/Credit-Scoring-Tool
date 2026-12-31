@@ -219,7 +219,15 @@ class AffordabilityCalculator:
         Raises ValueError for a non-positive principal or term, or a rate outside
         0-100%.
         """
-        raise NotImplementedError("US-26 not implemented yet")
+        if principal <= 0 or term_months <= 0:
+            raise ValueError("Principal and term must be positive")
+        if annual_rate_percent < 0 or annual_rate_percent > 100:
+            raise ValueError("Rate must be between 0 and 100 percent")
+        if annual_rate_percent == 0:
+            return round(principal / term_months, 2)
+        monthly_rate = annual_rate_percent / 100.0 / 12
+        payment = principal * monthly_rate / (1 - (1 + monthly_rate) ** -term_months)
+        return round(payment, 2)
 
 
     @staticmethod
