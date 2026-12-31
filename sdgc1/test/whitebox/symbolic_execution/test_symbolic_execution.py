@@ -250,5 +250,36 @@ class TestDeclineReasons(unittest.TestCase):
     pass
 
 
+# US-35 format_credit_report(n, x, b, d, r)
+REP_HELPERS = {"DECISIONS": DECISIONS}
+HEADER = "CREDIT ASSESSMENT REPORT\nApplicant: Tom Li\nScore: 741 / 999 (GOOD)\n"
+
+
+def _rep(d, r=None, n="Tom Li"):
+    return {"n": n, "x": 741, "b": "GOOD", "d": d, "r": r}
+
+
+REPORT_PATHS = [
+    P("P1", [("not n", True)], _rep("APPROVE", 9.9, ""), ValueError),
+    P("P2", [("not n", False), ("d not in DECISIONS", True)], _rep("HOLD"), ValueError),
+    P("P3", [("not n", False), ("d not in DECISIONS", False), ("d == 'APPROVE'", True),
+             ("r is None", True)], _rep("APPROVE"), ValueError),
+    P("P4", [("not n", False), ("d not in DECISIONS", False), ("d == 'APPROVE'", True),
+             ("r is None", False)], _rep("APPROVE", 10.9),
+      HEADER + "Decision: APPROVED at 10.9% APR", symbolic_output="header + APPROVED at r"),
+    P("P5", [("not n", False), ("d not in DECISIONS", False), ("d == 'APPROVE'", False),
+             ("d == 'REFER'", True)], _rep("REFER"),
+      HEADER + "Decision: REFERRED for manual underwriting", symbolic_output="header + REFERRED"),
+    P("P6", [("not n", False), ("d not in DECISIONS", False), ("d == 'APPROVE'", False),
+             ("d == 'REFER'", False)], _rep("DECLINE"), HEADER + "Decision: DECLINED",
+      symbolic_output="header + DECLINED"),
+]
+
+
+@symbolic_cases(format_credit_report, REPORT_PATHS, ["n", "x", "b", "d", "r"], REP_HELPERS)
+class TestCreditReport(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

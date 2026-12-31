@@ -187,5 +187,35 @@ class TestGenerateDeclineReasonsFrames(unittest.TestCase):
     pass
 
 
+# US-35 format_credit_report - 8 frames from tsl/US-35_format_credit_report.tsl
+@tsl_frames(format_credit_report, os.path.join(TSL, "US-35_format_credit_report.tsl"), [
+    (1, ('', 640, 'FAIR', 'REFER', 8.9), ValueError),
+    (2, ('Meet Nayak', 640, 'FAIR', 'MAYBE', 8.9), ValueError),
+    (3, ('Meet Nayak', 760, 'GOOD', 'APPROVE', 8.9), ('CREDIT ASSESSMENT REPORT\n'
+      'Applicant: Meet Nayak\n'
+      'Score: 760 / 999 (GOOD)\n'
+      'Decision: APPROVED at 8.9% APR')),
+    (4, ('Meet Nayak', 760, 'GOOD', 'APPROVE', None), ValueError),
+    (5, ('Meet Nayak', 640, 'FAIR', 'REFER', 8.9), ('CREDIT ASSESSMENT REPORT\n'
+      'Applicant: Meet Nayak\n'
+      'Score: 640 / 999 (FAIR)\n'
+      'Decision: REFERRED for manual underwriting')),
+    (6, ('Meet Nayak', 640, 'FAIR', 'REFER', None), ('CREDIT ASSESSMENT REPORT\n'
+      'Applicant: Meet Nayak\n'
+      'Score: 640 / 999 (FAIR)\n'
+      'Decision: REFERRED for manual underwriting')),
+    (7, ('Meet Nayak', 300, 'VERY_POOR', 'DECLINE', 8.9), ('CREDIT ASSESSMENT REPORT\n'
+      'Applicant: Meet Nayak\n'
+      'Score: 300 / 999 (VERY_POOR)\n'
+      'Decision: DECLINED')),
+    (8, ('Meet Nayak', 300, 'VERY_POOR', 'DECLINE', None), ('CREDIT ASSESSMENT REPORT\n'
+      'Applicant: Meet Nayak\n'
+      'Score: 300 / 999 (VERY_POOR)\n'
+      'Decision: DECLINED')),
+])
+class TestFormatCreditReportFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

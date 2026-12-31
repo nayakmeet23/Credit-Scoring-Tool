@@ -1,0 +1,15 @@
+# US-35 format_credit_report(applicant_name, score, risk_band, decision, interest_rate)
+# As a loan officer, I want a plain-text credit report, so that I can share the outcome with the applicant.
+
+Parameters:
+    Applicant name:
+        empty.                      [error]
+        given.
+    Decision:
+        unknown.                    [error]
+        APPROVE.
+        REFER.
+        DECLINE.
+    Interest rate:
+        given.
+        none.

@@ -135,5 +135,18 @@ class TestDeclineReasons(unittest.TestCase):
     pass
 
 
+# US-35 boundaries: name length 0/1, score 0 and 999, rate 0.0
+@cases(format_credit_report, [
+    ("name_length_0", ("", 0, "VERY_POOR", "DECLINE", None), ValueError),
+    ("name_length_1", ("A", 0, "VERY_POOR", "DECLINE", None),
+     "CREDIT ASSESSMENT REPORT\nApplicant: A\nScore: 0 / 999 (VERY_POOR)\nDecision: DECLINED"),
+    ("score_999_rate_0", ("B", 999, "EXCELLENT", "APPROVE", 0.0),
+     "CREDIT ASSESSMENT REPORT\nApplicant: B\nScore: 999 / 999 (EXCELLENT)\n"
+     "Decision: APPROVED at 0.0% APR"),
+])
+class TestCreditReport(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

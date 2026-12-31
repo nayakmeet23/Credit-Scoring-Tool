@@ -195,7 +195,24 @@ class LendingDecisionEngine:
         Raises ValueError for a missing name, an unknown decision or an approval
         without a rate.
         """
-        raise NotImplementedError("US-35 not implemented yet")
+        if not applicant_name:
+            raise ValueError("Applicant name is required")
+        if decision not in DECISIONS:
+            raise ValueError("Unknown decision: " + str(decision))
+        lines = [
+            "CREDIT ASSESSMENT REPORT",
+            "Applicant: " + applicant_name,
+            "Score: {} / 999 ({})".format(score, risk_band),
+        ]
+        if decision == "APPROVE":
+            if interest_rate is None:
+                raise ValueError("An approved application needs an interest rate")
+            lines.append("Decision: APPROVED at {:.1f}% APR".format(interest_rate))
+        elif decision == "REFER":
+            lines.append("Decision: REFERRED for manual underwriting")
+        else:
+            lines.append("Decision: DECLINED")
+        return "\n".join(lines)
 
 
     @staticmethod
