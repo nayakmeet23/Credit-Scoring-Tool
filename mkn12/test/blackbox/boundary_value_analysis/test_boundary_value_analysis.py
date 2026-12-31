@@ -151,5 +151,18 @@ class TestLoadApplicants(unittest.TestCase):
     pass
 
 
+# US-09 boundaries: years_at_address -1 / 0 / 1
+@cases(update_applicant_details, [
+    ("years_minus_1", lambda: (registry_with_one(), "NAYME-0001", "years_at_address", -1),
+     ValueError),
+    ("years_0", lambda: (registry_with_one(), "NAYME-0001", "years_at_address", 0),
+     stored_record(years_at_address=0)),
+    ("years_1", lambda: (registry_with_one(), "NAYME-0001", "years_at_address", 1),
+     stored_record(years_at_address=1)),
+])
+class TestUpdateApplicantDetails(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

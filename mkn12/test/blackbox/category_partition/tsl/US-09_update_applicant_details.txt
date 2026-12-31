@@ -1,0 +1,17 @@
+# US-09 update_applicant_details(registry, applicant_id, field, value)
+# As a loan officer, I want to update an applicant's contact and residence details, so that records stay accurate.
+
+Parameters:
+    Applicant:
+        unknown.                    [error]
+        known.
+    Field:
+        not editable.               [error]
+        email.
+        postcode.                   [property Postcode]
+        residential_status.
+        years_at_address.
+    Value:
+        invalid.                    [error]
+        valid in standard form.
+        valid needs normalising.    [if Postcode]

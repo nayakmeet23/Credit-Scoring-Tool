@@ -160,5 +160,31 @@ class TestLoadApplicants(unittest.TestCase):
     pass
 
 
+# US-09 update_applicant_details(registry, applicant_id, field, value)
+# EC1 valid e-mail | EC2 invalid e-mail | EC3 postcode | EC4 valid status
+# EC5 unknown status | EC6 valid years | EC7 negative years
+# EC8 unknown applicant | EC9 field that cannot be updated
+@cases(update_applicant_details, [
+    ("ec1_valid_email", lambda: (registry_with_one(), "NAYME-0001", "email", "new@example.com"),
+     stored_record(email="new@example.com")),
+    ("ec2_invalid_email", lambda: (registry_with_one(), "NAYME-0001", "email", "bad"), ValueError),
+    ("ec3_postcode_normalised", lambda: (registry_with_one(), "NAYME-0001", "postcode", "le1 7rh"),
+     stored_record(postcode="LE1 7RH")),
+    ("ec4_valid_status", lambda: (registry_with_one(), "NAYME-0001", "residential_status", "homeowner"),
+     stored_record(residential_status="HOMEOWNER")),
+    ("ec5_unknown_status", lambda: (registry_with_one(), "NAYME-0001", "residential_status", "boat"),
+     ValueError),
+    ("ec6_valid_years", lambda: (registry_with_one(), "NAYME-0001", "years_at_address", 4),
+     stored_record(years_at_address=4)),
+    ("ec7_negative_years", lambda: (registry_with_one(), "NAYME-0001", "years_at_address", -2),
+     ValueError),
+    ("ec8_unknown_applicant", lambda: (registry_with_one(), "XXXXX-9999", "email", "a@b.com"),
+     ValueError),
+    ("ec9_field_not_updatable", lambda: (registry_with_one(), "NAYME-0001", "age", 30), ValueError),
+])
+class TestUpdateApplicantDetails(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
