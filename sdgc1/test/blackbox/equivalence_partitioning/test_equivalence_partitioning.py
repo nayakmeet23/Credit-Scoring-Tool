@@ -164,5 +164,21 @@ class TestCreditReport(unittest.TestCase):
     pass
 
 
+# US-36 calculate_portfolio_statistics(results)
+# EC1 one result | EC2 several mixed results | EC3 empty list (I)
+@cases(calculate_portfolio_statistics, [
+    ("ec1_single", ([{"score": 700, "decision": "APPROVE"}],),
+     {"count": 1, "average_score": 700.0, "lowest_score": 700, "highest_score": 700,
+      "approval_rate": 1.0}),
+    ("ec2_mixed", ([{"score": 700, "decision": "REFER"}, {"score": 500, "decision": "DECLINE"},
+                    {"score": 900, "decision": "APPROVE"}],),
+     {"count": 3, "average_score": 700.0, "lowest_score": 500, "highest_score": 900,
+      "approval_rate": 0.333}),
+    ("ec3_empty", ([],), ValueError),
+])
+class TestPortfolioStatistics(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

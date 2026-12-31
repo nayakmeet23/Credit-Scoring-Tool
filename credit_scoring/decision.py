@@ -224,4 +224,26 @@ class LendingDecisionEngine:
 
         Raises ValueError for an empty list.
         """
-        raise NotImplementedError("US-36 not implemented yet")
+        if not results:
+            raise ValueError("At least one result is required")
+        total = 0
+        approved = 0
+        lowest = None
+        highest = None
+        for result in results:
+            score = result["score"]
+            total += score
+            if lowest is None or score < lowest:
+                lowest = score
+            if highest is None or score > highest:
+                highest = score
+            if result["decision"] == "APPROVE":
+                approved += 1
+        count = len(results)
+        return {
+            "count": count,
+            "average_score": round(total / count, 1),
+            "lowest_score": lowest,
+            "highest_score": highest,
+            "approval_rate": round(approved / count, 3),
+        }

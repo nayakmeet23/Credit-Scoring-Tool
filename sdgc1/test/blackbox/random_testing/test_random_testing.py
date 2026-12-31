@@ -180,5 +180,23 @@ class TestCreditReport(unittest.TestCase):
             self.assertIn(str(score), lines[2])
 
 
+class TestPortfolioStatistics(unittest.TestCase):
+    """US-36: oracle = Python's own min / max / mean and approval count."""
+
+    def test_random_portfolios(self):
+        rng = random.Random(SEED)
+        for _ in range(200):
+            results = [{"score": rng.randint(0, 999), "decision": rng.choice(DECISIONS)}
+                       for _ in range(rng.randint(1, 30))]
+            scores = [r["score"] for r in results]
+            stats = calculate_portfolio_statistics(results)
+            self.assertEqual(stats["count"], len(results))
+            self.assertEqual(stats["lowest_score"], min(scores))
+            self.assertEqual(stats["highest_score"], max(scores))
+            self.assertAlmostEqual(stats["average_score"], sum(scores) / len(scores), delta=0.051)
+            approvals = sum(1 for r in results if r["decision"] == "APPROVE")
+            self.assertAlmostEqual(stats["approval_rate"], approvals / len(results), delta=0.00051)
+
+
 if __name__ == "__main__":
     unittest.main()

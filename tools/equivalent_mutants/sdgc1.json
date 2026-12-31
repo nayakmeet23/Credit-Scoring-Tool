@@ -1,0 +1,23 @@
+[
+  {
+    "function": "calculate_overall_score",
+    "line": 43,
+    "operator": "ROR",
+    "change": "> -> >=",
+    "reason": "a weighted score of exactly 40 is capped to 40, which it already is"
+  },
+  {
+    "function": "determine_interest_rate",
+    "line": 94,
+    "operator": "CR",
+    "change": "1 -> 2",
+    "reason": "every base rate and adjustment has one decimal place, so rounding to 2 places gives the same rate"
+  },
+  {
+    "function": "calculate_max_loan_amount",
+    "line": 139,
+    "operator": "ROR",
+    "change": "> -> >=",
+    "reason": "a limit of exactly 50,000 is capped to 50,000, which it already is"
+  }
+]

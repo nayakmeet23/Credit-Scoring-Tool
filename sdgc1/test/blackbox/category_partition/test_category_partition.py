@@ -217,5 +217,38 @@ class TestFormatCreditReportFrames(unittest.TestCase):
     pass
 
 
+# US-36 calculate_portfolio_statistics - 6 frames from tsl/US-36_calculate_portfolio_statistics.tsl
+@tsl_frames(calculate_portfolio_statistics, os.path.join(TSL, "US-36_calculate_portfolio_statistics.tsl"), [
+    (1, ([],), ValueError),
+    (2, ([result(720, 'APPROVE')],), {'approval_rate': 1.0,
+      'average_score': 720.0,
+      'count': 1,
+      'highest_score': 720,
+      'lowest_score': 720}),
+    (3, ([result(720, 'DECLINE')],), {'approval_rate': 0.0,
+      'average_score': 720.0,
+      'count': 1,
+      'highest_score': 720,
+      'lowest_score': 720}),
+    (4, ([result(600, 'APPROVE'), result(450, 'APPROVE'), result(900, 'APPROVE')],), {'approval_rate': 1.0,
+      'average_score': 650.0,
+      'count': 3,
+      'highest_score': 900,
+      'lowest_score': 450}),
+    (5, ([result(600, 'APPROVE'), result(450, 'DECLINE'), result(900, 'REFER')],), {'approval_rate': 0.333,
+      'average_score': 650.0,
+      'count': 3,
+      'highest_score': 900,
+      'lowest_score': 450}),
+    (6, ([result(600, 'DECLINE'), result(450, 'REFER'), result(900, 'DECLINE')],), {'approval_rate': 0.0,
+      'average_score': 650.0,
+      'count': 3,
+      'highest_score': 900,
+      'lowest_score': 450}),
+])
+class TestCalculatePortfolioStatisticsFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

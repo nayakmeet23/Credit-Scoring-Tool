@@ -29,6 +29,23 @@ FIVE = [result(600, "APPROVE"), result(450, "DECLINE"), result(900, "APPROVE"),
 HUNDRED = [result(10 * n, "APPROVE" if n % 2 == 0 else "DECLINE") for n in range(100)]
 
 
+@loop_cases(calculate_portfolio_statistics, [
+    ("skip_loop_empty_list", ([],), 0, ValueError),
+    ("one_pass", ([result(700, "APPROVE")],), 1,
+     {"count": 1, "average_score": 700.0, "lowest_score": 700, "highest_score": 700,
+      "approval_rate": 1.0}),
+    ("two_passes", ([result(500, "DECLINE"), result(800, "APPROVE")],), 2,
+     {"count": 2, "average_score": 650.0, "lowest_score": 500, "highest_score": 800,
+      "approval_rate": 0.5}),
+    ("typical_5_passes", (FIVE,), 5,
+     {"count": 5, "average_score": 600.0, "lowest_score": 330, "highest_score": 900,
+      "approval_rate": 0.4}),
+    ("large_100_passes", (HUNDRED,), 100,
+     {"count": 100, "average_score": 495.0, "lowest_score": 0, "highest_score": 990,
+      "approval_rate": 0.5}),
+])
+class TestPortfolioStatisticsLoop(unittest.TestCase):
+    pass
 
 
 @loop_cases(calculate_overall_score, [

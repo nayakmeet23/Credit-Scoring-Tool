@@ -206,5 +206,51 @@ class TestCreditReport(unittest.TestCase):
         self.assertEqual(explore(self, format_credit_report, steps), 6)
 
 
+def _r(*pairs):
+    return ([{"score": score, "decision": decision} for score, decision in pairs],)
+
+
+def _s(scores, approved):
+    return {"count": len(scores), "average_score": round(sum(scores) / len(scores), 1),
+            "lowest_score": min(scores), "highest_score": max(scores),
+            "approval_rate": round(approved / len(scores), 3)}
+
+
+class TestPortfolioStatistics(unittest.TestCase):
+    """US-36: 15 feasible paths with the loop bounded to 2 iterations (2 UNSAT branches)."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step(_r((600, "REFER")), _s([600], 0), "R & !A0 & len(R) < 2", "negate len(R) < 2"),
+            Step(_r((600, "REFER"), (600, "DECLINE")), _s([600, 600], 0),
+                 "R & !A0 & n=2 & !LT & !GT & !A1", "negate !A1"),
+            Step(_r((600, "REFER"), (600, "APPROVE")), _s([600, 600], 1),
+                 "... & !LT & !GT & A1", "negate !GT"),
+            Step(_r((600, "REFER"), (800, "APPROVE")), _s([600, 800], 1), "... & !LT & GT & A1",
+                 "negate A1"),
+            Step(_r((600, "REFER"), (800, "DECLINE")), _s([600, 800], 0), "... & !LT & GT & !A1",
+                 "negate !LT"),
+            Step(_r((600, "REFER"), (400, "DECLINE")), _s([600, 400], 0),
+                 "... & LT & !GT & !A1 (GT UNSAT)", "negate !A1"),
+            Step(_r((600, "REFER"), (400, "APPROVE")), _s([600, 400], 1), "... & LT & !GT & A1",
+                 "negate !A0"),
+            Step(_r((600, "APPROVE"), (400, "APPROVE")), _s([600, 400], 2),
+                 "R & A0 & n=2 & LT & !GT & A1 (GT UNSAT)", "negate A1"),
+            Step(_r((600, "APPROVE"), (400, "REFER")), _s([600, 400], 1), "... & A0 & LT & !A1",
+                 "negate LT"),
+            Step(_r((600, "APPROVE"), (800, "REFER")), _s([600, 800], 1), "... & A0 & GT & !A1",
+                 "negate !A1"),
+            Step(_r((600, "APPROVE"), (800, "APPROVE")), _s([600, 800], 2), "... & A0 & GT & A1",
+                 "negate GT"),
+            Step(_r((600, "APPROVE"), (600, "APPROVE")), _s([600, 600], 2),
+                 "... & A0 & !LT & !GT & A1", "negate A1"),
+            Step(_r((600, "APPROVE"), (600, "REFER")), _s([600, 600], 1),
+                 "... & A0 & !LT & !GT & !A1", "negate len(R) >= 2"),
+            Step(_r((600, "APPROVE")), _s([600], 1), "R & A0 & len(R) < 2", "negate R non-empty"),
+            Step(([],), ValueError, "not R", "nothing left"),
+        ]
+        self.assertEqual(explore(self, calculate_portfolio_statistics, steps), 15)
+
+
 if __name__ == "__main__":
     unittest.main()
