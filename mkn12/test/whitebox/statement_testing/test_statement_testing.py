@@ -121,5 +121,24 @@ class TestLoadApplicants(unittest.TestCase):
     pass
 
 
+# US-09: S1 raise unknown id | S2 raise field | S3 raise e-mail | S4 normalise postcode
+#        S5 raise status | S6 upper status | S7 raise years | S8 store + return
+@cases(update_applicant_details, [
+    ("s1_unknown_id", lambda: ({}, "X", "email", "a@b.com"), ValueError),
+    ("s2_bad_field", lambda: (registry_with_one(), "NAYME-0001", "age", 1), ValueError),
+    ("s3_bad_email", lambda: (registry_with_one(), "NAYME-0001", "email", "x"), ValueError),
+    ("s4_postcode", lambda: (registry_with_one(), "NAYME-0001", "postcode", "le1 7rh"),
+     stored_record(postcode="LE1 7RH")),
+    ("s5_bad_status", lambda: (registry_with_one(), "NAYME-0001", "residential_status", "x"),
+     ValueError),
+    ("s6_status", lambda: (registry_with_one(), "NAYME-0001", "residential_status", "mortgage"),
+     stored_record(residential_status="MORTGAGE")),
+    ("s7_negative_years", lambda: (registry_with_one(), "NAYME-0001", "years_at_address", -1),
+     ValueError),
+])
+class TestUpdateApplicantDetails(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

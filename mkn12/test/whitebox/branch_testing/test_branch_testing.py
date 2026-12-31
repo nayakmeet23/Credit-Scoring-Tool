@@ -123,5 +123,27 @@ class TestLoadApplicants(unittest.TestCase):
     pass
 
 
+# US-09: D1 unknown id | D2 bad field | D3 email | D3a invalid | D4 postcode
+#        D5 status | D5a unknown | D6 years < 0
+@cases(update_applicant_details, [
+    ("d1T", lambda: ({}, "NAYME-0001", "email", "a@b.com"), ValueError),
+    ("d1F_d2T", lambda: (registry_with_one(), "NAYME-0001", "last_name", "X"), ValueError),
+    ("d3T_d3aT", lambda: (registry_with_one(), "NAYME-0001", "email", "no"), ValueError),
+    ("d3T_d3aF", lambda: (registry_with_one(), "NAYME-0001", "email", "ok@ok.com"),
+     stored_record(email="ok@ok.com")),
+    ("d3F_d4T", lambda: (registry_with_one(), "NAYME-0001", "postcode", "sw1a1aa"),
+     stored_record(postcode="SW1A 1AA")),
+    ("d4F_d5T_d5aT", lambda: (registry_with_one(), "NAYME-0001", "residential_status", "igloo"),
+     ValueError),
+    ("d4F_d5T_d5aF", lambda: (registry_with_one(), "NAYME-0001", "residential_status", "renting"),
+     stored_record(residential_status="RENTING")),
+    ("d5F_d6T", lambda: (registry_with_one(), "NAYME-0001", "years_at_address", -3), ValueError),
+    ("d5F_d6F", lambda: (registry_with_one(), "NAYME-0001", "years_at_address", 3),
+     stored_record(years_at_address=3)),
+])
+class TestUpdateApplicantDetails(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -327,5 +327,52 @@ class TestLoadApplicants(unittest.TestCase):
     pass
 
 
+# --------------------------------------------------------------------------
+# US-09 update_applicant_details(registry, applicant_id, field, value)
+# --------------------------------------------------------------------------
+UPD_HELPERS = {"UPDATABLE_FIELDS": UPDATABLE_FIELDS, "validate_email": validate_email,
+               "BASE": RESIDENTIAL_BASE_POINTS}
+NO_ID, NOT_EDITABLE = "applicant_id not in registry", "field not in UPDATABLE_FIELDS"
+IS_EMAIL, BAD_MAIL = "field == 'email'", "not validate_email(value)"
+IS_POST, IS_STATUS = "field == 'postcode'", "field == 'residential_status'"
+BAD_STATUS, NEG_YEARS = "value.upper() not in BASE", "value < 0"
+FOUND = [(NO_ID, False), (NOT_EDITABLE, False)]
+NOT_EMAIL_OR_POST = FOUND + [(IS_EMAIL, False), (IS_POST, False)]
+
+
+def _upd(field, value):
+    return {"registry": registry_with_one(), "applicant_id": "NAYME-0001", "field": field,
+            "value": value}
+
+
+UPD_PATHS = [
+    P("P1", [(NO_ID, True)],
+      {"registry": {}, "applicant_id": "NAYME-0001", "field": "email", "value": "a@b.com"},
+      ValueError),
+    P("P2", [(NO_ID, False), (NOT_EDITABLE, True)], _upd("age", 40), ValueError),
+    P("P3", FOUND + [(IS_EMAIL, True), (BAD_MAIL, True)], _upd("email", "nope"), ValueError),
+    P("P4", FOUND + [(IS_EMAIL, True), (BAD_MAIL, False)], _upd("email", "ok@ok.com"),
+      stored_record(email="ok@ok.com"), symbolic_output="R[id] with email = V"),
+    P("P5", FOUND + [(IS_EMAIL, False), (IS_POST, True)], _upd("postcode", "le1 7rh"),
+      stored_record(postcode="LE1 7RH"), symbolic_output="R[id] with postcode = norm(V)"),
+    P("P6", NOT_EMAIL_OR_POST + [(IS_STATUS, True), (BAD_STATUS, True)],
+      _upd("residential_status", "tent"), ValueError),
+    P("P7", NOT_EMAIL_OR_POST + [(IS_STATUS, True), (BAD_STATUS, False)],
+      _upd("residential_status", "homeowner"), stored_record(residential_status="HOMEOWNER"),
+      symbolic_output="R[id] with status = upper(V)"),
+    P("P8", NOT_EMAIL_OR_POST + [(IS_STATUS, False), (NEG_YEARS, True)],
+      _upd("years_at_address", -1), ValueError),
+    P("P9", NOT_EMAIL_OR_POST + [(IS_STATUS, False), (NEG_YEARS, False)],
+      _upd("years_at_address", 8), stored_record(years_at_address=8),
+      symbolic_output="R[id] with years = V"),
+]
+
+
+@symbolic_cases(update_applicant_details, UPD_PATHS,
+                ["registry", "applicant_id", "field", "value"], UPD_HELPERS)
+class TestUpdateApplicantDetails(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

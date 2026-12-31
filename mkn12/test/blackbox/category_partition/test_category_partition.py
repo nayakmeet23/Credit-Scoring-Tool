@@ -242,5 +242,60 @@ class TestLoadApplicantsFrames(unittest.TestCase):
     pass
 
 
+# US-09 update_applicant_details - 8 frames from tsl/US-09_update_applicant_details.tsl
+@tsl_frames(update_applicant_details, os.path.join(TSL, "US-09_update_applicant_details.tsl"), [
+    (1, lambda: (registry_with_one(), "NOONE-0009", 'email', "new@example.com"), ValueError),
+    (2, lambda: (registry_with_one(), "NAYME-0001", 'first_name', "Meeta"), ValueError),
+    (3, lambda: (registry_with_one(), "NAYME-0001", 'email', "new.example.com"), ValueError),
+    (4, lambda: (registry_with_one(), "NAYME-0001", 'email', "new@example.com"), {'age': 24,
+      'applicant_id': 'NAYME-0001',
+      'email': 'new@example.com',
+      'first_name': 'Meet',
+      'last_name': 'Nayak',
+      'loan_term_years': 5,
+      'postcode': 'LE4 6PZ',
+      'residential_status': 'RENTING',
+      'years_at_address': 2}),
+    (5, lambda: (registry_with_one(), "NAYME-0001", 'postcode', "LE1 7RH"), {'age': 24,
+      'applicant_id': 'NAYME-0001',
+      'email': 'meet@example.com',
+      'first_name': 'Meet',
+      'last_name': 'Nayak',
+      'loan_term_years': 5,
+      'postcode': 'LE1 7RH',
+      'residential_status': 'RENTING',
+      'years_at_address': 2}),
+    (6, lambda: (registry_with_one(), "NAYME-0001", 'postcode', "le1 7rh"), {'age': 24,
+      'applicant_id': 'NAYME-0001',
+      'email': 'meet@example.com',
+      'first_name': 'Meet',
+      'last_name': 'Nayak',
+      'loan_term_years': 5,
+      'postcode': 'LE1 7RH',
+      'residential_status': 'RENTING',
+      'years_at_address': 2}),
+    (7, lambda: (registry_with_one(), "NAYME-0001", 'residential_status', "HOMEOWNER"), {'age': 24,
+      'applicant_id': 'NAYME-0001',
+      'email': 'meet@example.com',
+      'first_name': 'Meet',
+      'last_name': 'Nayak',
+      'loan_term_years': 5,
+      'postcode': 'LE4 6PZ',
+      'residential_status': 'HOMEOWNER',
+      'years_at_address': 2}),
+    (8, lambda: (registry_with_one(), "NAYME-0001", 'years_at_address', 4), {'age': 24,
+      'applicant_id': 'NAYME-0001',
+      'email': 'meet@example.com',
+      'first_name': 'Meet',
+      'last_name': 'Nayak',
+      'loan_term_years': 5,
+      'postcode': 'LE4 6PZ',
+      'residential_status': 'RENTING',
+      'years_at_address': 4}),
+])
+class TestUpdateApplicantDetailsFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -215,5 +215,32 @@ class TestLoadApplicants(unittest.TestCase):
         self.assertEqual(explore(self, load_applicants, steps), 9)
 
 
+class TestUpdateApplicantDetails(unittest.TestCase):
+    """US-09: 9 feasible paths."""
+
+    def test_concolic_exploration(self):
+        def args(field, value, registry=None):
+            return lambda: (registry_with_one() if registry is None else registry,
+                            "NAYME-0001", field, value)
+        steps = [
+            Step(args("years_at_address", 4), stored_record(years_at_address=4),
+                 "found & editable & !email & !postcode & !status & !(V<0)", "negate V<0"),
+            Step(args("years_at_address", -4), ValueError, "... & !status & V<0", "negate !status"),
+            Step(args("residential_status", "mortgage"), stored_record(residential_status="MORTGAGE"),
+                 "... & status & known", "negate known"),
+            Step(args("residential_status", "shed"), ValueError, "... & status & unknown",
+                 "negate !postcode"),
+            Step(args("postcode", "ng1 5ft"), stored_record(postcode="NG1 5FT"), "... & postcode",
+                 "negate !email"),
+            Step(args("email", "x@x.com"), stored_record(email="x@x.com"), "... & email & valid",
+                 "negate valid"),
+            Step(args("email", "x@x"), ValueError, "... & email & invalid", "negate editable"),
+            Step(args("surname", "X"), ValueError, "found & !editable", "negate found"),
+            Step(args("email", "x@x.com", registry={}), ValueError, "!found",
+                 "nothing left to negate"),
+        ]
+        self.assertEqual(explore(self, update_applicant_details, steps), 9)
+
+
 if __name__ == "__main__":
     unittest.main()

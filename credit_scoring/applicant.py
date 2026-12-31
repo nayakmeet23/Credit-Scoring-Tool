@@ -241,4 +241,20 @@ class ApplicantManager:
         Returns the updated record. Raises ValueError for an unknown applicant,
         a field that cannot be edited or an invalid value.
         """
-        raise NotImplementedError("US-09 not implemented yet")
+        if applicant_id not in registry:
+            raise ValueError("Unknown applicant: " + str(applicant_id))
+        if field not in UPDATABLE_FIELDS:
+            raise ValueError("Field cannot be updated: " + str(field))
+        if field == "email":
+            if not ApplicantManager.validate_email(value):
+                raise ValueError("Invalid e-mail address")
+        elif field == "postcode":
+            value = ApplicantManager.normalise_uk_postcode(value)
+        elif field == "residential_status":
+            if value.upper() not in RESIDENTIAL_BASE_POINTS:
+                raise ValueError("Unknown residential status: " + value)
+            value = value.upper()
+        elif value < 0:
+            raise ValueError("Years at address cannot be negative")
+        registry[applicant_id][field] = value
+        return registry[applicant_id]

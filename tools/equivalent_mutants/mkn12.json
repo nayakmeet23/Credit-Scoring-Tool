@@ -1,0 +1,16 @@
+[
+  {
+    "function": "save_applicants",
+    "line": 202,
+    "operator": "CR",
+    "change": "2 -> 3",
+    "reason": "JSON indent only changes white space in the file; the data loaded back is identical"
+  },
+  {
+    "function": "save_applicants",
+    "line": 202,
+    "operator": "CR",
+    "change": "2 -> 1",
+    "reason": "JSON indent only changes white space in the file; the data loaded back is identical"
+  }
+]

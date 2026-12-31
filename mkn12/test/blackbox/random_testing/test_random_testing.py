@@ -182,5 +182,30 @@ class TestSaveAndLoadRoundTrip(unittest.TestCase):
             self.assertEqual(load_applicants(path), registry)
 
 
+class TestUpdateApplicantDetails(unittest.TestCase):
+    """US-09: oracle = either the field changes as specified or ValueError and no change."""
+
+    def test_random_updates(self):
+        rng = random.Random(SEED)
+        choices = [("email", ["new@example.com", "broken", ""]),
+                   ("postcode", ["le1 7rh", "nope"]),
+                   ("residential_status", ["homeowner", "boat"]),
+                   ("years_at_address", [3, -1, 0]),
+                   ("age", [40])]
+        for _ in range(RUNS):
+            registry = registry_with_one()
+            field, values = rng.choice(choices)
+            value = rng.choice(values)
+            before = dict(registry["NAYME-0001"])
+            try:
+                record = update_applicant_details(registry, "NAYME-0001", field, value)
+            except ValueError:
+                self.assertEqual(registry["NAYME-0001"], before)
+                continue
+            for key in before:
+                if key != field:
+                    self.assertEqual(record[key], before[key])
+
+
 if __name__ == "__main__":
     unittest.main()

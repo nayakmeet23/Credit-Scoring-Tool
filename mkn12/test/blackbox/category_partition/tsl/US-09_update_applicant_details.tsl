@@ -1,0 +1,42 @@
+
+Test Case 1  		<error>
+   Applicant :  unknown
+
+
+Test Case 2  		<error>
+   Field :  not editable
+
+
+Test Case 3  		<error>
+   Value :  invalid
+
+
+Test Case 4  		(Key = 2.2.2.)
+   Applicant  :  known
+   Field      :  email
+   Value      :  valid in standard form
+
+
+Test Case 5  		(Key = 2.3.2.)
+   Applicant  :  known
+   Field      :  postcode
+   Value      :  valid in standard form
+
+
+Test Case 6  		(Key = 2.3.3.)
+   Applicant  :  known
+   Field      :  postcode
+   Value      :  valid needs normalising
+
+
+Test Case 7  		(Key = 2.4.2.)
+   Applicant  :  known
+   Field      :  residential_status
+   Value      :  valid in standard form
+
+
+Test Case 8  		(Key = 2.5.2.)
+   Applicant  :  known
+   Field      :  years_at_address
+   Value      :  valid in standard form
+
