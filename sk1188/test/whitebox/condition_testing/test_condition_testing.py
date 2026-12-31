@@ -228,5 +228,28 @@ class TestCalculateDisposableIncomeConditions(unittest.TestCase):
     pass
 
 
+# US-25 calculate_max_affordable_payment - 3 decision(s)
+#   D1: buffer_percent < 0 or buffer_percent > 50   [c1 = buffer_percent < 0, c2 = buffer_percent > 50]
+#   D2: disposable_income <= 0   [c1 = disposable_income <= 0]
+#   D3: affordable < MIN_LENDABLE_PAYMENT   [c1 = affordable < MIN_LENDABLE_PAYMENT]
+@truth_table(calculate_max_affordable_payment, "D1", [
+    ("TF", (500, -1), ValueError),
+    ("FT", (500, 51), ValueError),
+    ("FF", (0, 0), 0.0),
+], infeasible={
+    "TT": "the two conditions contradict: buffer_percent < 0 and buffer_percent > 50 cannot both be true",
+})
+@truth_table(calculate_max_affordable_payment, "D2", [
+    ("T", (0, 0), 0.0),
+    ("F", (25, 0), 25.0),
+])
+@truth_table(calculate_max_affordable_payment, "D3", [
+    ("T", (20, 0), 0.0),
+    ("F", (25, 0), 25.0),
+])
+class TestCalculateMaxAffordablePaymentConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

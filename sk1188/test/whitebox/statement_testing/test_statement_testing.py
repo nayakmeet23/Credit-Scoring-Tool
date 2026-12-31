@@ -95,5 +95,16 @@ class TestDisposableIncome(unittest.TestCase):
     pass
 
 
+# US-25: S1 raise | S2 return 0 (no disposable) | S3 return 0 (small) | S4 return amount
+@cases(calculate_max_affordable_payment, [
+    ("s1_raise", (100, 60), ValueError),
+    ("s2_none", (0, 0), 0.0),
+    ("s3_small", (10, 0), 0.0),
+    ("s4_amount", (100, 10), 90.0),
+])
+class TestMaxAffordablePayment(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

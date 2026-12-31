@@ -96,5 +96,16 @@ class TestDisposableIncome(unittest.TestCase):
     pass
 
 
+# US-25: D1 buffer out of range | D2 disposable <= 0 | D3 result < 25
+@cases(calculate_max_affordable_payment, [
+    ("d1T", (100, -5), ValueError),
+    ("d1F_d2T", (-1, 5), 0.0),
+    ("d2F_d3T", (20, 5), 0.0),
+    ("d2F_d3F", (200, 5), 190.0),
+])
+class TestMaxAffordablePayment(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

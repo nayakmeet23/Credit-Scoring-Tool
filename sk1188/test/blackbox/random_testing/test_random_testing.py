@@ -143,5 +143,20 @@ class TestDisposableIncome(unittest.TestCase):
             self.assertLessEqual(result, net - housing - debts - 750)
 
 
+class TestMaxAffordablePayment(unittest.TestCase):
+    """US-25: oracle = result is 0 or between 25 and the disposable income."""
+
+    def test_random_inputs(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            disposable, buffer = round(rng.uniform(-500, 3000), 2), rng.randint(-10, 60)
+            if not 0 <= buffer <= 50:
+                with self.assertRaises(ValueError):
+                    calculate_max_affordable_payment(disposable, buffer)
+                continue
+            result = calculate_max_affordable_payment(disposable, buffer)
+            self.assertTrue(result == 0 or 25 <= result <= disposable)
+
+
 if __name__ == "__main__":
     unittest.main()

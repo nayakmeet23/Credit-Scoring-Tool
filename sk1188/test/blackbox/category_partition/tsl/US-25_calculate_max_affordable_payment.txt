@@ -1,0 +1,13 @@
+# US-25 calculate_max_affordable_payment(disposable_income, buffer_percent)
+# As a risk manager, I want a stress buffer applied to disposable income, so that borrowers can cope with cost increases.
+
+Parameters:
+    Disposable income:
+        zero or negative.
+        small.
+        large.
+    Stress buffer:
+        below 0 percent.            [error]
+        above 50 percent.           [error]
+        zero.
+        1 to 50 percent.

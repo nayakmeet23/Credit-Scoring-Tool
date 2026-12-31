@@ -136,5 +136,20 @@ class TestDisposableIncome(unittest.TestCase):
         self.assertEqual(explore(self, calculate_disposable_income, steps), 8)
 
 
+class TestMaxAffordablePayment(unittest.TestCase):
+    """US-25: 5 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((700, 10), 630.0, "0 <= b <= 50 & x > 0 & x(1-b/100) >= 25",
+                 "negate x(1-b/100) >= 25"),
+            Step((20, 10), 0.0, "... & x > 0 & x(1-b/100) < 25", "negate x > 0"),
+            Step((-20, 10), 0.0, "0 <= b <= 50 & x <= 0", "negate b <= 50"),
+            Step((-20, 60), ValueError, "b >= 0 & b > 50", "negate b >= 0"),
+            Step((-20, -60), ValueError, "b < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, calculate_max_affordable_payment, steps), 5)
+
+
 if __name__ == "__main__":
     unittest.main()

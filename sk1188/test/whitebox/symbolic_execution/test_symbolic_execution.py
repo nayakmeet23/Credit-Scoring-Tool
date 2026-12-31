@@ -252,5 +252,23 @@ class TestDisposableIncome(unittest.TestCase):
     pass
 
 
+# US-25 calculate_max_affordable_payment(x, b)
+SMALL = "x * (1 - b / 100.0) < 25"
+MAX_PAY_PATHS = [
+    P("P1", [("b < 0", True)], {"x": 100, "b": -1}, ValueError),
+    P("P2", [("b < 0", False), ("b > 50", True)], {"x": 100, "b": 51}, ValueError),
+    P("P3", [("b < 0", False), ("b > 50", False), ("x <= 0", True)], {"x": 0, "b": 20}, 0.0),
+    P("P4", [("b < 0", False), ("b > 50", False), ("x <= 0", False), (SMALL, True)],
+      {"x": 30, "b": 20}, 0.0),
+    P("P5", [("b < 0", False), ("b > 50", False), ("x <= 0", False), (SMALL, False)],
+      {"x": 1000, "b": 20}, 800.0, symbolic_output="round(x(1 - b/100), 2)"),
+]
+
+
+@symbolic_cases(calculate_max_affordable_payment, MAX_PAY_PATHS, ["x", "b"])
+class TestMaxAffordablePayment(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
