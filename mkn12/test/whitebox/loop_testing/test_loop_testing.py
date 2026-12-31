@@ -75,5 +75,27 @@ class TestRegisterApplicantLoop(unittest.TestCase):
     pass
 
 
+# US-08 load_applicants - loop over the records read from the file
+@loop_cases(load_applicants, [
+    ("skip_loop_empty_list", lambda: (file_with("[]"),), 0, {}),
+    ("one_pass", lambda: (records_file(1),), 1,
+     {"NAYME-0001": stored_record(applicant_id="NAYME-0001")}),
+    ("two_passes", lambda: (records_file(2),), 2,
+     {"NAYME-{:04d}".format(n): stored_record(applicant_id="NAYME-{:04d}".format(n)) for n in (1, 2)}),
+    ("typical_10_passes", lambda: (records_file(10),), 10,
+     {"NAYME-{:04d}".format(n): stored_record(applicant_id="NAYME-{:04d}".format(n)) for n in range(1, 11)}),
+    ("large_100_passes", lambda: (records_file(100),), 100,
+     {"NAYME-{:04d}".format(n): stored_record(applicant_id="NAYME-{:04d}".format(n)) for n in range(1, 101)}),
+    ("exit_in_first_pass", lambda: (records_file(4, bad_at=1),), 1, ValueError),
+    ("exit_in_third_pass", lambda: (records_file(4, bad_at=3),), 3, ValueError),
+    ("not_reached_not_a_list", lambda: (file_with("{}"),), 0, ValueError),
+    ("not_reached_missing_file", lambda: (temp_path("absent.json"),), 0, {}),
+    ("not_reached_blank_file", lambda: (file_with("  "),), 0, {}),
+    ("not_reached_corrupted_file", lambda: (file_with("[{"),), 0, ValueError),
+])
+class TestLoadApplicantsLoop(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

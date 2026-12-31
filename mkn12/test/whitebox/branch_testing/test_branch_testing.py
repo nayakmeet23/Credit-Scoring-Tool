@@ -109,5 +109,19 @@ class TestSaveApplicants(unittest.TestCase):
     pass
 
 
+# US-08: D1 file missing | D2 blank | D3 JSON error (except) | D4 not a list
+#        D5 loop has a record | D6 record without id
+@cases(load_applicants, [
+    ("d1T", lambda: (temp_path("x.json"),), {}),
+    ("d1F_d2T", lambda: (file_with(""),), {}),
+    ("d2F_d3T", lambda: (file_with("[1,"),), ValueError),
+    ("d3F_d4T", lambda: (file_with('"text"'),), ValueError),
+    ("d4F_d5T_d6T", lambda: (json_file([{"name": "x"}]),), ValueError),
+    ("d4F_d5T_d6F_d5F", lambda: (json_file([stored_record()]),), registry_with_one()),
+])
+class TestLoadApplicants(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

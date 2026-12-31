@@ -301,5 +301,28 @@ class TestSaveApplicantsConditions(InTempFolder, unittest.TestCase):
     pass
 
 
+# US-08 load_applicants - 4 decision(s), each with one simple condition
+#   D1: not os.path.exists(file_path)   D2: not content.strip()
+#   D3: not isinstance(records, list)   D4: "applicant_id" not in record
+@truth_table(load_applicants, "D1", [
+    ("T", lambda: (temp_path("q.json"),), {}),
+    ("F", lambda: (json_file([stored_record()]),), registry_with_one()),
+])
+@truth_table(load_applicants, "D2", [
+    ("T", lambda: (file_with("\t"),), {}),
+    ("F", lambda: (json_file([stored_record()]),), registry_with_one()),
+])
+@truth_table(load_applicants, "D3", [
+    ("T", lambda: (file_with("null"),), ValueError),
+    ("F", lambda: (json_file([stored_record()]),), registry_with_one()),
+])
+@truth_table(load_applicants, "D4", [
+    ("T", lambda: (json_file([{"id": 1}]),), ValueError),
+    ("F", lambda: (json_file([stored_record()]),), registry_with_one()),
+])
+class TestLoadApplicantsConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

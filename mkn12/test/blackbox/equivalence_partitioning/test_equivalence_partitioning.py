@@ -145,5 +145,20 @@ class TestSaveApplicants(unittest.TestCase):
     pass
 
 
+# US-08 load_applicants(file_path)
+# EC1 missing file | EC2 empty file | EC3 valid list | EC4 corrupted JSON
+# EC5 JSON that is not a list | EC6 record without applicant_id
+@cases(load_applicants, [
+    ("ec1_missing_file", lambda: (temp_path("none.json"),), {}),
+    ("ec2_empty_file", lambda: (file_with(""),), {}),
+    ("ec3_valid_list", lambda: (json_file([stored_record()]),), registry_with_one()),
+    ("ec4_corrupted", lambda: (file_with("[{broken"),), ValueError),
+    ("ec5_not_a_list", lambda: (file_with('{"a": 1}'),), ValueError),
+    ("ec6_record_without_id", lambda: (json_file([{"first_name": "Meet"}]),), ValueError),
+])
+class TestLoadApplicants(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

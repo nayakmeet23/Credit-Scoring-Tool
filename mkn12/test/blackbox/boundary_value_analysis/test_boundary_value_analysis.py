@@ -138,5 +138,18 @@ class TestSaveApplicants(unittest.TestCase):
     pass
 
 
+# US-08 boundaries: empty / whitespace / empty list / 1 and 2 records
+@cases(load_applicants, [
+    ("empty_file", lambda: (file_with(""),), {}),
+    ("single_space", lambda: (file_with(" "),), {}),
+    ("empty_list", lambda: (file_with("[]"),), {}),
+    ("one_record", lambda: (json_file([{"applicant_id": "A"}]),), {"A": {"applicant_id": "A"}}),
+    ("two_records", lambda: (json_file([{"applicant_id": "A"}, {"applicant_id": "B"}]),),
+     {"A": {"applicant_id": "A"}, "B": {"applicant_id": "B"}}),
+])
+class TestLoadApplicants(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

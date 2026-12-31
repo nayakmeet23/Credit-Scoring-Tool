@@ -182,5 +182,38 @@ class TestSaveApplicants(InTempFolder, unittest.TestCase):
         self.assertEqual(explore(self, save_applicants, steps), 8)
 
 
+def _file(name, text):
+    path = os.path.join(_FOLDER, name)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(text)
+    return path
+
+
+class TestLoadApplicants(unittest.TestCase):
+    """US-08: 9 feasible paths (record loop bounded to 2 iterations)."""
+
+    def test_concolic_exploration(self):
+        one = json.dumps([{"applicant_id": "A"}])
+        two = json.dumps([{"applicant_id": "A"}, {"applicant_id": "B"}])
+        steps = [
+            Step((_file("c1.json", one),), {"A": {"applicant_id": "A"}},
+                 "exists & !blank & valid & list & n=1 & id1", "negate n<2 (add record)"),
+            Step((_file("c2.json", two),),
+                 {"A": {"applicant_id": "A"}, "B": {"applicant_id": "B"}},
+                 "... & n=2 & id1 & id2", "negate id2"),
+            Step((_file("c3.json", '[{"applicant_id": "A"}, {}]'),), ValueError,
+                 "... & n>=2 & id1 & !id2", "negate id1"),
+            Step((_file("c4.json", "[{}]"),), ValueError, "... & n>=1 & !id1", "negate n>=1"),
+            Step((_file("c5.json", "[]"),), {}, "... & list & n=0", "negate is list"),
+            Step((_file("c6.json", '{"a": 1}'),), ValueError, "... & valid & !list",
+                 "negate JSON valid"),
+            Step((_file("c7.json", "{{"),), ValueError, "exists & !blank & corrupt",
+                 "negate not blank"),
+            Step((_file("c8.json", "   "),), {}, "exists & blank", "negate exists"),
+            Step((os.path.join(_FOLDER, "nothing.json"),), {}, "!exists", "nothing left to negate"),
+        ]
+        self.assertEqual(explore(self, load_applicants, steps), 9)
+
+
 if __name__ == "__main__":
     unittest.main()

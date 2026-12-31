@@ -211,7 +211,24 @@ class ApplicantManager:
         file that does not hold a list, or a record without an applicant_id
         raises ValueError.
         """
-        raise NotImplementedError("US-08 not implemented yet")
+        if not os.path.exists(file_path):
+            return {}
+        with open(file_path, "r", encoding="utf-8") as handle:
+            content = handle.read()
+        if not content.strip():
+            return {}
+        try:
+            records = json.loads(content)
+        except json.JSONDecodeError:
+            raise ValueError("Applicant file is corrupted") from None
+        if not isinstance(records, list):
+            raise ValueError("Applicant file must contain a list of records")
+        registry = {}
+        for record in records:
+            if "applicant_id" not in record:
+                raise ValueError("Found a record without an applicant_id")
+            registry[record["applicant_id"]] = record
+        return registry
 
 
     @staticmethod
