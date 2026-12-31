@@ -1,0 +1,16 @@
+# US-26 calculate_monthly_repayment(principal, annual_rate_percent, term_months)
+# As an applicant, I want to see the monthly repayment for my loan, so that I know what I am committing to.
+
+Parameters:
+    Principal:
+        zero or negative.           [error]
+        positive.
+    Annual rate:
+        outside 0 to 100.           [error]
+        zero.
+        typical.
+        high.
+    Term:
+        zero or negative.           [error]
+        12 months.
+        84 months.

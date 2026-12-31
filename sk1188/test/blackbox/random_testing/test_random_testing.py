@@ -158,5 +158,25 @@ class TestMaxAffordablePayment(unittest.TestCase):
             self.assertTrue(result == 0 or 25 <= result <= disposable)
 
 
+class TestMonthlyRepayment(unittest.TestCase):
+    """US-26: oracle = total repaid >= principal; a loan schedule pays off to ~0."""
+
+    def test_random_loans(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            principal, rate, term = rng.randint(-100, 50000), round(rng.uniform(-5, 110), 1), \
+                rng.randint(-2, 84)
+            if principal <= 0 or term <= 0 or not 0 <= rate <= 100:
+                with self.assertRaises(ValueError):
+                    calculate_monthly_repayment(principal, rate, term)
+                continue
+            payment = calculate_monthly_repayment(principal, rate, term)
+            self.assertGreaterEqual(payment * term, principal - 0.01 * term)
+            balance = float(principal)
+            for _ in range(term):
+                balance = balance * (1 + rate / 1200.0) - payment
+            self.assertLess(abs(balance), 0.01 * term * (1 + rate / 100.0) ** (term / 12.0) + 1)
+
+
 if __name__ == "__main__":
     unittest.main()

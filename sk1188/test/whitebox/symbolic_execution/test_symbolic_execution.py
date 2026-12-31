@@ -270,5 +270,24 @@ class TestMaxAffordablePayment(unittest.TestCase):
     pass
 
 
+# US-26 calculate_monthly_repayment(p, r, n)
+R_OK = [("p <= 0", False), ("n <= 0", False), ("r < 0", False), ("r > 100", False)]
+REPAYMENT_PATHS = [
+    P("P1", [("p <= 0", True)], {"p": 0, "r": 5, "n": 12}, ValueError),
+    P("P2", [("p <= 0", False), ("n <= 0", True)], {"p": 1000, "r": 5, "n": 0}, ValueError),
+    P("P3", R_OK[:2] + [("r < 0", True)], {"p": 1000, "r": -1, "n": 12}, ValueError),
+    P("P4", R_OK[:3] + [("r > 100", True)], {"p": 1000, "r": 101, "n": 12}, ValueError),
+    P("P5", R_OK + [("r == 0", True)], {"p": 1200, "r": 0, "n": 12}, 100.0,
+      symbolic_output="round(p / n, 2)"),
+    P("P6", R_OK + [("r == 0", False)], {"p": 10000, "r": 5.9, "n": 48}, 234.39,
+      symbolic_output="p*(r/1200) / (1 - (1+r/1200)^-n)"),
+]
+
+
+@symbolic_cases(calculate_monthly_repayment, REPAYMENT_PATHS, ["p", "r", "n"])
+class TestMonthlyRepayment(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -164,5 +164,21 @@ class TestCalculateMaxAffordablePaymentFrames(unittest.TestCase):
     pass
 
 
+# US-26 calculate_monthly_repayment - 9 frames from tsl/US-26_calculate_monthly_repayment.tsl
+@tsl_frames(calculate_monthly_repayment, os.path.join(TSL, "US-26_calculate_monthly_repayment.tsl"), [
+    (1, (0, 5.9, 12), ValueError),
+    (2, (6000, 101, 12), ValueError),
+    (3, (6000, 5.9, 0), ValueError),
+    (4, (6000, 0, 12), 500.0),
+    (5, (6000, 0, 84), 71.43),
+    (6, (6000, 5.9, 12), 516.12),
+    (7, (6000, 5.9, 84), 87.36),
+    (8, (6000, 29.9, 12), 584.63),
+    (9, (6000, 29.9, 84), 171.15),
+])
+class TestCalculateMonthlyRepaymentFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

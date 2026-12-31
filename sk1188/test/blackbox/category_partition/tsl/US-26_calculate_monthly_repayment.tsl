@@ -1,0 +1,48 @@
+
+Test Case 1  		<error>
+   Principal :  zero or negative
+
+
+Test Case 2  		<error>
+   Annual rate :  outside 0 to 100
+
+
+Test Case 3  		<error>
+   Term :  zero or negative
+
+
+Test Case 4  		(Key = 2.2.2.)
+   Principal   :  positive
+   Annual rate :  zero
+   Term        :  12 months
+
+
+Test Case 5  		(Key = 2.2.3.)
+   Principal   :  positive
+   Annual rate :  zero
+   Term        :  84 months
+
+
+Test Case 6  		(Key = 2.3.2.)
+   Principal   :  positive
+   Annual rate :  typical
+   Term        :  12 months
+
+
+Test Case 7  		(Key = 2.3.3.)
+   Principal   :  positive
+   Annual rate :  typical
+   Term        :  84 months
+
+
+Test Case 8  		(Key = 2.4.2.)
+   Principal   :  positive
+   Annual rate :  high
+   Term        :  12 months
+
+
+Test Case 9  		(Key = 2.4.3.)
+   Principal   :  positive
+   Annual rate :  high
+   Term        :  84 months
+

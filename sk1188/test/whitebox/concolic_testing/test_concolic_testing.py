@@ -151,5 +151,20 @@ class TestMaxAffordablePayment(unittest.TestCase):
         self.assertEqual(explore(self, calculate_max_affordable_payment, steps), 5)
 
 
+class TestMonthlyRepayment(unittest.TestCase):
+    """US-26: 6 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((8000, 9.9, 36), 257.76, "p > 0 & n > 0 & 0 <= r <= 100 & r != 0", "negate r != 0"),
+            Step((8000, 0, 36), 222.22, "... & r == 0", "negate r <= 100"),
+            Step((8000, 120, 36), ValueError, "p, n ok & r >= 0 & r > 100", "negate r >= 0"),
+            Step((8000, -2, 36), ValueError, "p, n ok & r < 0", "negate n > 0"),
+            Step((8000, -2, 0), ValueError, "p > 0 & n <= 0", "negate p > 0"),
+            Step((0, -2, 0), ValueError, "p <= 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, calculate_monthly_repayment, steps), 6)
+
+
 if __name__ == "__main__":
     unittest.main()

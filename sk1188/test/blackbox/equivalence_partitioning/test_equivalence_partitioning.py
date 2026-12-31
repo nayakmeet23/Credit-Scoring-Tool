@@ -137,5 +137,20 @@ class TestMaxAffordablePayment(unittest.TestCase):
     pass
 
 
+# US-26 calculate_monthly_repayment(principal, rate, term)
+# EC1 interest-bearing loan | EC2 0% loan | EC3 principal <= 0 (I) | EC4 term <= 0 (I)
+# EC5 rate negative (I) | EC6 rate above 100 (I)
+@cases(calculate_monthly_repayment, [
+    ("ec1_interest", (10000, 5.9, 48), 234.39),
+    ("ec2_zero_rate", (12000, 0, 24), 500.0),
+    ("ec3_zero_principal", (0, 5.9, 48), ValueError),
+    ("ec4_zero_term", (10000, 5.9, 0), ValueError),
+    ("ec5_negative_rate", (10000, -1, 48), ValueError),
+    ("ec6_rate_above_100", (10000, 101, 48), ValueError),
+])
+class TestMonthlyRepayment(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
