@@ -1,0 +1,40 @@
+
+Test Case 1  		<error>
+   Years since discharge :  negative
+
+
+Test Case 2  		(Key = 1.1.2.)
+   Ever bankrupt         :  yes
+   Discharged            :  yes
+   Years since discharge :  under 6
+
+
+Test Case 3  		(Key = 1.1.3.)
+   Ever bankrupt         :  yes
+   Discharged            :  yes
+   Years since discharge :  6 or more
+
+
+Test Case 4  		(Key = 1.2.4.)
+   Ever bankrupt         :  yes
+   Discharged            :  no
+   Years since discharge :  not applicable
+
+
+Test Case 5  		(Key = 2.1.2.)
+   Ever bankrupt         :  no
+   Discharged            :  yes
+   Years since discharge :  under 6
+
+
+Test Case 6  		(Key = 2.1.3.)
+   Ever bankrupt         :  no
+   Discharged            :  yes
+   Years since discharge :  6 or more
+
+
+Test Case 7  		(Key = 2.2.4.)
+   Ever bankrupt         :  no
+   Discharged            :  no
+   Years since discharge :  not applicable
+

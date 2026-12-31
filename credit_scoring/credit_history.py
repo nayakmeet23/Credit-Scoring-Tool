@@ -165,7 +165,17 @@ class CreditHistoryScorer:
 
         Raises ValueError for negative years or a discharge without a bankruptcy.
         """
-        raise NotImplementedError("US-16 not implemented yet")
+        if years_since_discharge < 0:
+            raise ValueError("Years since discharge cannot be negative")
+        if is_discharged and not is_bankrupt:
+            raise ValueError("Cannot be discharged without a bankruptcy record")
+        if not is_bankrupt:
+            return "CLEAR"
+        if not is_discharged:
+            return "BLOCK"
+        if years_since_discharge < 6:
+            return "HIGH_RISK"
+        return "CLEAR"
 
 
     @staticmethod

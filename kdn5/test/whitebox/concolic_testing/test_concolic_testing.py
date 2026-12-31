@@ -133,5 +133,20 @@ class TestAssessDefaultRecord(unittest.TestCase):
         self.assertEqual(explore(self, assess_default_record, steps), 11)
 
 
+class TestCheckBankruptcyStatus(unittest.TestCase):
+    """US-16: 6 feasible paths (3 branches are UNSAT - see tree X1-X3)."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((True, True, 8), "CLEAR", "y >= 0 & s & b & y >= 6", "negate y >= 6"),
+            Step((True, True, 1), "HIGH_RISK", "y >= 0 & s & b & y < 6", "negate b"),
+            Step((False, True, 1), ValueError, "y >= 0 & s & !b", "negate s"),
+            Step((False, False, 1), "CLEAR", "y >= 0 & !s & !b", "negate !b"),
+            Step((True, False, 1), "BLOCK", "y >= 0 & !s & b (s UNSAT here)", "negate y >= 0"),
+            Step((True, False, -1), ValueError, "y < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, check_bankruptcy_status, steps), 6)
+
+
 if __name__ == "__main__":
     unittest.main()

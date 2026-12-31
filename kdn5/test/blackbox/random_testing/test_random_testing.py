@@ -140,5 +140,23 @@ class TestAssessDefaultRecord(unittest.TestCase):
             self.assertEqual(assess_default_record(defaults, months, ccj), expected)
 
 
+class TestCheckBankruptcyStatus(unittest.TestCase):
+    """US-16: oracle = BLOCK only for undischarged bankrupts, result in the allowed set."""
+
+    def test_random_bankruptcy_records(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            bankrupt, discharged = rng.random() < 0.5, rng.random() < 0.5
+            years = rng.randint(-2, 12)
+            if years < 0 or (discharged and not bankrupt):
+                with self.assertRaises(ValueError):
+                    check_bankruptcy_status(bankrupt, discharged, years)
+                continue
+            status = check_bankruptcy_status(bankrupt, discharged, years)
+            self.assertIn(status, ("CLEAR", "BLOCK", "HIGH_RISK"))
+            self.assertEqual(status == "BLOCK", bankrupt and not discharged)
+            self.assertEqual(status == "HIGH_RISK", bankrupt and discharged and years < 6)
+
+
 if __name__ == "__main__":
     unittest.main()

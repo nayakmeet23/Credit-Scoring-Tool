@@ -119,5 +119,20 @@ class TestAssessDefaultRecord(unittest.TestCase):
     pass
 
 
+# US-16 check_bankruptcy_status(is_bankrupt, is_discharged, years)
+# EC1 never bankrupt | EC2 undischarged | EC3 discharged < 6 years
+# EC4 discharged >= 6 years | EC5 discharged but never bankrupt (I) | EC6 negative years (I)
+@cases(check_bankruptcy_status, [
+    ("ec1_never_bankrupt", (False, False, 0), "CLEAR"),
+    ("ec2_undischarged", (True, False, 0), "BLOCK"),
+    ("ec3_recently_discharged", (True, True, 2), "HIGH_RISK"),
+    ("ec4_discharged_long_ago", (True, True, 8), "CLEAR"),
+    ("ec5_discharge_without_bankruptcy", (False, True, 3), ValueError),
+    ("ec6_negative_years", (True, True, -1), ValueError),
+])
+class TestCheckBankruptcyStatus(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

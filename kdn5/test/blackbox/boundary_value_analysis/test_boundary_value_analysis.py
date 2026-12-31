@@ -121,5 +121,18 @@ class TestAssessDefaultRecord(unittest.TestCase):
     pass
 
 
+# US-16 boundaries: years 0/-1 and 5/6
+@cases(check_bankruptcy_status, [
+    ("years_minus_1", (True, True, -1), ValueError),
+    ("years_0", (True, True, 0), "HIGH_RISK"),
+    ("years_5", (True, True, 5), "HIGH_RISK"),
+    ("years_5_9", (True, True, 5.9), "HIGH_RISK"),
+    ("years_6", (True, True, 6), "CLEAR"),
+    ("years_7", (True, True, 7), "CLEAR"),
+])
+class TestCheckBankruptcyStatus(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

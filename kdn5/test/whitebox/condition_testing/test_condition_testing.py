@@ -211,5 +211,37 @@ class TestAssessDefaultRecordConditions(unittest.TestCase):
     pass
 
 
+# US-16 check_bankruptcy_status - 5 decision(s)
+#   D1: years_since_discharge < 0   [c1 = years_since_discharge < 0]
+#   D2: is_discharged and not is_bankrupt   [c1 = is_discharged, c2 = not is_bankrupt]
+#   D3: not is_bankrupt   [c1 = not is_bankrupt]
+#   D4: not is_discharged   [c1 = not is_discharged]
+#   D5: years_since_discharge < 6   [c1 = years_since_discharge < 6]
+@truth_table(check_bankruptcy_status, "D1", [
+    ("T", (True, True, -1), ValueError),
+    ("F", (True, True, 0), 'HIGH_RISK'),
+])
+@truth_table(check_bankruptcy_status, "D2", [
+    ("TT", (False, True, 6), ValueError),
+    ("TF", (True, True, 0), 'HIGH_RISK'),
+    ("FT", (False, False, 0), 'CLEAR'),
+    ("FF", (True, False, 0), 'BLOCK'),
+])
+@truth_table(check_bankruptcy_status, "D3", [
+    ("T", (False, False, 0), 'CLEAR'),
+    ("F", (True, True, 0), 'HIGH_RISK'),
+])
+@truth_table(check_bankruptcy_status, "D4", [
+    ("T", (True, False, 0), 'BLOCK'),
+    ("F", (True, True, 0), 'HIGH_RISK'),
+])
+@truth_table(check_bankruptcy_status, "D5", [
+    ("T", (True, True, 0), 'HIGH_RISK'),
+    ("F", (True, True, 6), 'CLEAR'),
+])
+class TestCheckBankruptcyStatusConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

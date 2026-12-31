@@ -1,0 +1,15 @@
+# US-16 check_bankruptcy_status(is_bankrupt, is_discharged, years_since_discharge)
+# As a risk manager, I want bankruptcy records checked, so that we never lend to undischarged bankrupts.
+
+Parameters:
+    Ever bankrupt:
+        yes.
+        no.
+    Discharged:
+        yes.                        [property Discharged]
+        no.
+    Years since discharge:
+        negative.                   [error]
+        under 6.                    [if Discharged]
+        6 or more.                  [if Discharged]
+        not applicable.             [if !Discharged]
