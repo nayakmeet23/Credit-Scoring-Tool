@@ -108,5 +108,15 @@ class TestCheckBankruptcyStatus(unittest.TestCase):
     pass
 
 
+# US-17: D1 negative | D2 cards > 0 | D3 loans > 0 | D4 mortgages > 0
+@cases(calculate_account_mix_score, [
+    ("d1T", (0, 0, -2), ValueError),
+    ("d2T_d3T_d4T", (2, 2, 2), 100),
+    ("d2F_d3F_d4F", (0, 0, 0), 0),
+])
+class TestAccountMixScore(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

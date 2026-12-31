@@ -185,7 +185,16 @@ class CreditHistoryScorer:
         Holding 0 types scores 0, 1 type 50, 2 types 80 and all 3 types 100.
         Raises ValueError for negative counts.
         """
-        raise NotImplementedError("US-17 not implemented yet")
+        if credit_cards < 0 or loans < 0 or mortgages < 0:
+            raise ValueError("Account counts cannot be negative")
+        types_held = 0
+        if credit_cards > 0:
+            types_held += 1
+        if loans > 0:
+            types_held += 1
+        if mortgages > 0:
+            types_held += 1
+        return (0, 50, 80, 100)[types_held]
 
 
     @staticmethod

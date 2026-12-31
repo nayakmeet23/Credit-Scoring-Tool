@@ -108,5 +108,14 @@ class TestCheckBankruptcyStatus(unittest.TestCase):
     pass
 
 
+# US-17: S1 raise | S2-S4 all three increments + return
+@cases(calculate_account_mix_score, [
+    ("s1_raise", (-1, 0, 0), ValueError),
+    ("s2_s4_all_types", (1, 1, 1), 100),
+])
+class TestAccountMixScore(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

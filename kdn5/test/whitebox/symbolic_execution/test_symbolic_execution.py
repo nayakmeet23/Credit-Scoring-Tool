@@ -217,5 +217,28 @@ class TestCheckBankruptcyStatus(unittest.TestCase):
     pass
 
 
+# US-17 symbols: c = credit cards, n = loans, g = mortgages
+MIX_OK = [("c < 0", False), ("n < 0", False), ("g < 0", False)]
+MIX_PATHS = [
+    P("P1", [("c < 0", True)], {"c": -1, "n": 0, "g": 0}, ValueError),
+    P("P2", [("c < 0", False), ("n < 0", True)], {"c": 0, "n": -1, "g": 0}, ValueError),
+    P("P3", [("c < 0", False), ("n < 0", False), ("g < 0", True)], {"c": 0, "n": 0, "g": -1},
+      ValueError),
+]
+for number, (has_c, has_n, has_g) in enumerate(
+        [(t1, t2, t3) for t1 in (True, False) for t2 in (True, False) for t3 in (True, False)]):
+    held = has_c + has_n + has_g
+    MIX_PATHS.append(P(
+        "P{}".format(number + 4),
+        MIX_OK + [("c > 0", has_c), ("n > 0", has_n), ("g > 0", has_g)],
+        {"c": int(has_c), "n": int(has_n), "g": int(has_g)}, (0, 50, 80, 100)[held],
+        symbolic_output="table[{}]".format(held)))
+
+
+@symbolic_cases(calculate_account_mix_score, MIX_PATHS, ["c", "n", "g"])
+class TestAccountMixScore(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

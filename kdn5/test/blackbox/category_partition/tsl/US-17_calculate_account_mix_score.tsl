@@ -1,0 +1,60 @@
+
+Test Case 1  		<error>
+   Credit cards :  negative
+
+
+Test Case 2  		<error>
+   Loans :  negative
+
+
+Test Case 3  		<error>
+   Mortgages :  negative
+
+
+Test Case 4  		(Key = 2.2.2.)
+   Credit cards :  none
+   Loans        :  none
+   Mortgages    :  none
+
+
+Test Case 5  		(Key = 2.2.3.)
+   Credit cards :  none
+   Loans        :  none
+   Mortgages    :  one or more
+
+
+Test Case 6  		(Key = 2.3.2.)
+   Credit cards :  none
+   Loans        :  one or more
+   Mortgages    :  none
+
+
+Test Case 7  		(Key = 2.3.3.)
+   Credit cards :  none
+   Loans        :  one or more
+   Mortgages    :  one or more
+
+
+Test Case 8  		(Key = 3.2.2.)
+   Credit cards :  one or more
+   Loans        :  none
+   Mortgages    :  none
+
+
+Test Case 9  		(Key = 3.2.3.)
+   Credit cards :  one or more
+   Loans        :  none
+   Mortgages    :  one or more
+
+
+Test Case 10 		(Key = 3.3.2.)
+   Credit cards :  one or more
+   Loans        :  one or more
+   Mortgages    :  none
+
+
+Test Case 11 		(Key = 3.3.3.)
+   Credit cards :  one or more
+   Loans        :  one or more
+   Mortgages    :  one or more
+

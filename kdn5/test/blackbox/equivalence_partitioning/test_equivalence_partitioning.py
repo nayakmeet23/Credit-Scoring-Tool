@@ -134,5 +134,18 @@ class TestCheckBankruptcyStatus(unittest.TestCase):
     pass
 
 
+# US-17 calculate_account_mix_score(cards, loans, mortgages)
+# EC1 no accounts | EC2 one type | EC3 two types | EC4 all three types | EC5 negative (I)
+@cases(calculate_account_mix_score, [
+    ("ec1_no_accounts", (0, 0, 0), 0),
+    ("ec2_one_type", (3, 0, 0), 50),
+    ("ec3_two_types", (0, 1, 1), 80),
+    ("ec4_three_types", (1, 2, 1), 100),
+    ("ec5_negative", (0, -1, 0), ValueError),
+])
+class TestAccountMixScore(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

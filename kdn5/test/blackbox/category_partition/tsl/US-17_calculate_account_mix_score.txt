@@ -1,0 +1,16 @@
+# US-17 calculate_account_mix_score(credit_cards, loans, mortgages)
+# As a credit analyst, I want the mix of credit types scored, so that experience with different credit products is recognised.
+
+Parameters:
+    Credit cards:
+        negative.                   [error]
+        none.
+        one or more.
+    Loans:
+        negative.                   [error]
+        none.
+        one or more.
+    Mortgages:
+        negative.                   [error]
+        none.
+        one or more.

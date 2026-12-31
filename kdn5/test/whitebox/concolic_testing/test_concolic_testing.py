@@ -148,5 +148,25 @@ class TestCheckBankruptcyStatus(unittest.TestCase):
         self.assertEqual(explore(self, check_bankruptcy_status, steps), 6)
 
 
+class TestAccountMixScore(unittest.TestCase):
+    """US-17: 11 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((2, 0, 0), 50, "valid & c > 0 & !(n > 0) & !(g > 0)", "negate !(g > 0)"),
+            Step((2, 0, 1), 80, "valid & c > 0 & !(n > 0) & g > 0", "negate !(n > 0)"),
+            Step((2, 1, 1), 100, "valid & c > 0 & n > 0 & g > 0", "negate g > 0"),
+            Step((2, 1, 0), 80, "valid & c > 0 & n > 0 & !(g > 0)", "negate c > 0"),
+            Step((0, 1, 0), 50, "valid & !(c > 0) & n > 0 & !(g > 0)", "negate !(g > 0)"),
+            Step((0, 1, 1), 80, "valid & !(c > 0) & n > 0 & g > 0", "negate n > 0"),
+            Step((0, 0, 1), 50, "valid & !(c > 0) & !(n > 0) & g > 0", "negate g > 0"),
+            Step((0, 0, 0), 0, "valid & no accounts", "negate g >= 0"),
+            Step((0, 0, -1), ValueError, "c >= 0 & n >= 0 & g < 0", "negate n >= 0"),
+            Step((0, -1, -1), ValueError, "c >= 0 & n < 0", "negate c >= 0"),
+            Step((-1, -1, -1), ValueError, "c < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, calculate_account_mix_score, steps), 11)
+
+
 if __name__ == "__main__":
     unittest.main()

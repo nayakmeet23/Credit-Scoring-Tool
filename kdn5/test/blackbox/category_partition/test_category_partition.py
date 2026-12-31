@@ -156,5 +156,23 @@ class TestCheckBankruptcyStatusFrames(unittest.TestCase):
     pass
 
 
+# US-17 calculate_account_mix_score - 11 frames from tsl/US-17_calculate_account_mix_score.tsl
+@tsl_frames(calculate_account_mix_score, os.path.join(TSL, "US-17_calculate_account_mix_score.tsl"), [
+    (1, (-1, 0, 0), ValueError),
+    (2, (2, -1, 0), ValueError),
+    (3, (2, 0, -1), ValueError),
+    (4, (0, 0, 0), 0),
+    (5, (0, 0, 1), 50),
+    (6, (0, 1, 0), 50),
+    (7, (0, 1, 1), 80),
+    (8, (2, 0, 0), 50),
+    (9, (2, 0, 1), 80),
+    (10, (2, 1, 0), 80),
+    (11, (2, 1, 1), 100),
+])
+class TestCalculateAccountMixScoreFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
