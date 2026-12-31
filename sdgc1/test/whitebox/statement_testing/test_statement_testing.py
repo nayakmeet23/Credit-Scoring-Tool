@@ -128,5 +128,16 @@ class TestCreditReport(unittest.TestCase):
     pass
 
 
+# US-36: S1 raise | S2 loop body incl. lowest, highest and approved updates + return
+@cases(calculate_portfolio_statistics, [
+    ("s1_empty", ([],), ValueError),
+    ("s2_loop", ([{"score": 500, "decision": "APPROVE"}],),
+     {"count": 1, "average_score": 500.0, "lowest_score": 500, "highest_score": 500,
+      "approval_rate": 1.0}),
+])
+class TestPortfolioStatistics(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

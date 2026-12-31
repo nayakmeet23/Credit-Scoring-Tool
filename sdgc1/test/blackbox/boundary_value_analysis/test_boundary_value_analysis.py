@@ -148,5 +148,20 @@ class TestCreditReport(unittest.TestCase):
     pass
 
 
+# US-36 boundaries: list size 0/1/2, equal scores
+@cases(calculate_portfolio_statistics, [
+    ("size_0", ([],), ValueError),
+    ("size_1", ([{"score": 0, "decision": "DECLINE"}],),
+     {"count": 1, "average_score": 0.0, "lowest_score": 0, "highest_score": 0,
+      "approval_rate": 0.0}),
+    ("size_2_equal_scores", ([{"score": 999, "decision": "APPROVE"},
+                              {"score": 999, "decision": "APPROVE"}],),
+     {"count": 2, "average_score": 999.0, "lowest_score": 999, "highest_score": 999,
+      "approval_rate": 1.0}),
+])
+class TestPortfolioStatistics(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -128,5 +128,21 @@ class TestCreditReport(unittest.TestCase):
     pass
 
 
+# US-36: D1 empty | D2 loop again | D3 new lowest | D4 new highest | D5 approved
+@cases(calculate_portfolio_statistics, [
+    ("d1T", ([],), ValueError),
+    ("d2T_d3T_d4F_d5F", ([{"score": 600, "decision": "REFER"},
+                          {"score": 400, "decision": "DECLINE"}],),
+     {"count": 2, "average_score": 500.0, "lowest_score": 400, "highest_score": 600,
+      "approval_rate": 0.0}),
+    ("d3F_d4T_d5T", ([{"score": 600, "decision": "APPROVE"},
+                      {"score": 800, "decision": "APPROVE"}],),
+     {"count": 2, "average_score": 700.0, "lowest_score": 600, "highest_score": 800,
+      "approval_rate": 1.0}),
+])
+class TestPortfolioStatistics(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

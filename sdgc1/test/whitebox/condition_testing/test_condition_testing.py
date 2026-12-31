@@ -318,5 +318,74 @@ class TestFormatCreditReportConditions(unittest.TestCase):
     pass
 
 
+# US-36 calculate_portfolio_statistics - 4 decision(s)
+#   D1: not results   [c1 = not results]
+#   D2: lowest is None or score < lowest   [c1 = lowest is None, c2 = score < lowest]
+#   D3: highest is None or score > highest   [c1 = highest is None, c2 = score > highest]
+#   D4: result["decision"] == "APPROVE"   [c1 = result["decision"] == "APPROVE"]
+@truth_table(calculate_portfolio_statistics, "D1", [
+    ("T", ([],), ValueError),
+    ("F", ([{'score': 0, 'decision': 'DECLINE'}],), {'approval_rate': 0.0,
+         'average_score': 0.0,
+         'count': 1,
+         'highest_score': 0,
+         'lowest_score': 0}),
+])
+@truth_table(calculate_portfolio_statistics, "D2", [
+    ("FT", ([{'score': 556, 'decision': 'DECLINE'}, {'score': 215, 'decision': 'REFER'}],), {'approval_rate': 0.0,
+         'average_score': 385.5,
+         'count': 2,
+         'highest_score': 556,
+         'lowest_score': 215}),
+    ("FF", ([{'score': 49, 'decision': 'APPROVE'}, {'score': 995, 'decision': 'REFER'}],), {'approval_rate': 0.5,
+         'average_score': 522.0,
+         'count': 2,
+         'highest_score': 995,
+         'lowest_score': 49}),
+    ("T?", ([{'score': 0, 'decision': 'DECLINE'}],), {'approval_rate': 0.0,
+         'average_score': 0.0,
+         'count': 1,
+         'highest_score': 0,
+         'lowest_score': 0}),
+], infeasible={
+    "TF": "c1 True only on the first result (lowest is None); score < None raises TypeError, so c2 has no value there - Python short-circuits it (seen as T?)",
+    "TT": "c1 True only on the first result (lowest is None); score < None raises TypeError, so c2 has no value there - Python short-circuits it (seen as T?)",
+})
+@truth_table(calculate_portfolio_statistics, "D3", [
+    ("FT", ([{'score': 49, 'decision': 'APPROVE'}, {'score': 995, 'decision': 'REFER'}],), {'approval_rate': 0.5,
+         'average_score': 522.0,
+         'count': 2,
+         'highest_score': 995,
+         'lowest_score': 49}),
+    ("FF", ([{'score': 556, 'decision': 'DECLINE'}, {'score': 215, 'decision': 'REFER'}],), {'approval_rate': 0.0,
+         'average_score': 385.5,
+         'count': 2,
+         'highest_score': 556,
+         'lowest_score': 215}),
+    ("T?", ([{'score': 0, 'decision': 'DECLINE'}],), {'approval_rate': 0.0,
+         'average_score': 0.0,
+         'count': 1,
+         'highest_score': 0,
+         'lowest_score': 0}),
+], infeasible={
+    "TF": "c1 True only on the first result (highest is None); score > None raises TypeError, so c2 has no value there - Python short-circuits it (seen as T?)",
+    "TT": "c1 True only on the first result (highest is None); score > None raises TypeError, so c2 has no value there - Python short-circuits it (seen as T?)",
+})
+@truth_table(calculate_portfolio_statistics, "D4", [
+    ("T", ([{'score': 880, 'decision': 'APPROVE'}],), {'approval_rate': 1.0,
+         'average_score': 880.0,
+         'count': 1,
+         'highest_score': 880,
+         'lowest_score': 880}),
+    ("F", ([{'score': 0, 'decision': 'DECLINE'}],), {'approval_rate': 0.0,
+         'average_score': 0.0,
+         'count': 1,
+         'highest_score': 0,
+         'lowest_score': 0}),
+])
+class TestCalculatePortfolioStatisticsConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

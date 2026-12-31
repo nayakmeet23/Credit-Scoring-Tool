@@ -281,5 +281,52 @@ class TestCreditReport(unittest.TestCase):
     pass
 
 
+# US-36 calculate_portfolio_statistics(R) - loop unrolled to 2 iterations
+EMPTY, A0, MORE, END = "not R", "R[0]['decision'] == 'APPROVE'", "len(R) >= 2", "len(R) >= 3"
+LT, GT, A1 = "R[1]['score'] < R[0]['score']", "R[1]['score'] > R[0]['score']", \
+    "R[1]['decision'] == 'APPROVE'"
+
+
+def _results(first, second=None):
+    items = [{"score": first[0], "decision": first[1]}]
+    if second:
+        items.append({"score": second[0], "decision": second[1]})
+    return {"R": items}
+
+
+def _stats(scores, approved):
+    return {"count": len(scores), "average_score": round(sum(scores) / len(scores), 1),
+            "lowest_score": min(scores), "highest_score": max(scores),
+            "approval_rate": round(approved / len(scores), 3)}
+
+
+PORTFOLIO_PATHS = [P("P1", [(EMPTY, True)], {"R": []}, ValueError)]
+_number = 2
+for _a0 in (True, False):
+    _d0 = "APPROVE" if _a0 else "REFER"
+    PORTFOLIO_PATHS.append(P("P{}".format(_number), [(EMPTY, False), (A0, _a0), (MORE, False)],
+                             _results((700, _d0)), _stats([700], int(_a0))))
+    _number += 1
+for _a0 in (True, False):
+    _d0 = "APPROVE" if _a0 else "REFER"
+    _prefix = [(EMPTY, False), (A0, _a0), (MORE, True)]
+    for _order, _second, _conds in [("lower", 500, [(LT, True), (GT, False)]),
+                                    ("higher", 900, [(LT, False), (GT, True)]),
+                                    ("equal", 700, [(LT, False), (GT, False)])]:
+        for _a1 in (True, False):
+            _d1 = "APPROVE" if _a1 else "DECLINE"
+            PORTFOLIO_PATHS.append(P(
+                "P{}".format(_number), _prefix + _conds + [(A1, _a1), (END, False)],
+                _results((700, _d0), (_second, _d1)), _stats([700, _second], int(_a0) + int(_a1))))
+            _number += 1
+    PORTFOLIO_PATHS.append(X("X{}".format(1 if _a0 else 2), _prefix + [(LT, True), (GT, True)],
+                             "R[1] < R[0] contradicts R[1] > R[0]"))
+
+
+@symbolic_cases(calculate_portfolio_statistics, PORTFOLIO_PATHS, ["R"])
+class TestPortfolioStatistics(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

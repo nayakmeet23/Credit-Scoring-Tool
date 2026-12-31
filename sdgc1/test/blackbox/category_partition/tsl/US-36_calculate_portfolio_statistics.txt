@@ -1,0 +1,12 @@
+# US-36 calculate_portfolio_statistics(results)
+# As a risk manager, I want portfolio statistics across assessments, so that I can monitor approval rates and score levels.
+
+Parameters:
+    Number of results:
+        none.                       [error]
+        one.
+        several.                    [property Several]
+    Decisions:
+        all APPROVE.
+        mixed.                      [if Several]
+        no APPROVE.

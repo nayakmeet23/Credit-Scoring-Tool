@@ -1,0 +1,29 @@
+
+Test Case 1  		<error>
+   Number of results :  none
+
+
+Test Case 2  		(Key = 2.1.)
+   Number of results :  one
+   Decisions         :  all APPROVE
+
+
+Test Case 3  		(Key = 2.3.)
+   Number of results :  one
+   Decisions         :  no APPROVE
+
+
+Test Case 4  		(Key = 3.1.)
+   Number of results :  several
+   Decisions         :  all APPROVE
+
+
+Test Case 5  		(Key = 3.2.)
+   Number of results :  several
+   Decisions         :  mixed
+
+
+Test Case 6  		(Key = 3.3.)
+   Number of results :  several
+   Decisions         :  no APPROVE
+

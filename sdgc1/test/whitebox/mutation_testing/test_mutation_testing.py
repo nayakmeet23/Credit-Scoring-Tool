@@ -29,5 +29,14 @@ class TestKillMaxLoanMutants(unittest.TestCase):
         self.assertEqual(calculate_max_loan_amount("EXCELLENT", 5000, 2000), 1000)
 
 
+class TestKillPortfolioMutants(unittest.TestCase):
+
+    def test_kills_average_round_1_to_2(self):
+        """Mutant `round(total / count, 2)` - the average (5 / 3) is shown with one decimal."""
+        results = [{"score": 1, "decision": "APPROVE"}, {"score": 2, "decision": "DECLINE"},
+                   {"score": 2, "decision": "DECLINE"}]
+        self.assertEqual(calculate_portfolio_statistics(results)["average_score"], 1.7)
+
+
 if __name__ == "__main__":
     unittest.main()
