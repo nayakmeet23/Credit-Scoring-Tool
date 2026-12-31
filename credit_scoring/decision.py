@@ -175,7 +175,16 @@ class LendingDecisionEngine:
         ADVERSE_CREDIT_HISTORY (RECENT or SEVERE defaults). If none applies the
         decline was caused by lending policy (POLICY_RULES).
         """
-        raise NotImplementedError("US-34 not implemented yet")
+        reasons = []
+        if score < 561:
+            reasons.append("LOW_CREDIT_SCORE")
+        if dti >= 0.45:
+            reasons.append("HIGH_DEBT_TO_INCOME")
+        if default_category in ("RECENT", "SEVERE"):
+            reasons.append("ADVERSE_CREDIT_HISTORY")
+        if not reasons:
+            reasons.append("POLICY_RULES")
+        return reasons
 
 
     @staticmethod

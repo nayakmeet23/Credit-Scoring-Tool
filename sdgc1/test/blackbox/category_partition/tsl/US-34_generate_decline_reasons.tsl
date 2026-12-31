@@ -1,0 +1,56 @@
+
+Test Case 1  		<single>
+   Default record :  HISTORIC
+
+
+Test Case 2  		<single>
+   Default record :  SEVERE
+
+
+Test Case 3  		(Key = 1.1.1.)
+   Score          :  under 561
+   DTI            :  under 45 percent
+   Default record :  CLEAN
+
+
+Test Case 4  		(Key = 1.1.2.)
+   Score          :  under 561
+   DTI            :  under 45 percent
+   Default record :  RECENT
+
+
+Test Case 5  		(Key = 1.2.1.)
+   Score          :  under 561
+   DTI            :  45 percent or more
+   Default record :  CLEAN
+
+
+Test Case 6  		(Key = 1.2.2.)
+   Score          :  under 561
+   DTI            :  45 percent or more
+   Default record :  RECENT
+
+
+Test Case 7  		(Key = 2.1.1.)
+   Score          :  561 or more
+   DTI            :  under 45 percent
+   Default record :  CLEAN
+
+
+Test Case 8  		(Key = 2.1.2.)
+   Score          :  561 or more
+   DTI            :  under 45 percent
+   Default record :  RECENT
+
+
+Test Case 9  		(Key = 2.2.1.)
+   Score          :  561 or more
+   DTI            :  45 percent or more
+   Default record :  CLEAN
+
+
+Test Case 10 		(Key = 2.2.2.)
+   Score          :  561 or more
+   DTI            :  45 percent or more
+   Default record :  RECENT
+

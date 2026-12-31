@@ -100,5 +100,15 @@ class TestManualOverride(unittest.TestCase):
     pass
 
 
+# US-34: S1-S3 append all three reasons | S4 POLICY_RULES
+@cases(generate_decline_reasons, [
+    ("s1_s3_all", (100, 0.9, "SEVERE"),
+     ["LOW_CREDIT_SCORE", "HIGH_DEBT_TO_INCOME", "ADVERSE_CREDIT_HISTORY"]),
+    ("s4_policy", (900, 0.1, "CLEAN"), ["POLICY_RULES"]),
+])
+class TestDeclineReasons(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

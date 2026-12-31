@@ -144,5 +144,20 @@ class TestManualOverride(unittest.TestCase):
                 self.assertEqual(apply_manual_override(system, override, level, reason), override)
 
 
+class TestDeclineReasons(unittest.TestCase):
+    """US-34: oracle = reasons are exactly the rules that fire (or POLICY_RULES)."""
+
+    def test_random_declines(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            score, dti = rng.randint(0, 999), round(rng.uniform(0, 1), 3)
+            category = rng.choice(["CLEAN", "HISTORIC", "RECENT", "SEVERE"])
+            expected = [code for code, fired in [
+                ("LOW_CREDIT_SCORE", score < 561), ("HIGH_DEBT_TO_INCOME", dti >= 0.45),
+                ("ADVERSE_CREDIT_HISTORY", category in ("RECENT", "SEVERE"))] if fired]
+            self.assertEqual(generate_decline_reasons(score, dti, category),
+                             expected or ["POLICY_RULES"])
+
+
 if __name__ == "__main__":
     unittest.main()

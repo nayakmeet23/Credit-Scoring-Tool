@@ -130,5 +130,20 @@ class TestManualOverride(unittest.TestCase):
     pass
 
 
+# US-34 generate_decline_reasons(score, dti, default_category)
+# EC1 low score only | EC2 high DTI only | EC3 adverse history only | EC4 all reasons
+# EC5 no reason (policy)
+@cases(generate_decline_reasons, [
+    ("ec1_low_score", (500, 0.2, "CLEAN"), ["LOW_CREDIT_SCORE"]),
+    ("ec2_high_dti", (700, 0.5, "CLEAN"), ["HIGH_DEBT_TO_INCOME"]),
+    ("ec3_adverse", (700, 0.2, "RECENT"), ["ADVERSE_CREDIT_HISTORY"]),
+    ("ec4_all", (400, 0.7, "SEVERE"),
+     ["LOW_CREDIT_SCORE", "HIGH_DEBT_TO_INCOME", "ADVERSE_CREDIT_HISTORY"]),
+    ("ec5_policy", (700, 0.2, "HISTORIC"), ["POLICY_RULES"]),
+])
+class TestDeclineReasons(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -101,5 +101,15 @@ class TestManualOverride(unittest.TestCase):
     pass
 
 
+# US-34: D1 low score | D2 high DTI | D3 adverse | D4 no reasons
+@cases(generate_decline_reasons, [
+    ("d1T_d2T_d3T_d4F", (400, 0.5, "RECENT"),
+     ["LOW_CREDIT_SCORE", "HIGH_DEBT_TO_INCOME", "ADVERSE_CREDIT_HISTORY"]),
+    ("d1F_d2F_d3F_d4T", (600, 0.4, "HISTORIC"), ["POLICY_RULES"]),
+])
+class TestDeclineReasons(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

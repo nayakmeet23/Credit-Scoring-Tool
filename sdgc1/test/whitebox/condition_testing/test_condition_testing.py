@@ -248,5 +248,30 @@ class TestApplyManualOverrideConditions(unittest.TestCase):
     pass
 
 
+# US-34 generate_decline_reasons - 4 decision(s)
+#   D1: score < 561   [c1 = score < 561]
+#   D2: dti >= 0.45   [c1 = dti >= 0.45]
+#   D3: default_category in ("RECENT", "SEVERE")   [c1 = default_category in ("RECENT", "SEVERE")]
+#   D4: not reasons   [c1 = not reasons]
+@truth_table(generate_decline_reasons, "D1", [
+    ("T", (7, 0.33, 'CLEAN'), ['LOW_CREDIT_SCORE']),
+    ("F", (561, 0.1, 'CLEAN'), ['POLICY_RULES']),
+])
+@truth_table(generate_decline_reasons, "D2", [
+    ("T", (650, 0.5, 'CLEAN'), ['HIGH_DEBT_TO_INCOME']),
+    ("F", (7, 0.33, 'CLEAN'), ['LOW_CREDIT_SCORE']),
+])
+@truth_table(generate_decline_reasons, "D3", [
+    ("T", (450, 0.3, 'SEVERE'), ['LOW_CREDIT_SCORE', 'ADVERSE_CREDIT_HISTORY']),
+    ("F", (7, 0.33, 'CLEAN'), ['LOW_CREDIT_SCORE']),
+])
+@truth_table(generate_decline_reasons, "D4", [
+    ("T", (561, 0.1, 'CLEAN'), ['POLICY_RULES']),
+    ("F", (7, 0.33, 'CLEAN'), ['LOW_CREDIT_SCORE']),
+])
+class TestGenerateDeclineReasonsConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

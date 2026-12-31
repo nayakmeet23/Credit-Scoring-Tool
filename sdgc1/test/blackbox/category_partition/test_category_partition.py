@@ -170,5 +170,22 @@ class TestApplyManualOverrideFrames(unittest.TestCase):
     pass
 
 
+# US-34 generate_decline_reasons - 10 frames from tsl/US-34_generate_decline_reasons.tsl
+@tsl_frames(generate_decline_reasons, os.path.join(TSL, "US-34_generate_decline_reasons.tsl"), [
+    (1, (600, 0.3, 'HISTORIC'), ['POLICY_RULES']),
+    (2, (600, 0.3, 'SEVERE'), ['ADVERSE_CREDIT_HISTORY']),
+    (3, (500, 0.3, 'CLEAN'), ['LOW_CREDIT_SCORE']),
+    (4, (500, 0.3, 'RECENT'), ['LOW_CREDIT_SCORE', 'ADVERSE_CREDIT_HISTORY']),
+    (5, (500, 0.5, 'CLEAN'), ['LOW_CREDIT_SCORE', 'HIGH_DEBT_TO_INCOME']),
+    (6, (500, 0.5, 'RECENT'), ['LOW_CREDIT_SCORE', 'HIGH_DEBT_TO_INCOME', 'ADVERSE_CREDIT_HISTORY']),
+    (7, (600, 0.3, 'CLEAN'), ['POLICY_RULES']),
+    (8, (600, 0.3, 'RECENT'), ['ADVERSE_CREDIT_HISTORY']),
+    (9, (600, 0.5, 'CLEAN'), ['HIGH_DEBT_TO_INCOME']),
+    (10, (600, 0.5, 'RECENT'), ['HIGH_DEBT_TO_INCOME', 'ADVERSE_CREDIT_HISTORY']),
+])
+class TestGenerateDeclineReasonsFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
