@@ -243,5 +243,36 @@ class TestCheckBankruptcyStatusConditions(unittest.TestCase):
     pass
 
 
+# US-17 calculate_account_mix_score - 4 decision(s)
+#   D1: credit_cards < 0 or loans < 0 or mortgages < 0   [c1 = credit_cards < 0, c2 = loans < 0, c3 = mortgages < 0]
+#   D2: credit_cards > 0   [c1 = credit_cards > 0]
+#   D3: loans > 0   [c1 = loans > 0]
+#   D4: mortgages > 0   [c1 = mortgages > 0]
+@truth_table(calculate_account_mix_score, "D1", [
+    ("TTT", (-1, -1, -1), ValueError),
+    ("TTF", (-1, -1, 4), ValueError),
+    ("TFT", (-1, 3, -1), ValueError),
+    ("TFF", (-1, 0, 0), ValueError),
+    ("FTT", (1, -1, -1), ValueError),
+    ("FTF", (1, -1, 1), ValueError),
+    ("FFT", (1, 1, -1), ValueError),
+    ("FFF", (0, 0, 0), 0),
+])
+@truth_table(calculate_account_mix_score, "D2", [
+    ("T", (1, 0, 0), 50),
+    ("F", (0, 0, 0), 0),
+])
+@truth_table(calculate_account_mix_score, "D3", [
+    ("T", (0, 1, 0), 50),
+    ("F", (0, 0, 0), 0),
+])
+@truth_table(calculate_account_mix_score, "D4", [
+    ("T", (0, 0, 1), 50),
+    ("F", (0, 0, 0), 0),
+])
+class TestCalculateAccountMixScoreConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

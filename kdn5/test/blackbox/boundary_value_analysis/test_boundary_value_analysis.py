@@ -134,5 +134,18 @@ class TestCheckBankruptcyStatus(unittest.TestCase):
     pass
 
 
+# US-17 boundaries: each count at -1 / 0 / 1
+@cases(calculate_account_mix_score, [
+    ("cards_minus_1", (-1, 0, 0), ValueError),
+    ("all_0", (0, 0, 0), 0),
+    ("cards_1", (1, 0, 0), 50),
+    ("loans_1", (0, 1, 0), 50),
+    ("mortgages_1", (0, 0, 1), 50),
+    ("mortgages_minus_1", (1, 1, -1), ValueError),
+])
+class TestAccountMixScore(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

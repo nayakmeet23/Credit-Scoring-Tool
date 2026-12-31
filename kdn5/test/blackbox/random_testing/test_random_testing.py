@@ -158,5 +158,20 @@ class TestCheckBankruptcyStatus(unittest.TestCase):
             self.assertEqual(status == "HIGH_RISK", bankrupt and discharged and years < 6)
 
 
+class TestAccountMixScore(unittest.TestCase):
+    """US-17: oracle = score depends only on how many types are held."""
+
+    def test_random_accounts(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            counts = [rng.randint(-1, 4) for _ in range(3)]
+            if min(counts) < 0:
+                with self.assertRaises(ValueError):
+                    calculate_account_mix_score(*counts)
+                continue
+            held = sum(1 for count in counts if count > 0)
+            self.assertEqual(calculate_account_mix_score(*counts), [0, 50, 80, 100][held])
+
+
 if __name__ == "__main__":
     unittest.main()
