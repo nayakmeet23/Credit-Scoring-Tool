@@ -289,5 +289,30 @@ class TestMonthlyRepayment(unittest.TestCase):
     pass
 
 
+# US-27 assess_affordability(q, a, t)
+Q_OK = [("q <= 0", False), ("a < 0", False), ("t < 0", False), ("t >= 0.60", False)]
+AFFORD_PATHS = [
+    P("P1", [("q <= 0", True)], {"q": 0, "a": 100, "t": 0.1}, ValueError),
+    P("P2", [("q <= 0", False), ("a < 0", True)], {"q": 1, "a": -1, "t": 0.1}, ValueError),
+    P("P3", Q_OK[:2] + [("t < 0", True)], {"q": 1, "a": 100, "t": -0.1}, ValueError),
+    P("P4", Q_OK[:3] + [("t >= 0.60", True)], {"q": 1, "a": 100, "t": 0.7}, "UNAFFORDABLE"),
+    P("P5", Q_OK + [("q <= a * 0.8", True), ("t < 0.35", True)], {"q": 50, "a": 100, "t": 0.1},
+      "AFFORDABLE"),
+    P("P6", Q_OK + [("q <= a * 0.8", True), ("t < 0.35", False), ("q <= a", True)],
+      {"q": 50, "a": 100, "t": 0.5}, "STRETCHED"),
+    X("X1", Q_OK + [("q <= a * 0.8", True), ("t < 0.35", False), ("q <= a", False)],
+      "q <= 0.8a with a >= 0 always gives q <= a"),
+    P("P7", Q_OK + [("q <= a * 0.8", False), ("q <= a", True)], {"q": 90, "a": 100, "t": 0.1},
+      "STRETCHED"),
+    P("P8", Q_OK + [("q <= a * 0.8", False), ("q <= a", False)], {"q": 110, "a": 100, "t": 0.1},
+      "UNAFFORDABLE"),
+]
+
+
+@symbolic_cases(assess_affordability, AFFORD_PATHS, ["q", "a", "t"])
+class TestAssessAffordability(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

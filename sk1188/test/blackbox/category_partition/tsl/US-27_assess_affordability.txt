@@ -1,0 +1,17 @@
+# US-27 assess_affordability(requested_payment, max_affordable_payment, dti)
+# As an underwriter, I want each loan classed as affordable, stretched or unaffordable, so that we lend responsibly (FCA affordability rules).
+
+Parameters:
+    Requested payment:
+        zero or negative.           [error]
+        within 80 percent of maximum.
+        80 to 100 percent of maximum.
+        above maximum.
+    Maximum affordable:
+        negative.                   [error]
+        known.
+    DTI:
+        negative.                   [error]
+        under 35 percent.
+        35 to under 60 percent.
+        60 percent or more.

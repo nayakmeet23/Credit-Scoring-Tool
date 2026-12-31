@@ -180,5 +180,24 @@ class TestCalculateMonthlyRepaymentFrames(unittest.TestCase):
     pass
 
 
+# US-27 assess_affordability - 12 frames from tsl/US-27_assess_affordability.tsl
+@tsl_frames(assess_affordability, os.path.join(TSL, "US-27_assess_affordability.tsl"), [
+    (1, (0, 1000, 0.2), ValueError),
+    (2, (500, -1, 0.2), ValueError),
+    (3, (500, 1000, -0.1), ValueError),
+    (4, (500, 1000, 0.2), 'AFFORDABLE'),
+    (5, (500, 1000, 0.4), 'STRETCHED'),
+    (6, (500, 1000, 0.7), 'UNAFFORDABLE'),
+    (7, (900, 1000, 0.2), 'STRETCHED'),
+    (8, (900, 1000, 0.4), 'STRETCHED'),
+    (9, (900, 1000, 0.7), 'UNAFFORDABLE'),
+    (10, (1200, 1000, 0.2), 'UNAFFORDABLE'),
+    (11, (1200, 1000, 0.4), 'UNAFFORDABLE'),
+    (12, (1200, 1000, 0.7), 'UNAFFORDABLE'),
+])
+class TestAssessAffordabilityFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

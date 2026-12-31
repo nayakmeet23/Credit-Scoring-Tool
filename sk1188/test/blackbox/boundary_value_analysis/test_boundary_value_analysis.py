@@ -151,5 +151,22 @@ class TestMonthlyRepayment(unittest.TestCase):
     pass
 
 
+# US-27 boundaries: payment = 80% of max, payment = max, DTI 0.35 and 0.60
+@cases(assess_affordability, [
+    ("payment_0", (0, 500, 0.1), ValueError),
+    ("payment_80_percent", (400, 500, 0.1), "AFFORDABLE"),
+    ("payment_80_percent_plus_1", (401, 500, 0.1), "STRETCHED"),
+    ("payment_equals_max", (500, 500, 0.1), "STRETCHED"),
+    ("payment_max_plus_1", (501, 500, 0.1), "UNAFFORDABLE"),
+    ("dti_0_3499", (100, 500, 0.3499), "AFFORDABLE"),
+    ("dti_0_35", (100, 500, 0.35), "STRETCHED"),
+    ("dti_0_5999", (100, 500, 0.5999), "STRETCHED"),
+    ("dti_0_60", (100, 500, 0.60), "UNAFFORDABLE"),
+    ("max_0", (1, 0, 0.1), "UNAFFORDABLE"),
+])
+class TestAssessAffordability(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

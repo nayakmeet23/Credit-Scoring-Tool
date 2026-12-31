@@ -117,5 +117,17 @@ class TestMonthlyRepayment(unittest.TestCase):
     pass
 
 
+# US-27: S1 raise | S2 UNAFFORDABLE (DTI) | S3 AFFORDABLE | S4 STRETCHED | S5 UNAFFORDABLE
+@cases(assess_affordability, [
+    ("s1_raise", (0, 0, 0), ValueError),
+    ("s2_dti", (1, 100, 0.6), "UNAFFORDABLE"),
+    ("s3_affordable", (50, 100, 0.1), "AFFORDABLE"),
+    ("s4_stretched", (90, 100, 0.1), "STRETCHED"),
+    ("s5_too_much", (110, 100, 0.1), "UNAFFORDABLE"),
+])
+class TestAssessAffordability(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
