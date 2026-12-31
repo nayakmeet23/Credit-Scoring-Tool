@@ -118,5 +118,17 @@ class TestMonthlyRepayment(unittest.TestCase):
     pass
 
 
+# US-27: D1 invalid | D2 DTI >= 60% | D3 comfortable | D4 within max
+@cases(assess_affordability, [
+    ("d1T", (100, 100, -1), ValueError),
+    ("d1F_d2T", (100, 100, 0.7), "UNAFFORDABLE"),
+    ("d2F_d3T", (70, 100, 0.2), "AFFORDABLE"),
+    ("d3F_d4T", (95, 100, 0.2), "STRETCHED"),
+    ("d3F_d4F", (105, 100, 0.2), "UNAFFORDABLE"),
+])
+class TestAssessAffordability(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

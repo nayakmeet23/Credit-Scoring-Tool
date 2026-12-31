@@ -152,5 +152,22 @@ class TestMonthlyRepayment(unittest.TestCase):
     pass
 
 
+# US-27 assess_affordability(requested, max_affordable, dti)
+# EC1 comfortable (<= 80% of max, DTI < 35%) | EC2 within max but > 80% | EC3 within 80%
+# but DTI 35-60% | EC4 above max | EC5 DTI 60%+ | EC6 invalid input (I)
+@cases(assess_affordability, [
+    ("ec1_affordable", (200, 500, 0.2), "AFFORDABLE"),
+    ("ec2_stretched_payment", (450, 500, 0.2), "STRETCHED"),
+    ("ec3_stretched_dti", (200, 500, 0.4), "STRETCHED"),
+    ("ec4_above_max", (600, 500, 0.2), "UNAFFORDABLE"),
+    ("ec5_dti_too_high", (100, 500, 0.65), "UNAFFORDABLE"),
+    ("ec6_zero_payment", (0, 500, 0.2), ValueError),
+    ("ec6_negative_max", (100, -1, 0.2), ValueError),
+    ("ec6_negative_dti", (100, 500, -0.1), ValueError),
+])
+class TestAssessAffordability(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

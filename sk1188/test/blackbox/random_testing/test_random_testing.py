@@ -178,5 +178,26 @@ class TestMonthlyRepayment(unittest.TestCase):
             self.assertLess(abs(balance), 0.01 * term * (1 + rate / 100.0) ** (term / 12.0) + 1)
 
 
+class TestAssessAffordability(unittest.TestCase):
+    """US-27: oracle = independent rules."""
+
+    def test_random_cases(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            payment, maximum = rng.randint(-10, 1200), rng.randint(-10, 1000)
+            dti = round(rng.uniform(-0.1, 0.9), 3)
+            if payment <= 0 or maximum < 0 or dti < 0:
+                with self.assertRaises(ValueError):
+                    assess_affordability(payment, maximum, dti)
+                continue
+            if dti >= 0.60 or payment > maximum:
+                expected = "UNAFFORDABLE"
+            elif payment <= 0.8 * maximum and dti < 0.35:
+                expected = "AFFORDABLE"
+            else:
+                expected = "STRETCHED"
+            self.assertEqual(assess_affordability(payment, maximum, dti), expected)
+
+
 if __name__ == "__main__":
     unittest.main()

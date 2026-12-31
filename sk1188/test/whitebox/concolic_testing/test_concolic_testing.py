@@ -166,5 +166,24 @@ class TestMonthlyRepayment(unittest.TestCase):
         self.assertEqual(explore(self, calculate_monthly_repayment, steps), 6)
 
 
+class TestAssessAffordability(unittest.TestCase):
+    """US-27: 8 feasible paths (1 UNSAT branch)."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((250, 400, 0.2), "AFFORDABLE", "valid & t < .6 & q <= .8a & t < .35",
+                 "negate t < .35"),
+            Step((250, 400, 0.45), "STRETCHED", "... & q <= .8a & t >= .35 & q <= a (q > a UNSAT)",
+                 "negate q <= .8a"),
+            Step((380, 400, 0.45), "STRETCHED", "... & q > .8a & q <= a", "negate q <= a"),
+            Step((420, 400, 0.45), "UNAFFORDABLE", "... & q > .8a & q > a", "negate t < .6"),
+            Step((420, 400, 0.75), "UNAFFORDABLE", "valid & t >= .6", "negate t >= 0"),
+            Step((420, 400, -0.75), ValueError, "q > 0 & a >= 0 & t < 0", "negate a >= 0"),
+            Step((420, -400, -0.75), ValueError, "q > 0 & a < 0", "negate q > 0"),
+            Step((-420, -400, -0.75), ValueError, "q <= 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, assess_affordability, steps), 8)
+
+
 if __name__ == "__main__":
     unittest.main()

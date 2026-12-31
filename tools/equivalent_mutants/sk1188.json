@@ -1,0 +1,79 @@
+[
+  {
+    "function": "calculate_monthly_net_income",
+    "line": 80,
+    "operator": "ROR",
+    "change": "> -> >=",
+    "reason": "at exactly 100,000 the allowance taper removes (100,000 - 100,000) / 2 = 0"
+  },
+  {
+    "function": "calculate_monthly_net_income",
+    "line": 83,
+    "operator": "ROR",
+    "change": "<= -> <",
+    "reason": "at the band edge (taxable = 37,700) the basic and higher rate formulas give the same tax"
+  },
+  {
+    "function": "calculate_monthly_net_income",
+    "line": 90,
+    "operator": "ROR",
+    "change": "<= -> <",
+    "reason": "at exactly 12,570 National Insurance is 8% of 0 = 0 either way"
+  },
+  {
+    "function": "calculate_monthly_net_income",
+    "line": 85,
+    "operator": "ROR",
+    "change": "<= -> <",
+    "reason": "at the band edge (taxable = 125,140) the higher and additional rate formulas give the same tax"
+  },
+  {
+    "function": "calculate_monthly_net_income",
+    "line": 92,
+    "operator": "ROR",
+    "change": "<= -> <",
+    "reason": "at exactly 50,270 both National Insurance formulas give the same amount"
+  },
+  {
+    "function": "score_employment_stability",
+    "line": 125,
+    "operator": "CR",
+    "change": "0 -> 1",
+    "reason": "the lowest possible score is 5 (TEMPORARY 20 - 15), so the floor max(0, points) never changes the result"
+  },
+  {
+    "function": "score_employment_stability",
+    "line": 125,
+    "operator": "CR",
+    "change": "0 -> -1",
+    "reason": "the lowest possible score is 5 (TEMPORARY 20 - 15), so the floor max(0, points) never changes the result"
+  },
+  {
+    "function": "calculate_debt_to_income_ratio",
+    "line": 144,
+    "operator": "ROR",
+    "change": "> -> >=",
+    "reason": "a ratio of exactly 10.0 is capped to 10.0, which it already is"
+  },
+  {
+    "function": "calculate_max_affordable_payment",
+    "line": 204,
+    "operator": "ROR",
+    "change": "<= -> <",
+    "reason": "with 0 disposable income the next check (affordable < 25) also returns 0.0"
+  },
+  {
+    "function": "calculate_max_affordable_payment",
+    "line": 204,
+    "operator": "CR",
+    "change": "0 -> 1",
+    "reason": "any income up to 1 gives an affordable amount under 25, which also returns 0.0"
+  },
+  {
+    "function": "calculate_max_affordable_payment",
+    "line": 204,
+    "operator": "CR",
+    "change": "0 -> -1",
+    "reason": "an income between -1 and 0 gives an affordable amount under 25, which also returns 0.0"
+  }
+]

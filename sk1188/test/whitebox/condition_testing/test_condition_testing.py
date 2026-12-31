@@ -276,5 +276,38 @@ class TestCalculateMonthlyRepaymentConditions(unittest.TestCase):
     pass
 
 
+# US-27 assess_affordability - 4 decision(s)
+#   D1: requested_payment <= 0 or max_affordable_payment < 0 or dti < 0   [c1 = requested_payment <= 0, c2 = max_affordable_payment < 0, c3 = dti < 0]
+#   D2: dti >= 0.60   [c1 = dti >= 0.60]
+#   D3: requested_payment <= max_affordable_payment * 0.8 and dti < 0.35   [c1 = requested_payment <= max_affordable_payment * 0.8, c2 = dti < 0.35]
+#   D4: requested_payment <= max_affordable_payment   [c1 = requested_payment <= max_affordable_payment]
+@truth_table(assess_affordability, "D1", [
+    ("TTT", (-420, -400, -0.75), ValueError),
+    ("TFF", (0, 0, 0), ValueError),
+    ("FTT", (420, -400, -0.75), ValueError),
+    ("FTF", (1, -1, 0.1), ValueError),
+    ("FFT", (1, 10, -0.1), ValueError),
+    ("FFF", (1, 0, 0.1), 'UNAFFORDABLE'),
+    ("TTF", (0, -1, 0.2), ValueError),
+    ("TFT", (0, 100, -0.1), ValueError),
+])
+@truth_table(assess_affordability, "D2", [
+    ("T", (1, 10, 0.6), 'UNAFFORDABLE'),
+    ("F", (1, 0, 0.1), 'UNAFFORDABLE'),
+])
+@truth_table(assess_affordability, "D3", [
+    ("TT", (8, 10, 0.34), 'AFFORDABLE'),
+    ("TF", (8, 10, 0.35), 'STRETCHED'),
+    ("FT", (1, 0, 0.1), 'UNAFFORDABLE'),
+    ("FF", (778, 8, 0.43), 'UNAFFORDABLE'),
+])
+@truth_table(assess_affordability, "D4", [
+    ("T", (9, 10, 0.1), 'STRETCHED'),
+    ("F", (1, 0, 0.1), 'UNAFFORDABLE'),
+])
+class TestAssessAffordabilityConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

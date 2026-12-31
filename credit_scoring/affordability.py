@@ -240,4 +240,12 @@ class AffordabilityCalculator:
 
         Raises ValueError for a non-positive payment or negative values.
         """
-        raise NotImplementedError("US-27 not implemented yet")
+        if requested_payment <= 0 or max_affordable_payment < 0 or dti < 0:
+            raise ValueError("Invalid affordability inputs")
+        if dti >= 0.60:
+            return "UNAFFORDABLE"
+        if requested_payment <= max_affordable_payment * 0.8 and dti < 0.35:
+            return "AFFORDABLE"
+        if requested_payment <= max_affordable_payment:
+            return "STRETCHED"
+        return "UNAFFORDABLE"

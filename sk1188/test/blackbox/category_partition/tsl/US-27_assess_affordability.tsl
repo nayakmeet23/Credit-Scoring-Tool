@@ -1,0 +1,66 @@
+
+Test Case 1  		<error>
+   Requested payment :  zero or negative
+
+
+Test Case 2  		<error>
+   Maximum affordable :  negative
+
+
+Test Case 3  		<error>
+   DTI :  negative
+
+
+Test Case 4  		(Key = 2.2.2.)
+   Requested payment  :  within 80 percent of maximum
+   Maximum affordable :  known
+   DTI                :  under 35 percent
+
+
+Test Case 5  		(Key = 2.2.3.)
+   Requested payment  :  within 80 percent of maximum
+   Maximum affordable :  known
+   DTI                :  35 to under 60 percent
+
+
+Test Case 6  		(Key = 2.2.4.)
+   Requested payment  :  within 80 percent of maximum
+   Maximum affordable :  known
+   DTI                :  60 percent or more
+
+
+Test Case 7  		(Key = 3.2.2.)
+   Requested payment  :  80 to 100 percent of maximum
+   Maximum affordable :  known
+   DTI                :  under 35 percent
+
+
+Test Case 8  		(Key = 3.2.3.)
+   Requested payment  :  80 to 100 percent of maximum
+   Maximum affordable :  known
+   DTI                :  35 to under 60 percent
+
+
+Test Case 9  		(Key = 3.2.4.)
+   Requested payment  :  80 to 100 percent of maximum
+   Maximum affordable :  known
+   DTI                :  60 percent or more
+
+
+Test Case 10 		(Key = 4.2.2.)
+   Requested payment  :  above maximum
+   Maximum affordable :  known
+   DTI                :  under 35 percent
+
+
+Test Case 11 		(Key = 4.2.3.)
+   Requested payment  :  above maximum
+   Maximum affordable :  known
+   DTI                :  35 to under 60 percent
+
+
+Test Case 12 		(Key = 4.2.4.)
+   Requested payment  :  above maximum
+   Maximum affordable :  known
+   DTI                :  60 percent or more
+
