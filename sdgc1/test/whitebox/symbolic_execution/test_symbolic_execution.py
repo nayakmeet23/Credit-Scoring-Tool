@@ -225,5 +225,30 @@ class TestManualOverride(unittest.TestCase):
     pass
 
 
+# US-34 generate_decline_reasons(x, t, d) - 3 independent forks, 8 paths
+LOW, HIGH, ADVERSE = "x < 561", "t >= 0.45", "d in ('RECENT', 'SEVERE')"
+REASON_PATHS = []
+_number = 1
+for _low in (True, False):
+    for _high in (True, False):
+        for _adv in (True, False):
+            _expected = [code for code, fired in [("LOW_CREDIT_SCORE", _low),
+                                                  ("HIGH_DEBT_TO_INCOME", _high),
+                                                  ("ADVERSE_CREDIT_HISTORY", _adv)] if fired]
+            REASON_PATHS.append(P(
+                "P{}".format(_number), [(LOW, _low), (HIGH, _high), (ADVERSE, _adv)],
+                {"x": 500 if _low else 600, "t": 0.5 if _high else 0.3,
+                 "d": "RECENT" if _adv else "CLEAN"},
+                _expected or ["POLICY_RULES"],
+                symbolic_output=("[" + ", ".join(c.split("_")[0] for c in _expected) + "]")
+                if _expected else "['POLICY_RULES']"))
+            _number += 1
+
+
+@symbolic_cases(generate_decline_reasons, REASON_PATHS, ["x", "t", "d"])
+class TestDeclineReasons(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

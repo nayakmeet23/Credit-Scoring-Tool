@@ -160,5 +160,28 @@ class TestManualOverride(unittest.TestCase):
         self.assertEqual(explore(self, apply_manual_override, steps), 13)
 
 
+class TestDeclineReasons(unittest.TestCase):
+    """US-34: 8 feasible paths."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((650, 0.2, "CLEAN"), ["POLICY_RULES"], "!LOW & !HIGH & !ADV", "negate !ADV"),
+            Step((650, 0.2, "SEVERE"), ["ADVERSE_CREDIT_HISTORY"], "!LOW & !HIGH & ADV",
+                 "negate !HIGH"),
+            Step((650, 0.6, "SEVERE"), ["HIGH_DEBT_TO_INCOME", "ADVERSE_CREDIT_HISTORY"],
+                 "!LOW & HIGH & ADV", "negate ADV"),
+            Step((650, 0.6, "CLEAN"), ["HIGH_DEBT_TO_INCOME"], "!LOW & HIGH & !ADV", "negate !LOW"),
+            Step((350, 0.6, "CLEAN"), ["LOW_CREDIT_SCORE", "HIGH_DEBT_TO_INCOME"],
+                 "LOW & HIGH & !ADV", "negate !ADV"),
+            Step((350, 0.6, "RECENT"),
+                 ["LOW_CREDIT_SCORE", "HIGH_DEBT_TO_INCOME", "ADVERSE_CREDIT_HISTORY"],
+                 "LOW & HIGH & ADV", "negate HIGH"),
+            Step((350, 0.2, "RECENT"), ["LOW_CREDIT_SCORE", "ADVERSE_CREDIT_HISTORY"],
+                 "LOW & !HIGH & ADV", "negate ADV"),
+            Step((350, 0.2, "CLEAN"), ["LOW_CREDIT_SCORE"], "LOW & !HIGH & !ADV", "nothing left"),
+        ]
+        self.assertEqual(explore(self, generate_decline_reasons, steps), 8)
+
+
 if __name__ == "__main__":
     unittest.main()

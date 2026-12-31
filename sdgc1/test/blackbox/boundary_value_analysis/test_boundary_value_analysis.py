@@ -124,5 +124,16 @@ class TestManualOverride(unittest.TestCase):
     pass
 
 
+# US-34 boundaries: score 560/561, DTI 0.4499/0.45
+@cases(generate_decline_reasons, [
+    ("score_560", (560, 0.1, "CLEAN"), ["LOW_CREDIT_SCORE"]),
+    ("score_561", (561, 0.1, "CLEAN"), ["POLICY_RULES"]),
+    ("dti_0_4499", (600, 0.4499, "CLEAN"), ["POLICY_RULES"]),
+    ("dti_0_45", (600, 0.45, "CLEAN"), ["HIGH_DEBT_TO_INCOME"]),
+])
+class TestDeclineReasons(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

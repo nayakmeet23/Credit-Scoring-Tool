@@ -1,0 +1,15 @@
+# US-34 generate_decline_reasons(score, dti, default_category)
+# As an applicant, I want to know why I was declined, so that I can improve my credit profile.
+
+Parameters:
+    Score:
+        under 561.
+        561 or more.
+    DTI:
+        under 45 percent.
+        45 percent or more.
+    Default record:
+        CLEAN.
+        RECENT.
+        HISTORIC.                   [single]
+        SEVERE.                     [single]
