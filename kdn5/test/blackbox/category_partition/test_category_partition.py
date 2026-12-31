@@ -174,5 +174,26 @@ class TestCalculateAccountMixScoreFrames(unittest.TestCase):
     pass
 
 
+# US-18 calculate_credit_history_score - 14 frames from tsl/US-18_calculate_credit_history_score.tsl
+@tsl_frames(calculate_credit_history_score, os.path.join(TSL, "US-18_calculate_credit_history_score.tsl"), [
+    (1, (101, 70, 60, 0, 'CLEAN'), ValueError),
+    (2, (80, -1, 60, 0, 'CLEAN'), ValueError),
+    (3, (80, 70, 101, 0, 'CLEAN'), ValueError),
+    (4, (80, 70, 60, -1, 'CLEAN'), ValueError),
+    (5, (80, 70, 60, 20, 'CLEAN'), 68.0),
+    (6, (80, 70, 60, 0, 'UNKNOWN'), ValueError),
+    (7, (80, 70, 60, 0, 'CLEAN'), 72.0),
+    (8, (80, 70, 60, 0, 'HISTORIC'), 62.0),
+    (9, (80, 70, 60, 0, 'RECENT'), 47.0),
+    (10, (80, 70, 60, 0, 'SEVERE'), 20),
+    (11, (10, 10, 10, 0, 'CLEAN'), 10.0),
+    (12, (10, 10, 10, 0, 'HISTORIC'), 0.0),
+    (13, (10, 10, 10, 0, 'RECENT'), 0),
+    (14, (10, 10, 10, 0, 'SEVERE'), 10.0),
+])
+class TestCalculateCreditHistoryScoreFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -240,5 +240,63 @@ class TestAccountMixScore(unittest.TestCase):
     pass
 
 
+# US-18 symbols: p, u, l = factor scores, e = penalty, cat = default category
+# S = 0.45p + 0.30u + 0.25l - 0.2e (symbolic value of "score" after the sum)
+HISTORY_HELPERS = {"S": lambda p, u, l, e: 0.45 * p + 0.30 * u + 0.25 * l - 0.2 * e}
+LOOP = [("p < 0", False), ("p > 100", False), ("u < 0", False), ("u > 100", False),
+        ("l < 0", False), ("l > 100", False), ("e < 0", False)]
+SCORE = "S(p, u, l, e)"
+
+
+def _inputs(p, u, l, e, cat):
+    return {"p": p, "u": u, "l": l, "e": e, "cat": cat}
+
+
+HISTORY_PATHS = []
+for index, (predicate, values) in enumerate([
+        ("p < 0", (-1, 0, 0)), ("p > 100", (101, 0, 0)), ("u < 0", (0, -1, 0)),
+        ("u > 100", (0, 101, 0)), ("l < 0", (0, 0, -1)), ("l > 100", (0, 0, 101))]):
+    HISTORY_PATHS.append(P("P{}".format(index + 1), LOOP[:index] + [(predicate, True)],
+                           _inputs(values[0], values[1], values[2], 0, "CLEAN"), ValueError))
+HISTORY_PATHS += [
+    P("P7", LOOP[:6] + [("e < 0", True)], _inputs(0, 0, 0, -1, "CLEAN"), ValueError),
+    P("P8", LOOP + [("cat == 'SEVERE'", True), (SCORE + " > 20", True), ("20 < 0", False)],
+      _inputs(50, 50, 50, 0, "SEVERE"), 20, symbolic_output="20"),
+    X("X1", LOOP + [("cat == 'SEVERE'", True), (SCORE + " > 20", True), ("20 < 0", True)],
+      "the constant 20 < 0 is always False"),
+    P("P9", LOOP + [("cat == 'SEVERE'", True), (SCORE + " > 20", False), (SCORE + " < 0", True)],
+      _inputs(0, 0, 0, 10, "SEVERE"), 0),
+    P("P10", LOOP + [("cat == 'SEVERE'", True), (SCORE + " > 20", False), (SCORE + " < 0", False)],
+      _inputs(20, 20, 20, 0, "SEVERE"), 20.0, symbolic_output="round(S, 1)"),
+    P("P11", LOOP + [("cat == 'SEVERE'", False), ("cat == 'RECENT'", True),
+                     (SCORE + " - 25 < 0", True)], _inputs(20, 20, 20, 0, "RECENT"), 0),
+    P("P12", LOOP + [("cat == 'SEVERE'", False), ("cat == 'RECENT'", True),
+                     (SCORE + " - 25 < 0", False)], _inputs(60, 60, 60, 0, "RECENT"), 35.0,
+      symbolic_output="round(S - 25, 1)"),
+    P("P13", LOOP + [("cat == 'SEVERE'", False), ("cat == 'RECENT'", False),
+                     ("cat == 'HISTORIC'", True), (SCORE + " - 10 < 0", True)],
+      _inputs(5, 5, 5, 0, "HISTORIC"), 0),
+    P("P14", LOOP + [("cat == 'SEVERE'", False), ("cat == 'RECENT'", False),
+                     ("cat == 'HISTORIC'", True), (SCORE + " - 10 < 0", False)],
+      _inputs(60, 60, 60, 0, "HISTORIC"), 50.0, symbolic_output="round(S - 10, 1)"),
+    P("P15", LOOP + [("cat == 'SEVERE'", False), ("cat == 'RECENT'", False),
+                     ("cat == 'HISTORIC'", False), ("cat != 'CLEAN'", True)],
+      _inputs(60, 60, 60, 0, "OTHER"), ValueError),
+    P("P16", LOOP + [("cat == 'SEVERE'", False), ("cat == 'RECENT'", False),
+                     ("cat == 'HISTORIC'", False), ("cat != 'CLEAN'", False), (SCORE + " < 0", True)],
+      _inputs(0, 0, 0, 5, "CLEAN"), 0),
+    P("P17", LOOP + [("cat == 'SEVERE'", False), ("cat == 'RECENT'", False),
+                     ("cat == 'HISTORIC'", False), ("cat != 'CLEAN'", False),
+                     (SCORE + " < 0", False)], _inputs(60, 60, 60, 0, "CLEAN"), 60.0,
+      symbolic_output="round(S, 1)"),
+]
+
+
+@symbolic_cases(calculate_credit_history_score, HISTORY_PATHS, ["p", "u", "l", "e", "cat"],
+                HISTORY_HELPERS)
+class TestCreditHistoryScore(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

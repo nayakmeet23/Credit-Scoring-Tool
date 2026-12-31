@@ -210,4 +210,22 @@ class CreditHistoryScorer:
         Raises ValueError for factor scores outside 0-100, a negative penalty or
         an unknown default category.
         """
-        raise NotImplementedError("US-18 not implemented yet")
+        for value in (payment_score, utilisation_score, length_score):
+            if value < 0 or value > 100:
+                raise ValueError("Factor scores must be between 0 and 100")
+        if enquiry_penalty < 0:
+            raise ValueError("Enquiry penalty cannot be negative")
+        score = (0.45 * payment_score + 0.30 * utilisation_score
+                 + 0.25 * length_score - 0.2 * enquiry_penalty)
+        if default_category == "SEVERE":
+            if score > 20:
+                score = 20
+        elif default_category == "RECENT":
+            score -= 25
+        elif default_category == "HISTORIC":
+            score -= 10
+        elif default_category != "CLEAN":
+            raise ValueError("Unknown default category: " + str(default_category))
+        if score < 0:
+            score = 0
+        return round(score, 1)

@@ -168,5 +168,35 @@ class TestAccountMixScore(unittest.TestCase):
         self.assertEqual(explore(self, calculate_account_mix_score, steps), 11)
 
 
+class TestCreditHistoryScore(unittest.TestCase):
+    """US-18: 17 feasible paths (SEVERE-capped then score < 0 is UNSAT)."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step((70, 60, 50, 10, "CLEAN"), 60.0, "valid & CLEAN & !(S < 0)", "negate !(S < 0)"),
+            Step((0, 0, 0, 10, "CLEAN"), 0, "valid & CLEAN & S < 0", "negate cat == CLEAN"),
+            Step((0, 0, 0, 10, "GOOD"), ValueError, "valid & cat not in known set",
+                 "negate cat != HISTORIC"),
+            Step((0, 0, 0, 10, "HISTORIC"), 0, "valid & HISTORIC & S-10 < 0", "negate S-10 < 0"),
+            Step((70, 60, 50, 10, "HISTORIC"), 50.0, "valid & HISTORIC & S-10 >= 0",
+                 "negate cat != RECENT"),
+            Step((70, 60, 50, 10, "RECENT"), 35.0, "valid & RECENT & S-25 >= 0", "negate S-25 >= 0"),
+            Step((10, 10, 10, 10, "RECENT"), 0, "valid & RECENT & S-25 < 0", "negate cat != SEVERE"),
+            Step((10, 10, 10, 10, "SEVERE"), 8.0, "valid & SEVERE & S <= 20 & S >= 0",
+                 "negate S >= 0"),
+            Step((0, 0, 0, 10, "SEVERE"), 0, "valid & SEVERE & S <= 20 & S < 0", "negate S <= 20"),
+            Step((70, 60, 50, 10, "SEVERE"), 20, "valid & SEVERE & S > 20 (20 < 0 UNSAT)",
+                 "negate e >= 0"),
+            Step((70, 60, 50, -1, "SEVERE"), ValueError, "factors ok & e < 0", "negate l <= 100"),
+            Step((70, 60, 150, 0, "SEVERE"), ValueError, "p, u ok & l > 100", "negate l >= 0"),
+            Step((70, 60, -1, 0, "SEVERE"), ValueError, "p, u ok & l < 0", "negate u <= 100"),
+            Step((70, 160, 0, 0, "SEVERE"), ValueError, "p ok & u > 100", "negate u >= 0"),
+            Step((70, -1, 0, 0, "SEVERE"), ValueError, "p ok & u < 0", "negate p <= 100"),
+            Step((170, 0, 0, 0, "SEVERE"), ValueError, "p > 100", "negate p >= 0"),
+            Step((-1, 0, 0, 0, "SEVERE"), ValueError, "p < 0", "nothing left"),
+        ]
+        self.assertEqual(explore(self, calculate_credit_history_score, steps), 17)
+
+
 if __name__ == "__main__":
     unittest.main()

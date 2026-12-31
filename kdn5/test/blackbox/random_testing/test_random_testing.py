@@ -173,5 +173,29 @@ class TestAccountMixScore(unittest.TestCase):
             self.assertEqual(calculate_account_mix_score(*counts), [0, 50, 80, 100][held])
 
 
+class TestCreditHistoryScore(unittest.TestCase):
+    """US-18: oracle = range 0-100, adverse categories never score higher than CLEAN."""
+
+    def test_random_factor_combinations(self):
+        rng = random.Random(SEED)
+        categories = ["CLEAN", "HISTORIC", "RECENT", "SEVERE"]
+        for _ in range(RUNS):
+            factors = [rng.randint(-10, 110) for _ in range(3)]
+            penalty = rng.randint(-5, 50)
+            category = rng.choice(categories + ["OTHER"])
+            invalid = (any(f < 0 or f > 100 for f in factors) or penalty < 0
+                       or category == "OTHER")
+            if invalid:
+                with self.assertRaises(ValueError):
+                    calculate_credit_history_score(*factors, penalty, category)
+                continue
+            score = calculate_credit_history_score(*factors, penalty, category)
+            clean = calculate_credit_history_score(*factors, penalty, "CLEAN")
+            self.assertTrue(0 <= score <= 100)
+            self.assertLessEqual(score, clean)
+            if category == "SEVERE":
+                self.assertLessEqual(score, 20)
+
+
 if __name__ == "__main__":
     unittest.main()

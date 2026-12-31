@@ -117,5 +117,20 @@ class TestAccountMixScore(unittest.TestCase):
     pass
 
 
+# US-18: S1 raise factor | S2 raise penalty | S3 cap 20 | S4 minus 25 | S5 minus 10
+#        S6 raise category | S7 floor 0 + return
+@cases(calculate_credit_history_score, [
+    ("s1_factor", (0, 0, 200, 0, "CLEAN"), ValueError),
+    ("s2_penalty", (0, 0, 0, -1, "CLEAN"), ValueError),
+    ("s3_cap", (100, 100, 100, 0, "SEVERE"), 20),
+    ("s4_recent", (100, 100, 100, 0, "RECENT"), 75.0),
+    ("s5_historic", (100, 100, 100, 0, "HISTORIC"), 90.0),
+    ("s6_unknown", (100, 100, 100, 0, "NONE"), ValueError),
+    ("s7_floor", (0, 0, 0, 0, "RECENT"), 0),
+])
+class TestCreditHistoryScore(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

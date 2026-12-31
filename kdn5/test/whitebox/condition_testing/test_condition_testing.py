@@ -274,5 +274,53 @@ class TestCalculateAccountMixScoreConditions(unittest.TestCase):
     pass
 
 
+# US-18 calculate_credit_history_score - 8 decision(s)
+#   D1: value < 0 or value > 100   [c1 = value < 0, c2 = value > 100]
+#   D2: enquiry_penalty < 0   [c1 = enquiry_penalty < 0]
+#   D3: default_category == "SEVERE"   [c1 = default_category == "SEVERE"]
+#   D4: score > 20   [c1 = score > 20]
+#   D5: default_category == "RECENT"   [c1 = default_category == "RECENT"]
+#   D6: default_category == "HISTORIC"   [c1 = default_category == "HISTORIC"]
+#   D7: default_category != "CLEAN"   [c1 = default_category != "CLEAN"]
+#   D8: score < 0   [c1 = score < 0]
+@truth_table(calculate_credit_history_score, "D1", [
+    ("TF", (0, 0, -1, 0, 'CLEAN'), ValueError),
+    ("FT", (101, 0, 0, 0, 'CLEAN'), ValueError),
+    ("FF", (0, 0, 0, 0, 'CLEAN'), 0.0),
+], infeasible={
+    "TT": "the two conditions contradict: value < 0 and value > 100 cannot both be true",
+})
+@truth_table(calculate_credit_history_score, "D2", [
+    ("T", (0, 0, 0, -1, 'CLEAN'), ValueError),
+    ("F", (0, 0, 0, 0, 'CLEAN'), 0.0),
+])
+@truth_table(calculate_credit_history_score, "D3", [
+    ("T", (10, 0, 0, 0, 'SEVERE'), 4.5),
+    ("F", (0, 0, 0, 0, 'CLEAN'), 0.0),
+])
+@truth_table(calculate_credit_history_score, "D4", [
+    ("T", (4, 28, 96, 4, 'SEVERE'), 20),
+    ("F", (10, 0, 0, 0, 'SEVERE'), 4.5),
+])
+@truth_table(calculate_credit_history_score, "D5", [
+    ("T", (0, 0, 0, 0, 'RECENT'), 0),
+    ("F", (0, 0, 0, 0, 'CLEAN'), 0.0),
+])
+@truth_table(calculate_credit_history_score, "D6", [
+    ("T", (5, 5, 5, 0, 'HISTORIC'), 0),
+    ("F", (0, 0, 0, 0, 'CLEAN'), 0.0),
+])
+@truth_table(calculate_credit_history_score, "D7", [
+    ("T", (0, 0, 0, 10, 'GOOD'), ValueError),
+    ("F", (0, 0, 0, 0, 'CLEAN'), 0.0),
+])
+@truth_table(calculate_credit_history_score, "D8", [
+    ("T", (0, 0, 0, 5, 'CLEAN'), 0),
+    ("F", (0, 0, 0, 0, 'CLEAN'), 0.0),
+])
+class TestCalculateCreditHistoryScoreConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -57,5 +57,20 @@ class TestKillHistoryLengthMutants(unittest.TestCase):
             score_credit_history_length(24, -0.5)
 
 
+class TestKillCreditHistoryScoreMutants(unittest.TestCase):
+
+    def test_kills_floor_constant_0_to_1(self):
+        """Mutant `if score < 1: score = 0` - 0.30 * 85 = 25.5, RECENT -25 -> 0.5 is kept."""
+        self.assertEqual(calculate_credit_history_score(0, 85, 0, 0, "RECENT"), 0.5)
+
+    def test_kills_round_1_to_2(self):
+        """Mutant `round(score, 2)` - 0.45 * 1 = 0.45 is reported with one decimal (0.5)."""
+        self.assertEqual(calculate_credit_history_score(1, 0, 0, 0, "CLEAN"), 0.5)
+
+    def test_kills_severe_cap_20_to_19(self):
+        """Mutant `if score > 19: score = 20` - a SEVERE score of 19.5 stays 19.5 (cap is 20)."""
+        self.assertEqual(calculate_credit_history_score(0, 65, 0, 0, "SEVERE"), 19.5)
+
+
 if __name__ == "__main__":
     unittest.main()

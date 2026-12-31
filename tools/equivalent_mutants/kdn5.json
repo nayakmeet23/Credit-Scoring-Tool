@@ -1,0 +1,44 @@
+[
+  {
+    "function": "calculate_payment_history_score",
+    "line": 37,
+    "operator": "ROR",
+    "change": "< -> <=",
+    "reason": "a score of exactly 0 is set to 0, which it already is"
+  },
+  {
+    "function": "calculate_enquiry_penalty",
+    "line": 125,
+    "operator": "ROR",
+    "change": "<= -> <",
+    "reason": "5 searches give 5 x 10 = 50, the same as the 'more than 5' penalty of 50"
+  },
+  {
+    "function": "calculate_enquiry_penalty",
+    "line": 125,
+    "operator": "CR",
+    "change": "5 -> 4",
+    "reason": "5 searches give 5 x 10 = 50, the same as the 'more than 5' penalty of 50"
+  },
+  {
+    "function": "calculate_enquiry_penalty",
+    "line": 130,
+    "operator": "AOR",
+    "change": "// -> /",
+    "reason": "the penalty is always a multiple of 10, so halving it with / or // gives the same value"
+  },
+  {
+    "function": "calculate_credit_history_score",
+    "line": 229,
+    "operator": "ROR",
+    "change": "< -> <=",
+    "reason": "a score of exactly 0 is set to 0, which it already is"
+  },
+  {
+    "function": "calculate_credit_history_score",
+    "line": 221,
+    "operator": "ROR",
+    "change": "> -> >=",
+    "reason": "a SEVERE score of exactly 20 is capped to 20, which it already is"
+  }
+]
