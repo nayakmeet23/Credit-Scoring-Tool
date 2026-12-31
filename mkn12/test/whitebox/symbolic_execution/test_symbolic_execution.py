@@ -269,5 +269,63 @@ class TestSaveApplicants(InTempFolder, unittest.TestCase):
     pass
 
 
+# --------------------------------------------------------------------------
+# US-08 load_applicants(file_path) - file content is a symbolic input
+# --------------------------------------------------------------------------
+def _write(name, text):
+    path = os.path.join(_FOLDER, name)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(text)
+    return path
+
+
+def _read(path):
+    with open(path, encoding="utf-8") as handle:
+        return handle.read()
+
+
+def _corrupt(path):
+    try:
+        json.loads(_read(path))
+        return False
+    except ValueError:
+        return True
+
+
+LOAD_HELPERS = {"os": os, "read": _read, "corrupt": _corrupt,
+                "records": lambda path: json.loads(_read(path))}
+NOT_EXISTS, BLANK = "not os.path.exists(file_path)", "not read(file_path).strip()"
+CORRUPT, NOT_LIST = "corrupt(file_path)", "not isinstance(records(file_path), list)"
+R1, R2, R3 = ("len(records(file_path)) >= 1", "len(records(file_path)) >= 2",
+              "len(records(file_path)) >= 3")
+NOID1 = "'applicant_id' not in records(file_path)[0]"
+NOID2 = "'applicant_id' not in records(file_path)[1]"
+VALID_JSON = [(NOT_EXISTS, False), (BLANK, False), (CORRUPT, False), (NOT_LIST, False)]
+LOAD_PATHS = [
+    P("P1", [(NOT_EXISTS, True)], {"file_path": os.path.join(_FOLDER, "none.json")}, {}),
+    P("P2", [(NOT_EXISTS, False), (BLANK, True)], {"file_path": _write("blank.json", " ")}, {}),
+    P("P3", [(NOT_EXISTS, False), (BLANK, False), (CORRUPT, True)],
+      {"file_path": _write("bad.json", "[{")}, ValueError),
+    P("P4", [(NOT_EXISTS, False), (BLANK, False), (CORRUPT, False), (NOT_LIST, True)],
+      {"file_path": _write("obj.json", "{}")}, ValueError),
+    P("P5", VALID_JSON + [(R1, False)], {"file_path": _write("empty.json", "[]")}, {}),
+    P("P6", VALID_JSON + [(R1, True), (NOID1, False), (R2, False)],
+      {"file_path": _write("one.json", '[{"applicant_id": "A"}]')},
+      {"A": {"applicant_id": "A"}}),
+    P("P7", VALID_JSON + [(R1, True), (NOID1, True)],
+      {"file_path": _write("noid.json", '[{"x": 1}]')}, ValueError),
+    P("P8", VALID_JSON + [(R1, True), (NOID1, False), (R2, True), (NOID2, False), (R3, False)],
+      {"file_path": _write("two.json", '[{"applicant_id": "A"}, {"applicant_id": "B"}]')},
+      {"A": {"applicant_id": "A"}, "B": {"applicant_id": "B"}}),
+    P("P9", VALID_JSON + [(R1, True), (NOID1, False), (R2, True), (NOID2, True)],
+      {"file_path": _write("noid2.json", '[{"applicant_id": "A"}, {}]')}, ValueError),
+]
+
+
+@symbolic_cases(load_applicants, LOAD_PATHS, ["file_path"], LOAD_HELPERS)
+class TestLoadApplicants(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

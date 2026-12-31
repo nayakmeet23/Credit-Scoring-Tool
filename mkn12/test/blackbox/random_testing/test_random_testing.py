@@ -165,5 +165,22 @@ class TestRegisterApplicant(unittest.TestCase):
             self.assertEqual(len(emails), len(set(emails)), "duplicate e-mails stored")
 
 
+class TestSaveAndLoadRoundTrip(unittest.TestCase):
+    """US-07 and US-08: oracle = load(save(registry)) == registry."""
+
+    def test_random_registries_round_trip(self):
+        rng = random.Random(SEED)
+        for _ in range(40):
+            registry = {}
+            for n in range(rng.randint(0, 6)):
+                applicant_id = "R{:04d}".format(n)
+                registry[applicant_id] = {"applicant_id": applicant_id,
+                                          "age": rng.randint(18, 70),
+                                          "email": "r{}@example.com".format(n)}
+            path = temp_path(rng.choice(["data.json", "data.txt"]))
+            self.assertEqual(save_applicants(registry, path), len(registry))
+            self.assertEqual(load_applicants(path), registry)
+
+
 if __name__ == "__main__":
     unittest.main()

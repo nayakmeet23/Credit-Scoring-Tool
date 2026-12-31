@@ -193,5 +193,54 @@ class TestSaveApplicantsFrames(InTempFolder, unittest.TestCase):
     pass
 
 
+# US-08 load_applicants - 8 frames from tsl/US-08_load_applicants.tsl
+@tsl_frames(load_applicants, os.path.join(TSL, "US-08_load_applicants.tsl"), [
+    (1, lambda: (temp_path("absent.json"),), {}),
+    (2, lambda: (file_with("  \n"),), {}),
+    (3, lambda: (file_with("[{"),), ValueError),
+    (4, lambda: (file_with("{}"),), ValueError),
+    (5, lambda: (json_file([{"first_name": "Meet"}]),), ValueError),
+    (6, lambda: (json_file(records_of(0)),), {}),
+    (7, lambda: (json_file(records_of(1)),), {'NAYME-0001': {'age': 24,
+                     'applicant_id': 'NAYME-0001',
+                     'email': 'person1@example.com',
+                     'first_name': 'Meet',
+                     'last_name': 'Nayak',
+                     'loan_term_years': 5,
+                     'postcode': 'LE4 6PZ',
+                     'residential_status': 'RENTING',
+                     'years_at_address': 2}}),
+    (8, lambda: (json_file(records_of(3)),), {'NAYME-0001': {'age': 24,
+                     'applicant_id': 'NAYME-0001',
+                     'email': 'person1@example.com',
+                     'first_name': 'Meet',
+                     'last_name': 'Nayak',
+                     'loan_term_years': 5,
+                     'postcode': 'LE4 6PZ',
+                     'residential_status': 'RENTING',
+                     'years_at_address': 2},
+      'NAYME-0002': {'age': 24,
+                     'applicant_id': 'NAYME-0002',
+                     'email': 'person2@example.com',
+                     'first_name': 'Meet',
+                     'last_name': 'Nayak',
+                     'loan_term_years': 5,
+                     'postcode': 'LE4 6PZ',
+                     'residential_status': 'RENTING',
+                     'years_at_address': 2},
+      'NAYME-0003': {'age': 24,
+                     'applicant_id': 'NAYME-0003',
+                     'email': 'person3@example.com',
+                     'first_name': 'Meet',
+                     'last_name': 'Nayak',
+                     'loan_term_years': 5,
+                     'postcode': 'LE4 6PZ',
+                     'residential_status': 'RENTING',
+                     'years_at_address': 2}}),
+])
+class TestLoadApplicantsFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

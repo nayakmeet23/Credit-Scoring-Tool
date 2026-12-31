@@ -1,0 +1,16 @@
+# US-08 load_applicants(file_path)
+# As a loan officer, I want saved applicants loaded at start-up, with corrupted files detected, so that I can continue my work safely.
+
+Environments:
+    File:
+        missing.                    [single]
+        blank.                      [single]
+        corrupted JSON.             [error]
+        not a list.                 [error]
+        record without applicant_id. [error]
+        valid list.                 [property Valid]
+Parameters:
+    Records:
+        none.                       [if Valid]
+        one.                        [if Valid]
+        several.                    [if Valid]

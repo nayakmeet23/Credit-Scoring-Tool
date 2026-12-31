@@ -107,5 +107,19 @@ class TestSaveApplicants(unittest.TestCase):
     pass
 
 
+# US-08: S1 return {} missing | S2 return {} blank | S3 raise corrupted
+#        S4 raise not list | S5 raise no id | S6 loop store + return
+@cases(load_applicants, [
+    ("s1_missing", lambda: (temp_path("no.json"),), {}),
+    ("s2_blank", lambda: (file_with("  "),), {}),
+    ("s3_corrupted", lambda: (file_with("{oops"),), ValueError),
+    ("s4_not_list", lambda: (file_with("42"),), ValueError),
+    ("s5_no_id", lambda: (json_file([{}]),), ValueError),
+    ("s6_success", lambda: (json_file([stored_record()]),), registry_with_one()),
+])
+class TestLoadApplicants(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
