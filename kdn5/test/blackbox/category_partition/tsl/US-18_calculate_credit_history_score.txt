@@ -1,0 +1,20 @@
+# US-18 calculate_credit_history_score(payment_score, utilisation_score, length_score, enquiry_penalty, default_category)
+# As a credit analyst, I want all credit history factors combined into one score, so that the decision engine has a single history input.
+
+Parameters:
+    Factor scores:
+        payment out of range.       [error]
+        utilisation out of range.   [error]
+        length out of range.        [error]
+        high.
+        low.
+    Enquiry penalty:
+        negative.                   [error]
+        zero.
+        positive.                   [single]
+    Default category:
+        unknown.                    [error]
+        CLEAN.
+        HISTORIC.
+        RECENT.
+        SEVERE.

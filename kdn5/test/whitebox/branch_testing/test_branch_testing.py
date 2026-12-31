@@ -118,5 +118,21 @@ class TestAccountMixScore(unittest.TestCase):
     pass
 
 
+# US-18: D1 factor out of range (loop) | D2 penalty < 0 | D3 SEVERE | D3a > 20 | D4 RECENT
+#        D5 HISTORIC | D6 not CLEAN | D7 score < 0
+@cases(calculate_credit_history_score, [
+    ("d1T", (-1, 50, 50, 0, "CLEAN"), ValueError),
+    ("d1F_d2T", (50, 50, 50, -2, "CLEAN"), ValueError),
+    ("d3T_d3aT", (60, 60, 60, 0, "SEVERE"), 20),
+    ("d3T_d3aF", (10, 10, 10, 0, "SEVERE"), 10.0),
+    ("d3F_d4T_d7T", (10, 10, 10, 0, "RECENT"), 0),
+    ("d4F_d5T_d7F", (60, 60, 60, 0, "HISTORIC"), 50.0),
+    ("d5F_d6T", (60, 60, 60, 0, "UNKNOWN"), ValueError),
+    ("d6F", (60, 60, 60, 0, "CLEAN"), 60.0),
+])
+class TestCreditHistoryScore(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

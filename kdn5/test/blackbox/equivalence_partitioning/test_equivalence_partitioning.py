@@ -147,5 +147,25 @@ class TestAccountMixScore(unittest.TestCase):
     pass
 
 
+# US-18 calculate_credit_history_score(payment, utilisation, length, penalty, category)
+# category: EC1 CLEAN | EC2 HISTORIC | EC3 RECENT | EC4 SEVERE above cap | EC5 SEVERE below cap
+# EC6 result floored at 0 | invalid: EC7 factor out of range | EC8 negative penalty
+# EC9 unknown category
+@cases(calculate_credit_history_score, [
+    ("ec1_clean", (80, 60, 50, 10, "CLEAN"), 64.5),
+    ("ec2_historic", (80, 60, 50, 10, "HISTORIC"), 54.5),
+    ("ec3_recent", (80, 60, 50, 10, "RECENT"), 39.5),
+    ("ec4_severe_capped", (80, 60, 50, 10, "SEVERE"), 20),
+    ("ec5_severe_below_cap", (10, 0, 0, 0, "SEVERE"), 4.5),
+    ("ec6_floored", (10, 0, 0, 0, "RECENT"), 0),
+    ("ec7_factor_above_100", (101, 50, 50, 0, "CLEAN"), ValueError),
+    ("ec7_factor_negative", (50, -1, 50, 0, "CLEAN"), ValueError),
+    ("ec8_negative_penalty", (50, 50, 50, -1, "CLEAN"), ValueError),
+    ("ec9_unknown_category", (50, 50, 50, 0, "BAD"), ValueError),
+])
+class TestCreditHistoryScore(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -147,5 +147,23 @@ class TestAccountMixScore(unittest.TestCase):
     pass
 
 
+# US-18 boundaries: factors 0/100 and -1/101, SEVERE cap at 20, floor at 0
+@cases(calculate_credit_history_score, [
+    ("all_factors_0", (0, 0, 0, 0, "CLEAN"), 0),
+    ("all_factors_100", (100, 100, 100, 0, "CLEAN"), 100.0),
+    ("factor_101", (100, 100, 101, 0, "CLEAN"), ValueError),
+    ("factor_minus_1", (-1, 100, 100, 0, "CLEAN"), ValueError),
+    ("penalty_0", (50, 50, 50, 0, "CLEAN"), 50.0),
+    ("penalty_minus_1", (50, 50, 50, -1, "CLEAN"), ValueError),
+    ("severe_score_exactly_20", (20, 20, 20, 0, "SEVERE"), 20),
+    ("severe_score_just_above_20", (21, 21, 21, 0, "SEVERE"), 20),
+    ("severe_score_just_below_20", (19, 19, 19, 0, "SEVERE"), 19.0),
+    ("recent_lands_on_0", (25, 25, 25, 0, "RECENT"), 0),
+    ("recent_just_above_0", (26, 26, 26, 0, "RECENT"), 1.0),
+])
+class TestCreditHistoryScore(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

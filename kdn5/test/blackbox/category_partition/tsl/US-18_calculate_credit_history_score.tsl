@@ -1,0 +1,72 @@
+
+Test Case 1  		<error>
+   Factor scores :  payment out of range
+
+
+Test Case 2  		<error>
+   Factor scores :  utilisation out of range
+
+
+Test Case 3  		<error>
+   Factor scores :  length out of range
+
+
+Test Case 4  		<error>
+   Enquiry penalty :  negative
+
+
+Test Case 5  		<single>
+   Enquiry penalty :  positive
+
+
+Test Case 6  		<error>
+   Default category :  unknown
+
+
+Test Case 7  		(Key = 4.2.2.)
+   Factor scores    :  high
+   Enquiry penalty  :  zero
+   Default category :  CLEAN
+
+
+Test Case 8  		(Key = 4.2.3.)
+   Factor scores    :  high
+   Enquiry penalty  :  zero
+   Default category :  HISTORIC
+
+
+Test Case 9  		(Key = 4.2.4.)
+   Factor scores    :  high
+   Enquiry penalty  :  zero
+   Default category :  RECENT
+
+
+Test Case 10 		(Key = 4.2.5.)
+   Factor scores    :  high
+   Enquiry penalty  :  zero
+   Default category :  SEVERE
+
+
+Test Case 11 		(Key = 5.2.2.)
+   Factor scores    :  low
+   Enquiry penalty  :  zero
+   Default category :  CLEAN
+
+
+Test Case 12 		(Key = 5.2.3.)
+   Factor scores    :  low
+   Enquiry penalty  :  zero
+   Default category :  HISTORIC
+
+
+Test Case 13 		(Key = 5.2.4.)
+   Factor scores    :  low
+   Enquiry penalty  :  zero
+   Default category :  RECENT
+
+
+Test Case 14 		(Key = 5.2.5.)
+   Factor scores    :  low
+   Enquiry penalty  :  zero
+   Default category :  SEVERE
+
