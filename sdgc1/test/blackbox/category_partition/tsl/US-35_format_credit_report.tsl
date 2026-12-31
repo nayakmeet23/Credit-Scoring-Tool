@@ -1,0 +1,44 @@
+
+Test Case 1  		<error>
+   Applicant name :  empty
+
+
+Test Case 2  		<error>
+   Decision :  unknown
+
+
+Test Case 3  		(Key = 2.2.1.)
+   Applicant name :  given
+   Decision       :  APPROVE
+   Interest rate  :  given
+
+
+Test Case 4  		(Key = 2.2.2.)
+   Applicant name :  given
+   Decision       :  APPROVE
+   Interest rate  :  none
+
+
+Test Case 5  		(Key = 2.3.1.)
+   Applicant name :  given
+   Decision       :  REFER
+   Interest rate  :  given
+
+
+Test Case 6  		(Key = 2.3.2.)
+   Applicant name :  given
+   Decision       :  REFER
+   Interest rate  :  none
+
+
+Test Case 7  		(Key = 2.4.1.)
+   Applicant name :  given
+   Decision       :  DECLINE
+   Interest rate  :  given
+
+
+Test Case 8  		(Key = 2.4.2.)
+   Applicant name :  given
+   Decision       :  DECLINE
+   Interest rate  :  none
+

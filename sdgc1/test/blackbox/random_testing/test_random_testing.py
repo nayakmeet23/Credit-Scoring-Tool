@@ -159,5 +159,26 @@ class TestDeclineReasons(unittest.TestCase):
                              expected or ["POLICY_RULES"])
 
 
+class TestCreditReport(unittest.TestCase):
+    """US-35: oracle = report has 4 lines, the name and score appear in it."""
+
+    def test_random_reports(self):
+        rng = random.Random(SEED)
+        for _ in range(RUNS):
+            name = rng.choice(["", "Priya Sharma", "Tom Li", "A"])
+            decision = rng.choice(DECISIONS + ("UNKNOWN",))
+            rate = rng.choice([None, round(rng.uniform(0, 30), 1)])
+            score = rng.randint(0, 999)
+            if not name or decision == "UNKNOWN" or (decision == "APPROVE" and rate is None):
+                with self.assertRaises(ValueError):
+                    format_credit_report(name, score, "FAIR", decision, rate)
+                continue
+            report = format_credit_report(name, score, "FAIR", decision, rate)
+            lines = report.split("\n")
+            self.assertEqual(len(lines), 4)
+            self.assertIn(name, lines[1])
+            self.assertIn(str(score), lines[2])
+
+
 if __name__ == "__main__":
     unittest.main()

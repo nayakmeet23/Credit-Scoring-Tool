@@ -183,5 +183,28 @@ class TestDeclineReasons(unittest.TestCase):
         self.assertEqual(explore(self, generate_decline_reasons, steps), 8)
 
 
+class TestCreditReport(unittest.TestCase):
+    """US-35: 6 feasible paths."""
+
+    def test_concolic_exploration(self):
+        header = "CREDIT ASSESSMENT REPORT\nApplicant: Aisha Khan\nScore: 516 / 999 (POOR)\n"
+        steps = [
+            Step(("Aisha Khan", 516, "POOR", "DECLINE", None), header + "Decision: DECLINED",
+                 "n & d known & d != APPROVE & d != REFER", "negate d != REFER"),
+            Step(("Aisha Khan", 516, "POOR", "REFER", None),
+                 header + "Decision: REFERRED for manual underwriting", "... & d == REFER",
+                 "negate d != APPROVE"),
+            Step(("Aisha Khan", 516, "POOR", "APPROVE", None), ValueError,
+                 "... & d == APPROVE & r is None", "negate r is None"),
+            Step(("Aisha Khan", 516, "POOR", "APPROVE", 21.9),
+                 header + "Decision: APPROVED at 21.9% APR", "... & d == APPROVE & r given",
+                 "negate d known"),
+            Step(("Aisha Khan", 516, "POOR", "ESCALATE", 21.9), ValueError, "n & d unknown",
+                 "negate n"),
+            Step(("", 516, "POOR", "ESCALATE", 21.9), ValueError, "not n", "nothing left"),
+        ]
+        self.assertEqual(explore(self, format_credit_report, steps), 6)
+
+
 if __name__ == "__main__":
     unittest.main()

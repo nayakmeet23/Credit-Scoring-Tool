@@ -273,5 +273,50 @@ class TestGenerateDeclineReasonsConditions(unittest.TestCase):
     pass
 
 
+# US-35 format_credit_report - 5 decision(s)
+#   D1: not applicant_name   [c1 = not applicant_name]
+#   D2: decision not in DECISIONS   [c1 = decision not in DECISIONS]
+#   D3: decision == "APPROVE"   [c1 = decision == "APPROVE"]
+#   D4: interest_rate is None   [c1 = interest_rate is None]
+#   D5: decision == "REFER"   [c1 = decision == "REFER"]
+@truth_table(format_credit_report, "D1", [
+    ("T", ('', 0, 'B', 'REFER', None), ValueError),
+    ("F", ('N', 1, 'X', '?', None), ValueError),
+])
+@truth_table(format_credit_report, "D2", [
+    ("T", ('N', 1, 'X', '?', None), ValueError),
+    ("F", ('Y', 0, 'B', 'REFER', 7.0), ('CREDIT ASSESSMENT REPORT\n'
+         'Applicant: Y\n'
+         'Score: 0 / 999 (B)\n'
+         'Decision: REFERRED for manual underwriting')),
+])
+@truth_table(format_credit_report, "D3", [
+    ("T", ('Z', 0, 'B', 'APPROVE', 9.9), ('CREDIT ASSESSMENT REPORT\n'
+         'Applicant: Z\n'
+         'Score: 0 / 999 (B)\n'
+         'Decision: APPROVED at 9.9% APR')),
+    ("F", ('Y', 0, 'B', 'REFER', 7.0), ('CREDIT ASSESSMENT REPORT\n'
+         'Applicant: Y\n'
+         'Score: 0 / 999 (B)\n'
+         'Decision: REFERRED for manual underwriting')),
+])
+@truth_table(format_credit_report, "D4", [
+    ("T", ('Z', 0, 'B', 'APPROVE', None), ValueError),
+    ("F", ('Z', 0, 'B', 'APPROVE', 9.9), ('CREDIT ASSESSMENT REPORT\n'
+         'Applicant: Z\n'
+         'Score: 0 / 999 (B)\n'
+         'Decision: APPROVED at 9.9% APR')),
+])
+@truth_table(format_credit_report, "D5", [
+    ("T", ('Y', 0, 'B', 'REFER', 7.0), ('CREDIT ASSESSMENT REPORT\n'
+         'Applicant: Y\n'
+         'Score: 0 / 999 (B)\n'
+         'Decision: REFERRED for manual underwriting')),
+    ("F", ('Z', 0, 'B', 'DECLINE', None), 'CREDIT ASSESSMENT REPORT\nApplicant: Z\nScore: 0 / 999 (B)\nDecision: DECLINED'),
+])
+class TestFormatCreditReportConditions(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

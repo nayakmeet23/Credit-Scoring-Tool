@@ -145,5 +145,24 @@ class TestDeclineReasons(unittest.TestCase):
     pass
 
 
+# US-35 format_credit_report(name, score, band, decision, rate)
+# EC1 approved with rate | EC2 referred | EC3 declined | EC4 missing name (I)
+# EC5 unknown decision (I) | EC6 approved without rate (I)
+@cases(format_credit_report, [
+    ("ec1_approved", ("Priya Sharma", 983, "EXCELLENT", "APPROVE", 5.9), REPORT_APPROVED),
+    ("ec2_referred", ("James Walker", 647, "FAIR", "REFER", None),
+     "CREDIT ASSESSMENT REPORT\nApplicant: James Walker\nScore: 647 / 999 (FAIR)\n"
+     "Decision: REFERRED for manual underwriting"),
+    ("ec3_declined", ("Aisha Khan", 516, "POOR", "DECLINE", None),
+     "CREDIT ASSESSMENT REPORT\nApplicant: Aisha Khan\nScore: 516 / 999 (POOR)\n"
+     "Decision: DECLINED"),
+    ("ec4_missing_name", ("", 500, "POOR", "DECLINE", None), ValueError),
+    ("ec5_unknown_decision", ("Tom Li", 741, "GOOD", "PENDING", None), ValueError),
+    ("ec6_approve_without_rate", ("Tom Li", 741, "GOOD", "APPROVE", None), ValueError),
+])
+class TestCreditReport(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

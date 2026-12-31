@@ -110,5 +110,23 @@ class TestDeclineReasons(unittest.TestCase):
     pass
 
 
+# US-35: S1 raise name | S2 raise decision | S3 raise no rate | S4 approved | S5 referred
+#        S6 declined
+@cases(format_credit_report, [
+    ("s1_name", ("", 1, "X", "DECLINE", None), ValueError),
+    ("s2_decision", ("N", 1, "X", "?", None), ValueError),
+    ("s3_no_rate", ("N", 1, "X", "APPROVE", None), ValueError),
+    ("s4_approved", ("N", 1, "X", "APPROVE", 5.0),
+     "CREDIT ASSESSMENT REPORT\nApplicant: N\nScore: 1 / 999 (X)\nDecision: APPROVED at 5.0% APR"),
+    ("s5_referred", ("N", 1, "X", "REFER", None),
+     "CREDIT ASSESSMENT REPORT\nApplicant: N\nScore: 1 / 999 (X)\n"
+     "Decision: REFERRED for manual underwriting"),
+    ("s6_declined", ("N", 1, "X", "DECLINE", None),
+     "CREDIT ASSESSMENT REPORT\nApplicant: N\nScore: 1 / 999 (X)\nDecision: DECLINED"),
+])
+class TestCreditReport(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
