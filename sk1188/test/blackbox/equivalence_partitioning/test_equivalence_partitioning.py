@@ -124,5 +124,18 @@ class TestDisposableIncome(unittest.TestCase):
     pass
 
 
+# US-25 calculate_max_affordable_payment(disposable, buffer)
+# EC1 normal | EC2 disposable <= 0 | EC3 result under 25 | EC4 buffer out of 0-50 (I)
+@cases(calculate_max_affordable_payment, [
+    ("ec1_normal", (1000, 20), 800.0),
+    ("ec2_no_disposable", (-100, 20), 0.0),
+    ("ec3_too_small", (30, 20), 0.0),
+    ("ec4_buffer_negative", (1000, -1), ValueError),
+    ("ec4_buffer_above_50", (1000, 51), ValueError),
+])
+class TestMaxAffordablePayment(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -119,5 +119,21 @@ class TestDisposableIncome(unittest.TestCase):
     pass
 
 
+# US-25 boundaries: buffer 0/50, disposable 0, result 25
+@cases(calculate_max_affordable_payment, [
+    ("buffer_minus_1", (500, -1), ValueError),
+    ("buffer_0", (500, 0), 500.0),
+    ("buffer_50", (500, 50), 250.0),
+    ("buffer_51", (500, 51), ValueError),
+    ("disposable_0", (0, 10), 0.0),
+    ("disposable_0_01", (0.01, 0), 0.0),
+    ("result_24_99", (24.99, 0), 0.0),
+    ("result_25", (25, 0), 25.0),
+    ("result_25_01", (25.01, 0), 25.01),
+])
+class TestMaxAffordablePayment(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

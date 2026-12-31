@@ -199,7 +199,14 @@ class AffordabilityCalculator:
 
         Raises ValueError for a buffer outside 0-50%.
         """
-        raise NotImplementedError("US-25 not implemented yet")
+        if buffer_percent < 0 or buffer_percent > 50:
+            raise ValueError("Buffer must be between 0 and 50 percent")
+        if disposable_income <= 0:
+            return 0.0
+        affordable = disposable_income * (1 - buffer_percent / 100.0)
+        if affordable < MIN_LENDABLE_PAYMENT:
+            return 0.0
+        return round(affordable, 2)
 
 
     @staticmethod

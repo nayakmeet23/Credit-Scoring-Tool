@@ -149,5 +149,20 @@ class TestCalculateDisposableIncomeFrames(unittest.TestCase):
     pass
 
 
+# US-25 calculate_max_affordable_payment - 8 frames from tsl/US-25_calculate_max_affordable_payment.tsl
+@tsl_frames(calculate_max_affordable_payment, os.path.join(TSL, "US-25_calculate_max_affordable_payment.tsl"), [
+    (1, (1000, -1), ValueError),
+    (2, (1000, 51), ValueError),
+    (3, (-100, 0), 0.0),
+    (4, (-100, 20), 0.0),
+    (5, (30, 0), 30.0),
+    (6, (30, 20), 0.0),
+    (7, (1000, 0), 1000.0),
+    (8, (1000, 20), 800.0),
+])
+class TestCalculateMaxAffordablePaymentFrames(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
