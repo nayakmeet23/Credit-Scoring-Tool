@@ -156,5 +156,31 @@ class TestRegisterApplicant(unittest.TestCase):
         self.assertEqual(explore(self, register_applicant, steps), 10)
 
 
+_FOLDER = tempfile.mkdtemp(prefix="cst_conc_")
+_MISSING = os.path.join(_FOLDER, "missing")
+
+
+class TestSaveApplicants(InTempFolder, unittest.TestCase):
+    """US-07: 8 feasible paths (folder existence is part of the input)."""
+
+    def test_concolic_exploration(self):
+        steps = [
+            Step(lambda: (registry_with_one(), os.path.join(_FOLDER, "r.json")), 1,
+                 "path & .json & has dir & dir exists", "negate dir exists"),
+            Step(lambda: ({}, os.path.join(_MISSING, "r.json")), ValueError,
+                 "path & .json & has dir & dir missing", "negate has dir"),
+            Step(lambda: (registry_with_one(), "r.json"), 1, "path & .json & no dir part",
+                 "negate .json"),
+            Step(lambda: ({}, "r.txt"), 0, "path & !.json & .txt & no dir part", "negate no dir part"),
+            Step(lambda: ({}, os.path.join(_FOLDER, "r.txt")), 0,
+                 "path & .txt & has dir & dir exists", "negate dir exists"),
+            Step(lambda: ({}, os.path.join(_MISSING, "r.txt")), ValueError,
+                 "path & .txt & has dir & dir missing", "negate .txt"),
+            Step(lambda: ({}, "r.csv"), ValueError, "path & !.json & !.txt", "negate path given"),
+            Step(lambda: ({}, ""), ValueError, "path empty", "nothing left to negate"),
+        ]
+        self.assertEqual(explore(self, save_applicants, steps), 8)
+
+
 if __name__ == "__main__":
     unittest.main()

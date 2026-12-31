@@ -176,5 +176,22 @@ class TestRegisterApplicantFrames(unittest.TestCase):
     pass
 
 
+# US-07 save_applicants - 10 frames from tsl/US-07_save_applicants.tsl
+@tsl_frames(save_applicants, os.path.join(TSL, "US-07_save_applicants.tsl"), [
+    (1, lambda: (registry_with_one(), ""), ValueError),
+    (2, lambda: (registry_with_one(), temp_path('applicants.csv')), ValueError),
+    (3, lambda: (registry_with_one(), os.path.join(missing_folder_path(), 'applicants.json')), ValueError),
+    (4, lambda: (registry_with_one(), 'applicants.json'), 1),
+    (5, lambda: ({}, temp_path('applicants.json')), 0),
+    (6, lambda: ({}, temp_path('applicants.txt')), 0),
+    (7, lambda: (registry_with_one(), temp_path('applicants.json')), 1),
+    (8, lambda: (registry_with_one(), temp_path('applicants.txt')), 1),
+    (9, lambda: (registry_of(3), temp_path('applicants.json')), 3),
+    (10, lambda: (registry_of(3), temp_path('applicants.txt')), 3),
+])
+class TestSaveApplicantsFrames(InTempFolder, unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,18 @@
+# US-07 save_applicants(registry, file_path)
+# As a loan officer, I want applicant records saved to a text file, so that no data is lost when the tool closes.
+
+Parameters:
+    Registry:
+        empty.
+        one record.
+        several records.
+    File name:
+        empty.                      [error]
+        other extension.            [error]
+        ends in json.
+        ends in txt.
+Environments:
+    Folder:
+        missing folder.             [error]
+        no folder part.             [single]
+        existing folder.

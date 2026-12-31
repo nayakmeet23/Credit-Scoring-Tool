@@ -96,5 +96,16 @@ class TestRegisterApplicant(unittest.TestCase):
     pass
 
 
+# US-07: S1 raise empty | S2 raise extension | S3 raise folder | S4 sort + write + return
+@cases(save_applicants, [
+    ("s1_empty_path", lambda: ({}, ""), ValueError),
+    ("s2_extension", lambda: ({}, temp_path("a.doc")), ValueError),
+    ("s3_missing_folder", lambda: ({}, missing_folder_path()), ValueError),
+    ("s4_write", lambda: (registry_with_one(), temp_path("a.json")), 1),
+])
+class TestSaveApplicants(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

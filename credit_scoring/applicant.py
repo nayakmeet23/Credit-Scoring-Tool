@@ -190,7 +190,17 @@ class ApplicantManager:
 
         Returns the number of records written. Raises ValueError for a bad path.
         """
-        raise NotImplementedError("US-07 not implemented yet")
+        if not file_path:
+            raise ValueError("A file path is required")
+        if not (file_path.endswith(".json") or file_path.endswith(".txt")):
+            raise ValueError("File must be a .json or .txt text file")
+        directory = os.path.dirname(file_path)
+        if directory and not os.path.isdir(directory):
+            raise ValueError("Folder does not exist: " + directory)
+        records = sorted(registry.values(), key=lambda record: record["applicant_id"])
+        with open(file_path, "w", encoding="utf-8") as handle:
+            json.dump(records, handle, indent=2)
+        return len(records)
 
 
     @staticmethod

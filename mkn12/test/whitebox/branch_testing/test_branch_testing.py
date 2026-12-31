@@ -98,5 +98,16 @@ class TestRegisterApplicant(unittest.TestCase):
     pass
 
 
+# US-07: D1 empty path | D2 bad extension | D3 folder missing
+@cases(save_applicants, [
+    ("d1T", lambda: ({}, None), ValueError),
+    ("d1F_d2T", lambda: ({}, temp_path("a.pdf")), ValueError),
+    ("d2F_d3T", lambda: ({}, missing_folder_path()), ValueError),
+    ("d2F_d3F", lambda: (registry_with_one(), temp_path("a.txt")), 1),
+])
+class TestSaveApplicants(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
