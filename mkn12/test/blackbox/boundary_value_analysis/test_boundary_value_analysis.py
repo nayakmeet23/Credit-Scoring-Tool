@@ -123,5 +123,20 @@ class TestRegisterApplicant(unittest.TestCase):
     pass
 
 
+def _registry_of(size):
+    return {"ID-{:04d}".format(n): {"applicant_id": "ID-{:04d}".format(n)} for n in range(size)}
+
+
+# US-07 boundaries: registry size 0/1/2, extension edge ".jso"
+@cases(save_applicants, [
+    ("size_0", lambda: ({}, temp_path("a.json")), 0),
+    ("size_1", lambda: (_registry_of(1), temp_path("a.json")), 1),
+    ("size_2", lambda: (_registry_of(2), temp_path("a.json")), 2),
+    ("extension_one_char_short", lambda: (_registry_of(1), temp_path("a.jso")), ValueError),
+])
+class TestSaveApplicants(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

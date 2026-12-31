@@ -233,5 +233,41 @@ class TestRegisterApplicant(unittest.TestCase):
     pass
 
 
+# --------------------------------------------------------------------------
+# US-07 save_applicants(registry, file_path) - the file system is part of the
+# symbolic state (does the folder exist?)
+# --------------------------------------------------------------------------
+_FOLDER = tempfile.mkdtemp(prefix="cst_sym_")
+_MISSING = os.path.join(_FOLDER, "missing")
+SAVE_HELPERS = {"os": os}
+EMPTY_PATH = "not file_path"
+JSON, TXT = "file_path.endswith('.json')", "file_path.endswith('.txt')"
+HAS_DIR, NO_DIR = "os.path.dirname(file_path) != ''", "not os.path.isdir(os.path.dirname(file_path))"
+SAVE_PATHS = [
+    P("P1", [(EMPTY_PATH, True)], {"registry": {}, "file_path": ""}, ValueError),
+    P("P2", [(EMPTY_PATH, False), (JSON, False), (TXT, False)],
+      {"registry": {}, "file_path": "a.csv"}, ValueError),
+    P("P3", [(EMPTY_PATH, False), (JSON, True), (HAS_DIR, False)],
+      {"registry": registry_with_one(), "file_path": "a.json"}, 1, symbolic_output="len(R)"),
+    P("P4", [(EMPTY_PATH, False), (JSON, True), (HAS_DIR, True), (NO_DIR, False)],
+      {"registry": registry_with_one(), "file_path": os.path.join(_FOLDER, "a.json")}, 1,
+      symbolic_output="len(R)"),
+    P("P5", [(EMPTY_PATH, False), (JSON, True), (HAS_DIR, True), (NO_DIR, True)],
+      {"registry": {}, "file_path": os.path.join(_MISSING, "a.json")}, ValueError),
+    P("P6", [(EMPTY_PATH, False), (JSON, False), (TXT, True), (HAS_DIR, False)],
+      {"registry": {}, "file_path": "a.txt"}, 0, symbolic_output="len(R)"),
+    P("P7", [(EMPTY_PATH, False), (JSON, False), (TXT, True), (HAS_DIR, True), (NO_DIR, False)],
+      {"registry": {}, "file_path": os.path.join(_FOLDER, "a.txt")}, 0,
+      symbolic_output="len(R)"),
+    P("P8", [(EMPTY_PATH, False), (JSON, False), (TXT, True), (HAS_DIR, True), (NO_DIR, True)],
+      {"registry": {}, "file_path": os.path.join(_MISSING, "a.txt")}, ValueError),
+]
+
+
+@symbolic_cases(save_applicants, SAVE_PATHS, ["registry", "file_path"], SAVE_HELPERS)
+class TestSaveApplicants(InTempFolder, unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

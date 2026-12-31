@@ -131,5 +131,19 @@ class TestRegisterApplicant(unittest.TestCase):
     pass
 
 
+# US-07 save_applicants(registry, file_path)
+# EC1 valid .json path | EC2 valid .txt path | EC3 empty path
+# EC4 other extension | EC5 folder does not exist
+@cases(save_applicants, [
+    ("ec1_valid_json", lambda: (registry_with_one(), temp_path("a.json")), 1),
+    ("ec2_valid_txt", lambda: (registry_with_one(), temp_path("a.txt")), 1),
+    ("ec3_empty_path", lambda: (registry_with_one(), ""), ValueError),
+    ("ec4_wrong_extension", lambda: (registry_with_one(), temp_path("a.csv")), ValueError),
+    ("ec5_missing_folder", lambda: (registry_with_one(), missing_folder_path()), ValueError),
+])
+class TestSaveApplicants(unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -274,5 +274,32 @@ class TestRegisterApplicantConditions(unittest.TestCase):
     pass
 
 
+# US-07 save_applicants - 3 decision(s); file paths are created fresh for every row
+#   D1: not file_path   [c1 = not file_path]
+#   D2: not (file_path.endswith(".json") or file_path.endswith(".txt"))
+#       [c1 = file_path.endswith(".json"), c2 = file_path.endswith(".txt")]
+#   D3: directory and not os.path.isdir(directory)   [c1 = directory, c2 = not os.path.isdir(directory)]
+@truth_table(save_applicants, "D1", [
+    ("T", lambda: ({}, ""), ValueError),
+    ("F", lambda: (registry_with_one(), temp_path("a.json")), 1),
+])
+@truth_table(save_applicants, "D2", [
+    ("TF", lambda: (registry_with_one(), temp_path("a.json")), 1),
+    ("FT", lambda: (registry_with_one(), temp_path("a.txt")), 1),
+    ("FF", lambda: ({}, temp_path("a.yaml")), ValueError),
+], infeasible={
+    "TT": "a file name cannot end with both .json and .txt",
+})
+@truth_table(save_applicants, "D3", [
+    ("TT", lambda: ({}, missing_folder_path()), ValueError),
+    ("TF", lambda: (registry_with_one(), temp_path("a.json")), 1),
+    ("FT", lambda: (registry_with_one(), "applicants.txt"), 1),
+], infeasible={
+    "FF": "c1 False means the folder name is empty, and an empty name is never an existing folder, so c2 is True",
+})
+class TestSaveApplicantsConditions(InTempFolder, unittest.TestCase):
+    pass
+
+
 if __name__ == "__main__":
     unittest.main()
