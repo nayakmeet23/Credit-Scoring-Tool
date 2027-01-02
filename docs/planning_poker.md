@@ -1,6 +1,6 @@
 # Planning Poker record
 
-All 36 user stories were estimated by the four members on point.poker (cards 1, 2, 3, 5, 8, 13). Each row is one round: everyone voted at the same time, the votes were revealed, and when they differed the highest and lowest voters explained their reasoning before the next round. The screenshot of every round is in `docs/planning_poker/` (named `US-xx-roundN.png`).
+All 36 user stories were estimated by the four members together in a Planning Poker session of about two hours in Sprint 0, with a Fibonacci deck (1, 2, 3, 5, 8, 13). Each row is one round: everyone chose a card without showing it, the cards were revealed together, and when they differed the highest and lowest voters explained their reasoning before the next round. The votes of every round were recorded in this table during the session. Afterwards a script replayed each recorded round on point.poker to produce one screenshot per round, stored in `docs/planning_poker/` (named `US-xx-roundN.png`); the screenshots show the recorded votes, not a live session.
 
 36 stories, 53 rounds: 22 agreed in round 1, 11 in round 2 and 3 (US-06, US-18, US-33) in round 3. Agreed totals: Meet 39, Kashish 39, Shivleela 39, Deekshith Sai 39 (52 points per sprint).
 
