@@ -1,0 +1,324 @@
+{
+  "mkn12": {
+    "mutants": 175,
+    "killed": 173,
+    "live": 2,
+    "equivalent": 2,
+    "score": 1.0,
+    "by_operator": {
+      "UOI": [
+        38,
+        38
+      ],
+      "COR": [
+        11,
+        11
+      ],
+      "ROR": [
+        47,
+        47
+      ],
+      "AOR": [
+        29,
+        29
+      ],
+      "CR": [
+        50,
+        48
+      ]
+    },
+    "live_mutants": [
+      {
+        "id": 145,
+        "function": "save_applicants",
+        "line": 202,
+        "operator": "CR",
+        "change": "2 -> 3",
+        "equivalent": true,
+        "reason": "JSON indent only changes white space in the file; the data loaded back is identical"
+      },
+      {
+        "id": 146,
+        "function": "save_applicants",
+        "line": 202,
+        "operator": "CR",
+        "change": "2 -> 1",
+        "equivalent": true,
+        "reason": "JSON indent only changes white space in the file; the data loaded back is identical"
+      }
+    ]
+  },
+  "kdn5": {
+    "mutants": 364,
+    "killed": 358,
+    "live": 6,
+    "equivalent": 6,
+    "score": 1.0,
+    "by_operator": {
+      "UOI": [
+        44,
+        44
+      ],
+      "COR": [
+        11,
+        11
+      ],
+      "AOR": [
+        43,
+        42
+      ],
+      "ROR": [
+        94,
+        90
+      ],
+      "CR": [
+        172,
+        171
+      ]
+    },
+    "live_mutants": [
+      {
+        "id": 10,
+        "function": "calculate_payment_history_score",
+        "line": 37,
+        "operator": "ROR",
+        "change": "< -> <=",
+        "equivalent": true,
+        "reason": "a score of exactly 0 is set to 0, which it already is"
+      },
+      {
+        "id": 174,
+        "function": "calculate_enquiry_penalty",
+        "line": 125,
+        "operator": "ROR",
+        "change": "<= -> <",
+        "equivalent": true,
+        "reason": "5 searches give 5 x 10 = 50, the same as the 'more than 5' penalty of 50"
+      },
+      {
+        "id": 187,
+        "function": "calculate_enquiry_penalty",
+        "line": 125,
+        "operator": "CR",
+        "change": "5 -> 4",
+        "equivalent": true,
+        "reason": "5 searches give 5 x 10 = 50, the same as the 'more than 5' penalty of 50"
+      },
+      {
+        "id": 194,
+        "function": "calculate_enquiry_penalty",
+        "line": 130,
+        "operator": "AOR",
+        "change": "// -> /",
+        "equivalent": true,
+        "reason": "the penalty is always a multiple of 10, so halving it with / or // gives the same value"
+      },
+      {
+        "id": 307,
+        "function": "calculate_credit_history_score",
+        "line": 229,
+        "operator": "ROR",
+        "change": "< -> <=",
+        "equivalent": true,
+        "reason": "a score of exactly 0 is set to 0, which it already is"
+      },
+      {
+        "id": 316,
+        "function": "calculate_credit_history_score",
+        "line": 221,
+        "operator": "ROR",
+        "change": "> -> >=",
+        "equivalent": true,
+        "reason": "a SEVERE score of exactly 20 is capped to 20, which it already is"
+      }
+    ]
+  },
+  "sk1188": {
+    "mutants": 398,
+    "killed": 387,
+    "live": 11,
+    "equivalent": 11,
+    "score": 1.0,
+    "by_operator": {
+      "UOI": [
+        40,
+        40
+      ],
+      "ROR": [
+        100,
+        93
+      ],
+      "COR": [
+        13,
+        13
+      ],
+      "AOR": [
+        95,
+        95
+      ],
+      "CR": [
+        150,
+        146
+      ]
+    },
+    "live_mutants": [
+      {
+        "id": 40,
+        "function": "calculate_monthly_net_income",
+        "line": 80,
+        "operator": "ROR",
+        "change": "> -> >=",
+        "equivalent": true,
+        "reason": "at exactly 100,000 the allowance taper removes (100,000 - 100,000) / 2 = 0"
+      },
+      {
+        "id": 42,
+        "function": "calculate_monthly_net_income",
+        "line": 83,
+        "operator": "ROR",
+        "change": "<= -> <",
+        "equivalent": true,
+        "reason": "at the band edge (taxable = 37,700) the basic and higher rate formulas give the same tax"
+      },
+      {
+        "id": 45,
+        "function": "calculate_monthly_net_income",
+        "line": 90,
+        "operator": "ROR",
+        "change": "<= -> <",
+        "equivalent": true,
+        "reason": "at exactly 12,570 National Insurance is 8% of 0 = 0 either way"
+      },
+      {
+        "id": 56,
+        "function": "calculate_monthly_net_income",
+        "line": 85,
+        "operator": "ROR",
+        "change": "<= -> <",
+        "equivalent": true,
+        "reason": "at the band edge (taxable = 125,140) the higher and additional rate formulas give the same tax"
+      },
+      {
+        "id": 60,
+        "function": "calculate_monthly_net_income",
+        "line": 92,
+        "operator": "ROR",
+        "change": "<= -> <",
+        "equivalent": true,
+        "reason": "at exactly 50,270 both National Insurance formulas give the same amount"
+      },
+      {
+        "id": 166,
+        "function": "score_employment_stability",
+        "line": 125,
+        "operator": "CR",
+        "change": "0 -> 1",
+        "equivalent": true,
+        "reason": "the lowest possible score is 5 (TEMPORARY 20 - 15), so the floor max(0, points) never changes the result"
+      },
+      {
+        "id": 167,
+        "function": "score_employment_stability",
+        "line": 125,
+        "operator": "CR",
+        "change": "0 -> -1",
+        "equivalent": true,
+        "reason": "the lowest possible score is 5 (TEMPORARY 20 - 15), so the floor max(0, points) never changes the result"
+      },
+      {
+        "id": 191,
+        "function": "calculate_debt_to_income_ratio",
+        "line": 144,
+        "operator": "ROR",
+        "change": "> -> >=",
+        "equivalent": true,
+        "reason": "a ratio of exactly 10.0 is capped to 10.0, which it already is"
+      },
+      {
+        "id": 288,
+        "function": "calculate_max_affordable_payment",
+        "line": 204,
+        "operator": "ROR",
+        "change": "<= -> <",
+        "equivalent": true,
+        "reason": "with 0 disposable income the next check (affordable < 25) also returns 0.0"
+      },
+      {
+        "id": 298,
+        "function": "calculate_max_affordable_payment",
+        "line": 204,
+        "operator": "CR",
+        "change": "0 -> 1",
+        "equivalent": true,
+        "reason": "any income up to 1 gives an affordable amount under 25, which also returns 0.0"
+      },
+      {
+        "id": 299,
+        "function": "calculate_max_affordable_payment",
+        "line": 204,
+        "operator": "CR",
+        "change": "0 -> -1",
+        "equivalent": true,
+        "reason": "an income between -1 and 0 gives an affordable amount under 25, which also returns 0.0"
+      }
+    ]
+  },
+  "sdgc1": {
+    "mutants": 272,
+    "killed": 269,
+    "live": 3,
+    "equivalent": 3,
+    "score": 1.0,
+    "by_operator": {
+      "UOI": [
+        43,
+        43
+      ],
+      "AOR": [
+        36,
+        36
+      ],
+      "COR": [
+        15,
+        15
+      ],
+      "ROR": [
+        90,
+        88
+      ],
+      "CR": [
+        88,
+        87
+      ]
+    },
+    "live_mutants": [
+      {
+        "id": 13,
+        "function": "calculate_overall_score",
+        "line": 43,
+        "operator": "ROR",
+        "change": "> -> >=",
+        "equivalent": true,
+        "reason": "a weighted score of exactly 40 is capped to 40, which it already is"
+      },
+      {
+        "id": 109,
+        "function": "determine_interest_rate",
+        "line": 94,
+        "operator": "CR",
+        "change": "1 -> 2",
+        "equivalent": true,
+        "reason": "every base rate and adjustment has one decimal place, so rounding to 2 places gives the same rate"
+      },
+      {
+        "id": 158,
+        "function": "calculate_max_loan_amount",
+        "line": 139,
+        "operator": "ROR",
+        "change": "> -> >=",
+        "equivalent": true,
+        "reason": "a limit of exactly 50,000 is capped to 50,000, which it already is"
+      }
+    ]
+  }
+}

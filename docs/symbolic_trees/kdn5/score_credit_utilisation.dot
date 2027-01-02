@@ -1,0 +1,32 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", labelloc=t, fontsize=16, label="Symbolic execution tree: score_credit_utilisation(u)\nu = utilisation"];
+  node [fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=10];
+  start [shape=oval, style=filled, fillcolor="#e8eef7", label="score_credit_utilisation\nPC = true"];
+  n0 [shape=diamond, style=filled, fillcolor="#fff6d6", label="u < 0"];
+  start -> n0 [label=""];
+  leaf_P1 [shape=box, style="rounded,filled", fillcolor="#fde2c8", label="P1\nraise ValueError"];
+  n0 -> leaf_P1 [label="T"];
+  n1 [shape=diamond, style=filled, fillcolor="#fff6d6", label="u <= 0.10"];
+  n0 -> n1 [label="F"];
+  leaf_P2 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P2\nreturn 100"];
+  n1 -> leaf_P2 [label="T"];
+  n2 [shape=diamond, style=filled, fillcolor="#fff6d6", label="u <= 0.30"];
+  n1 -> n2 [label="F"];
+  leaf_P3 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P3\nreturn 80"];
+  n2 -> leaf_P3 [label="T"];
+  n3 [shape=diamond, style=filled, fillcolor="#fff6d6", label="u <= 0.50"];
+  n2 -> n3 [label="F"];
+  leaf_P4 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P4\nreturn 60"];
+  n3 -> leaf_P4 [label="T"];
+  n4 [shape=diamond, style=filled, fillcolor="#fff6d6", label="u <= 0.75"];
+  n3 -> n4 [label="F"];
+  leaf_P5 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P5\nreturn 30"];
+  n4 -> leaf_P5 [label="T"];
+  n5 [shape=diamond, style=filled, fillcolor="#fff6d6", label="u <= 1.00"];
+  n4 -> n5 [label="F"];
+  leaf_P6 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P6\nreturn 10"];
+  n5 -> leaf_P6 [label="T"];
+  leaf_P7 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P7\nreturn 0"];
+  n5 -> leaf_P7 [label="F"];
+}

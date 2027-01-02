@@ -1,0 +1,28 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", labelloc=t, fontsize=16, label="Symbolic execution tree: format_credit_report(n, x, b, d, r)\nn = applicant_name, x = score, b = risk_band, d = decision, r = interest_rate"];
+  node [fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=10];
+  start [shape=oval, style=filled, fillcolor="#e8eef7", label="format_credit_report\nPC = true"];
+  n0 [shape=diamond, style=filled, fillcolor="#fff6d6", label="not n"];
+  start -> n0 [label=""];
+  leaf_P1 [shape=box, style="rounded,filled", fillcolor="#fde2c8", label="P1\nraise ValueError"];
+  n0 -> leaf_P1 [label="T"];
+  n1 [shape=diamond, style=filled, fillcolor="#fff6d6", label="d not in DECISIONS"];
+  n0 -> n1 [label="F"];
+  leaf_P2 [shape=box, style="rounded,filled", fillcolor="#fde2c8", label="P2\nraise ValueError"];
+  n1 -> leaf_P2 [label="T"];
+  n2 [shape=diamond, style=filled, fillcolor="#fff6d6", label="d == 'APPROVE'"];
+  n1 -> n2 [label="F"];
+  n3 [shape=diamond, style=filled, fillcolor="#fff6d6", label="r is None"];
+  n2 -> n3 [label="T"];
+  leaf_P3 [shape=box, style="rounded,filled", fillcolor="#fde2c8", label="P3\nraise ValueError"];
+  n3 -> leaf_P3 [label="T"];
+  leaf_P4 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P4\nreturn header + APPROVED at r"];
+  n3 -> leaf_P4 [label="F"];
+  n4 [shape=diamond, style=filled, fillcolor="#fff6d6", label="d == 'REFER'"];
+  n2 -> n4 [label="F"];
+  leaf_P5 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P5\nreturn header + REFERRED"];
+  n4 -> leaf_P5 [label="T"];
+  leaf_P6 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P6\nreturn header + DECLINED"];
+  n4 -> leaf_P6 [label="F"];
+}
