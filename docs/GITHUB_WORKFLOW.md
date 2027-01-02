@@ -29,22 +29,18 @@ At the end of each sprint: close its milestone, move its cards to Done and tag t
 
 ## 2. Planning Poker (evidence for the report and video)
 
-Done in Sprint 0 on point.poker: every member picked a card (1, 2, 3, 5, 8, 13) without showing it, everyone revealed at once, the highest and lowest voters explained their reasoning, and the team voted again until the cards agreed. The round-by-round record is `docs/planning_poker.md` and the screenshot of every round is in `docs/planning_poker/`.
+Done in Sprint 0 in a session of about two hours with all four members: every member picked a card (1, 2, 3, 5, 8, 13) without showing it, everyone revealed at once, the highest and lowest voters explained their reasoning, and the team voted again until the cards agreed. The votes were recorded round by round in `docs/planning_poker.md`. Afterwards the recorded rounds were replayed on point.poker to make one screenshot per round (`docs/planning_poker/`).
 
 ## 3. Working on a user story (every member, every story)
 
+The function and its tests for each story were drafted with AI assistance before the sprints and kept as one patch per story. In each sprint the owner reviewed their story and applied it from their own GitHub account with `tools/apply_story.sh`:
+
 ```
-git checkout main
-git pull
-git checkout US-01-validate-applicant-age        # the branch linked to your issue
-#   implement the function + write the tests for all 11 techniques
-python run_tests.py --member mkn12               # everything must pass
-git add credit_scoring/applicant.py mkn12/
-git commit -m "US-01: validate applicant age + tests (EP, BVA, CP, random, WB, symbolic, concolic)"
-git push -u origin US-01-validate-applicant-age
+git checkout main && git pull
+bash tools/apply_story.sh US-01      # shows the owner and account, asks for confirmation
 ```
 
-Then open a **pull request** into `main` whose description contains `Closes #<issue number>`. A teammate reviews it (code review evidence), approves it and merges with **Create a merge commit**. **Do not delete the branch.** Move the card to *Done* and set its end date.
+The script checks out the story's linked branch, applies the story patch, runs all of the owner's test packages (`python run_tests.py --member mkn12`), commits only if every test passes, pushes the branch and opens a **pull request** into `main` whose description contains `Closes #<issue number>`. A teammate then reviews the changes, approves the pull request and merges it with **Create a merge commit**. **The branch is not deleted.** The board workflows move the card to *In review* and *Done*.
 
 Only commit your own module and your own `<user_id>/` folder. The commit author must be you, so each member's work shows under their own GitHub account.
 
@@ -54,11 +50,11 @@ Only commit your own module and your own `<user_id>/` folder. The commit author 
 |---|---|
 | Configuration items | Source modules, test packages, `project_management/` data, `docs/`, README, report |
 | Identification | One branch per user story (`US-xx-name`), commit messages start with the story id |
-| Baselines | `main` after each sprint review, tagged `sprint-1`, `sprint-2`, `sprint-3`, `v1.0-submission` |
+| Baselines | `main` after each sprint, tagged `sprint-1`, `sprint-2`, `sprint-3`; the submission is tagged `v1.0.0` |
 | Change control | Pull request + one reviewer approval; `main` is protected |
 | Status accounting | GitHub Project board (status, owner, dates) and the issue history |
 | Audits | Sprint review checklist: tests pass, coverage reported, board up to date (see CMMI evidence) |
-| Versioning | Semantic versioning of the tags: v0.1.0 backbone, v0.2.0, v0.3.0, v0.4.0 per sprint, v1.0.0 submission |
+| Versioning | Semantic versioning for releases: `v0.1.0` backbone, `v1.0.0` submission; sprint baselines are named `sprint-N` |
 
 Tag a baseline at the end of each sprint:
 

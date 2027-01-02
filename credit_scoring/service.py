@@ -4,9 +4,13 @@ This is the shared "backbone" built in Sprint 0 by the whole team. Each
 step calls a function owned by one team member.
 """
 
+import math
+
 from credit_scoring import affordability, applicant, credit_history, decision
 
 STRESS_BUFFER_PERCENT = 20
+# Applicants with no employment contract: their stability score for employment is 0
+NO_CONTRACT_STATUSES = ("UNEMPLOYED", "STUDENT")
 
 
 def assess_application(record, profile, loan_request):
@@ -16,7 +20,25 @@ def assess_application(record, profile, loan_request):
                    residential_status, years_at_address)
     profile      - financial profile (income, payments, credit accounts...)
     loan_request - {"amount": ..., "term_months": ...}
+
+    Raises ValueError for a loan outside 1,000-50,000 / 12-84 months, for an
+    applicant who would be too old at the end of this loan term, and for an
+    invalid declared income.
     """
+    amount = loan_request["amount"]
+    term_months = loan_request["term_months"]
+    if amount < decision.MIN_LOAN or amount > decision.MAX_LOAN:
+        raise ValueError("Loan amount must be between 1,000 and 50,000")
+    if term_months < decision.MIN_TERM_MONTHS or term_months > decision.MAX_TERM_MONTHS:
+        raise ValueError("Term must be between 12 and 84 months")
+    # The age rule (US-01) is checked again against the term actually requested
+    if "age" in record:
+        term_years = math.ceil(term_months / 12.0)
+        age_check = applicant.ApplicantManager.validate_applicant_age(record["age"], term_years)
+        if age_check != "VALID":
+            raise ValueError("Applicant is not eligible for a {}-month loan ({})".format(
+                term_months, age_check))
+
     # Credit history (kdn5)
     payment = credit_history.CreditHistoryScorer.calculate_payment_history_score(
         profile["on_time_payments"], profile["late_payments"], profile["missed_payments"])
@@ -49,11 +71,15 @@ def assess_application(record, profile, loan_request):
         profile["dependants"])
     max_payment = affordability.AffordabilityCalculator.calculate_max_affordable_payment(
         disposable, STRESS_BUFFER_PERCENT)
+    if profile["employment_status"] in NO_CONTRACT_STATUSES:
+        employment_points = 0
+    else:
+        employment_points = affordability.AffordabilityCalculator.score_employment_stability(
+            profile["employment_type"], profile["months_in_role"])
     stability = round(
         0.4 * applicant.ApplicantManager.score_residential_stability(
             record["residential_status"], record["years_at_address"])
-        + 0.4 * affordability.AffordabilityCalculator.score_employment_stability(
-            profile["employment_type"], profile["months_in_role"])
+        + 0.4 * employment_points
         + 0.2 * mix, 1)
     stability = min(100, stability)
 
@@ -61,21 +87,48 @@ def assess_application(record, profile, loan_request):
     score = decision.LendingDecisionEngine.calculate_overall_score(
         history_score, affordability.AffordabilityCalculator.score_debt_to_income(dti), stability)
     band = decision.LendingDecisionEngine.assign_risk_band(score)
-    rate = decision.LendingDecisionEngine.determine_interest_rate(
-        band, loan_request["amount"], loan_request["term_months"])
+    rate = decision.LendingDecisionEngine.determine_interest_rate(band, amount, term_months)
     if rate is None:
         monthly_payment = None
         affordability_status = "UNAFFORDABLE"
     else:
         monthly_payment = affordability.AffordabilityCalculator.calculate_monthly_repayment(
-            loan_request["amount"], rate, loan_request["term_months"])
+            amount, rate, term_months)
         affordability_status = affordability.AffordabilityCalculator.assess_affordability(
             monthly_payment, max_payment, dti)
     outcome = decision.LendingDecisionEngine.make_lending_decision(
         score, affordability_status, bankruptcy, default_category)
+    max_loan = decision.LendingDecisionEngine.calculate_max_loan_amount(
+        band, profile["annual_income"], profile.get("existing_unsecured_debt", 0))
+
+    # An automatic approval needs checked income and an amount within the limit;
+    # otherwise the case goes to an underwriter. Every referral says why.
+    referral_reasons = []
+    if outcome == "REFER":
+        if score < 721:
+            referral_reasons.append("SCORE_BELOW_AUTO_APPROVAL")
+        if affordability_status == "STRETCHED":
+            referral_reasons.append("STRETCHED_AFFORDABILITY")
+        if bankruptcy == "HIGH_RISK":
+            referral_reasons.append("RECENT_BANKRUPTCY")
+    if outcome in ("APPROVE", "REFER"):
+        if income_check == "VERIFY":
+            referral_reasons.append("INCOME_NEEDS_VERIFICATION")
+        if amount > max_loan:
+            referral_reasons.append("AMOUNT_ABOVE_MAXIMUM")
+        if referral_reasons:
+            outcome = "REFER"
+
     reasons = []
     if outcome == "DECLINE":
         reasons = decision.LendingDecisionEngine.generate_decline_reasons(score, dti, default_category)
+        specific = []
+        if bankruptcy == "BLOCK":
+            specific.append("UNDISCHARGED_BANKRUPTCY")
+        if affordability_status == "UNAFFORDABLE":
+            specific.append("UNAFFORDABLE_REPAYMENT")
+        if specific:
+            reasons = [r for r in reasons if r != "POLICY_RULES"] + specific
     name = record["first_name"] + " " + record["last_name"]
     return {
         "score": score,
@@ -85,8 +138,8 @@ def assess_application(record, profile, loan_request):
         "monthly_payment": monthly_payment,
         "affordability": affordability_status,
         "income_check": income_check,
-        "max_loan_amount": decision.LendingDecisionEngine.calculate_max_loan_amount(
-            band, profile["annual_income"], profile.get("existing_unsecured_debt", 0)),
+        "max_loan_amount": max_loan,
+        "referral_reasons": referral_reasons,
         "decline_reasons": reasons,
         "report": decision.LendingDecisionEngine.format_credit_report(
             name, score, band, outcome, rate if outcome == "APPROVE" else None),

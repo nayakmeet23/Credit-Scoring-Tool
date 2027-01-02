@@ -3,6 +3,7 @@
 Run with:  python main.py
 """
 
+import datetime
 import os
 
 from credit_scoring import applicant, decision, service
@@ -21,10 +22,17 @@ MENU = """
 7. Save and exit
 """
 
+def upper_text(raw):
+    """Cast for code words such as EMPLOYED, so 'employed' is accepted too."""
+    return raw.strip().upper()
+
+
 PROFILE_PROMPTS = [
     ("annual_income", "Annual gross income (GBP)", float),
-    ("employment_status", "Employment status (EMPLOYED/SELF_EMPLOYED/RETIRED/STUDENT/UNEMPLOYED)", str),
-    ("employment_type", "Contract type (PERMANENT/CONTRACT/SELF_EMPLOYED/TEMPORARY/RETIRED)", str),
+    ("employment_status", "Employment status (EMPLOYED/SELF_EMPLOYED/RETIRED/STUDENT/UNEMPLOYED)",
+     upper_text),
+    ("employment_type", "Contract type (PERMANENT/CONTRACT/SELF_EMPLOYED/TEMPORARY/RETIRED)",
+     upper_text),
     ("months_in_role", "Months in current role", int),
     ("on_time_payments", "On-time payments (last 24 months)", int),
     ("late_payments", "Late payments", int),
@@ -46,6 +54,7 @@ PROFILE_PROMPTS = [
     ("mortgages", "Number of mortgages", int),
     ("housing_cost", "Monthly rent/mortgage", float),
     ("monthly_debt_payments", "Monthly debt repayments", float),
+    ("existing_unsecured_debt", "Existing unsecured debt, e.g. loans and cards (GBP)", float),
     ("dependants", "Number of dependants", int),
 ]
 
@@ -74,6 +83,9 @@ def register(registry, input_func=input):
                                   str, input_func).upper(),
         "years_at_address": ask("Years at current address", int, input_func),
     }
+    # US-06 does not check these two fields, so check them with US-05 before registering
+    applicant.ApplicantManager.score_residential_stability(data["residential_status"],
+                                                           data["years_at_address"])
     applicant_id = applicant.ApplicantManager.register_applicant(registry, data)
     print("Registered applicant " + applicant_id)
     return applicant_id
@@ -96,21 +108,38 @@ def assess(registry, input_func=input):
         print("Unknown applicant.")
         return None
     record = registry[applicant_id]
-    if "financial_profile" not in record:
-        profile = {key: ask(text, cast, input_func) for key, text, cast in PROFILE_PROMPTS}
-        record["financial_profile"] = profile
+    profile = record.get("financial_profile") or ask_profile(input_func)
     loan = {
         "amount": ask("Loan amount (1,000 - 50,000)", float, input_func),
         "term_months": ask("Term in months (12 - 84)", int, input_func),
     }
-    result = service.assess_application(record, record["financial_profile"], loan)
-    record["last_assessment"] = {"score": result["score"], "decision": result["decision"]}
+    result = service.assess_application(record, profile, loan)
+    # The profile is kept only once an assessment has worked, so a wrong answer
+    # can be corrected by simply running the assessment again.
+    record["financial_profile"] = profile
+    record["last_assessment"] = {"score": result["score"], "decision": result["decision"],
+                                 "system_decision": result["decision"]}
     print()
     print(result["report"])
     if result["decline_reasons"]:
         print("Reasons: " + ", ".join(result["decline_reasons"]))
-    print("Maximum loan available: GBP {:,}".format(result["max_loan_amount"]))
+    if result["referral_reasons"]:
+        print("Referred because: " + ", ".join(result["referral_reasons"]))
+    if result["decision"] != "DECLINE":
+        print("Maximum loan available: GBP {:,}".format(result["max_loan_amount"]))
     return result
+
+
+def ask_profile(input_func=input):
+    """Ask the financial profile questions. No contract questions for the unemployed or students."""
+    profile = {}
+    for key, text, cast in PROFILE_PROMPTS:
+        if key in ("employment_type", "months_in_role") and \
+                profile.get("employment_status") in service.NO_CONTRACT_STATUSES:
+            profile[key] = "NONE" if key == "employment_type" else 0
+            continue
+        profile[key] = ask(text, cast, input_func)
+    return profile
 
 
 def update(registry, input_func=input):
@@ -119,6 +148,11 @@ def update(registry, input_func=input):
     value = ask("New value", str, input_func)
     if field == "years_at_address":
         value = int(value)
+    if field == "email":
+        # US-09 does not look at other applicants, so refuse an e-mail that is already in use
+        for other_id, other in registry.items():
+            if other_id != applicant_id and other.get("email", "").lower() == value.strip().lower():
+                raise ValueError("E-mail already used by applicant " + other_id)
     applicant.ApplicantManager.update_applicant_details(registry, applicant_id, field, value)
     print("Updated.")
 
@@ -129,12 +163,20 @@ def override(registry, input_func=input):
     if not record or "last_assessment" not in record:
         print("Applicant has not been assessed yet.")
         return
+    last = record["last_assessment"]
     new_decision = ask("New decision (APPROVE/REFER/DECLINE)", str, input_func).upper()
     level = ask("Your underwriter level (1-3)", int, input_func)
     reason = ask("Reason", str, input_func)
-    record["last_assessment"]["decision"] = decision.LendingDecisionEngine.apply_manual_override(
-        record["last_assessment"]["decision"], new_decision, level, reason)
-    print("Decision is now " + record["last_assessment"]["decision"])
+    # Permission is always checked against the automated decision, so two
+    # level-2 overrides (DECLINE -> REFER -> APPROVE) cannot get round the
+    # level-3 rule for approving a declined loan.
+    system_decision = last.get("system_decision", last["decision"])
+    last["decision"] = decision.LendingDecisionEngine.apply_manual_override(
+        system_decision, new_decision, level, reason)
+    last["system_decision"] = system_decision
+    last["override"] = {"from": system_decision, "to": last["decision"], "level": level,
+                        "reason": reason.strip(), "date": datetime.date.today().isoformat()}
+    print("Decision is now " + last["decision"])
 
 
 def statistics(registry):
@@ -148,7 +190,15 @@ def statistics(registry):
 
 
 def run(data_file=DATA_FILE, input_func=input):
-    registry = applicant.ApplicantManager.load_applicants(data_file)
+    try:
+        registry = applicant.ApplicantManager.load_applicants(data_file)
+    except ValueError as error:
+        # Keep the damaged file for inspection instead of crashing or overwriting it
+        backup = data_file + ".corrupted"
+        os.replace(data_file, backup)
+        print("Could not read {} ({}). It was moved to {} and an empty registry "
+              "was started.".format(data_file, error, backup))
+        registry = {}
     print("Loaded {} applicant(s) from {}".format(len(registry), data_file))
     actions = {
         "1": lambda: register(registry, input_func),

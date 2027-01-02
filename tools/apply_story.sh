@@ -18,6 +18,7 @@
 #   6. commits, pushes and opens a pull request that closes the story's issue
 set -e
 
+main() {
 STORY="$1"
 PATCHES="${2:-../handover/patches}"
 if [ -z "$STORY" ]; then
@@ -28,19 +29,19 @@ fi
 cd "$(git rev-parse --show-toplevel)"
 
 # --- 1. the story ---------------------------------------------------------
-read -r MEMBER OWNER FUNCTION BRANCH < <(python3 - "$STORY" <<'EOF'
-import json, re, sys
+INFO=$(python3 -c '
+import json, sys
 data = json.load(open("project_management/user_stories.json"))
 story = [s for s in data["stories"] if s["id"] == sys.argv[1]]
 if not story:
-    sys.exit("No user story called {}".format(sys.argv[1]))
+    sys.exit("No user story called " + sys.argv[1])
 s = story[0]
 function = s["function"].split("::")[-1]
-branch = "{}-{}".format(s["id"], function.replace("_", "-"))
-short = {"mkn12": "Meet", "kdn5": "Kashish", "sk1188": "Shivleela", "sdgc1": "Deekshith-Sai"}
+branch = s["id"] + "-" + function.replace("_", "-")
+short = dict(mkn12="Meet", kdn5="Kashish", sk1188="Shivleela", sdgc1="Deekshith-Sai")
 print(s["member"], short.get(s["member"], s["member"]), function, branch)
-EOF
-)
+' "$STORY") || exit 1
+read -r MEMBER OWNER FUNCTION BRANCH <<< "$INFO"
 PATCH=$(ls "$PATCHES"/"$STORY"-*.patch 2>/dev/null | head -1)
 if [ -z "$PATCH" ]; then
     echo "No patch for $STORY in $PATCHES"
@@ -128,3 +129,5 @@ gh pr create --base main --head "$BRANCH" --title "$STORY: $FUNCTION" --body "$B
 git checkout main
 echo
 echo "Done. Ask a teammate to review and merge the pull request, and move the card on the board."
+}
+main "$@"
