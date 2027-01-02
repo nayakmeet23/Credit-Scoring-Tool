@@ -36,7 +36,13 @@ def iter_tests(suite):
             yield item
 
 
-def main():
+def collect():
+    """Map every test case to its member, function and technique.
+
+    Returns (stories, index, generated, total): index[member][function][(technique,
+    module_file, package)] is a list of (test name, test object); generated counts the
+    Pynguin tests per (member, technique, module_file, package).
+    """
     with open(os.path.join(ROOT, "project_management", "user_stories.json"), encoding="utf-8") as h:
         stories = json.load(h)["stories"]
     function_of = {s["id"]: s["function"].split("::")[-1] for s in stories}
@@ -86,8 +92,14 @@ def main():
                 for function in functions or ["(not linked to one story)"]:
                     index.setdefault(member, OrderedDict()).setdefault(function, OrderedDict()) \
                         .setdefault((technique, module_file, package), []).append(
-                            "{}.{}".format(cls.__name__, name))
+                            ("{}.{}".format(cls.__name__, name), test))
 
+    return stories, index, generated, total
+
+
+def main():
+    stories, index, generated, total = collect()
+    story_of = {s["function"].split("::")[-1]: s["id"] for s in stories}
     lines = ["# Test case index\n",
              "Which test cases test which user story, in the format asked for in Lecture 11: "
              "file path (`user_id.test.white_or_blackbox.technique`) -> test case (class.method). "
@@ -106,7 +118,8 @@ def main():
             for _, technique in TECHNIQUES:
                 for (tech, module_file, package), names in groups.items():
                     if tech == technique:
-                        lines.append("| `{}` (`{}`) | {} |".format(module_file, package, ", ".join(names)))
+                        lines.append("| `{}` (`{}`) | {} |".format(
+                            module_file, package, ", ".join(n for n, _ in names)))
         rows = [(k, v) for k, v in generated.items() if k[0] == member]
         if rows:
             lines.append("\n### Pynguin-generated tests ({}, whole class)\n".format(member))

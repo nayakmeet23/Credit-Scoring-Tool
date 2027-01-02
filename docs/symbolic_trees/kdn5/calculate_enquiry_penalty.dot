@@ -1,0 +1,32 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", labelloc=t, fontsize=16, label="Symbolic execution tree: calculate_enquiry_penalty(h, t)\nh = hard_searches_6m, t = months_since_last_search"];
+  node [fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=10];
+  start [shape=oval, style=filled, fillcolor="#e8eef7", label="calculate_enquiry_penalty\nPC = true"];
+  n0 [shape=diamond, style=filled, fillcolor="#fff6d6", label="h < 0"];
+  start -> n0 [label=""];
+  leaf_P1 [shape=box, style="rounded,filled", fillcolor="#fde2c8", label="P1\nraise ValueError"];
+  n0 -> leaf_P1 [label="T"];
+  n1 [shape=diamond, style=filled, fillcolor="#fff6d6", label="t < 0"];
+  n0 -> n1 [label="F"];
+  leaf_P2 [shape=box, style="rounded,filled", fillcolor="#fde2c8", label="P2\nraise ValueError"];
+  n1 -> leaf_P2 [label="T"];
+  n2 [shape=diamond, style=filled, fillcolor="#fff6d6", label="h == 0"];
+  n1 -> n2 [label="F"];
+  leaf_P3 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P3\nreturn 0"];
+  n2 -> leaf_P3 [label="T"];
+  n3 [shape=diamond, style=filled, fillcolor="#fff6d6", label="h <= 5"];
+  n2 -> n3 [label="F"];
+  n4 [shape=diamond, style=filled, fillcolor="#fff6d6", label="t >= 3"];
+  n3 -> n4 [label="T"];
+  leaf_P4 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P4\nreturn (10h) // 2"];
+  n4 -> leaf_P4 [label="T"];
+  leaf_P5 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P5\nreturn 10h"];
+  n4 -> leaf_P5 [label="F"];
+  n5 [shape=diamond, style=filled, fillcolor="#fff6d6", label="t >= 3"];
+  n3 -> n5 [label="F"];
+  leaf_P6 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P6\nreturn 50 // 2"];
+  n5 -> leaf_P6 [label="T"];
+  leaf_P7 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P7\nreturn 50"];
+  n5 -> leaf_P7 [label="F"];
+}

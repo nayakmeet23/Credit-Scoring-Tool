@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pynguin coverage report</title>
+  <style>
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #586e75; background-color: #073642; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #586e75; background-color: #073642; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #073642 }
+.highlight { background: #002b36; color: #839496 }
+.highlight .c { color: #586E75; font-style: italic } /* Comment */
+.highlight .err { color: #839496; background-color: #DC322F } /* Error */
+.highlight .esc { color: #839496 } /* Escape */
+.highlight .g { color: #839496 } /* Generic */
+.highlight .k { color: #859900 } /* Keyword */
+.highlight .l { color: #839496 } /* Literal */
+.highlight .n { color: #839496 } /* Name */
+.highlight .o { color: #586E75 } /* Operator */
+.highlight .x { color: #839496 } /* Other */
+.highlight .p { color: #839496 } /* Punctuation */
+.highlight .ch { color: #586E75; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #586E75; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #D33682 } /* Comment.Preproc */
+.highlight .cpf { color: #586E75 } /* Comment.PreprocFile */
+.highlight .c1 { color: #586E75; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #586E75; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #DC322F } /* Generic.Deleted */
+.highlight .ge { color: #839496; font-style: italic } /* Generic.Emph */
+.highlight .ges { color: #839496; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #DC322F } /* Generic.Error */
+.highlight .gh { color: #839496; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #859900 } /* Generic.Inserted */
+.highlight .go { color: #839496 } /* Generic.Output */
+.highlight .gp { color: #268BD2; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { color: #839496; font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #839496; text-decoration: underline } /* Generic.Subheading */
+.highlight .gt { color: #268BD2 } /* Generic.Traceback */
+.highlight .kc { color: #2AA198 } /* Keyword.Constant */
+.highlight .kd { color: #2AA198 } /* Keyword.Declaration */
+.highlight .kn { color: #CB4B16 } /* Keyword.Namespace */
+.highlight .kp { color: #859900 } /* Keyword.Pseudo */
+.highlight .kr { color: #859900 } /* Keyword.Reserved */
+.highlight .kt { color: #B58900 } /* Keyword.Type */
+.highlight .ld { color: #839496 } /* Literal.Date */
+.highlight .m { color: #2AA198 } /* Literal.Number */
+.highlight .s { color: #2AA198 } /* Literal.String */
+.highlight .na { color: #839496 } /* Name.Attribute */
+.highlight .nb { color: #268BD2 } /* Name.Builtin */
+.highlight .nc { color: #268BD2 } /* Name.Class */
+.highlight .no { color: #268BD2 } /* Name.Constant */
+.highlight .nd { color: #268BD2 } /* Name.Decorator */
+.highlight .ni { color: #268BD2 } /* Name.Entity */
+.highlight .ne { color: #268BD2 } /* Name.Exception */
+.highlight .nf { color: #268BD2 } /* Name.Function */
+.highlight .nl { color: #268BD2 } /* Name.Label */
+.highlight .nn { color: #268BD2 } /* Name.Namespace */
+.highlight .nx { color: #839496 } /* Name.Other */
+.highlight .py { color: #839496 } /* Name.Property */
+.highlight .nt { color: #268BD2 } /* Name.Tag */
+.highlight .nv { color: #268BD2 } /* Name.Variable */
+.highlight .ow { color: #859900 } /* Operator.Word */
+.highlight .pm { color: #839496 } /* Punctuation.Marker */
+.highlight .w { color: #839496 } /* Text.Whitespace */
+.highlight .mb { color: #2AA198 } /* Literal.Number.Bin */
+.highlight .mf { color: #2AA198 } /* Literal.Number.Float */
+.highlight .mh { color: #2AA198 } /* Literal.Number.Hex */
+.highlight .mi { color: #2AA198 } /* Literal.Number.Integer */
+.highlight .mo { color: #2AA198 } /* Literal.Number.Oct */
+.highlight .sa { color: #2AA198 } /* Literal.String.Affix */
+.highlight .sb { color: #2AA198 } /* Literal.String.Backtick */
+.highlight .sc { color: #2AA198 } /* Literal.String.Char */
+.highlight .dl { color: #2AA198 } /* Literal.String.Delimiter */
+.highlight .sd { color: #586E75 } /* Literal.String.Doc */
+.highlight .s2 { color: #2AA198 } /* Literal.String.Double */
+.highlight .se { color: #2AA198 } /* Literal.String.Escape */
+.highlight .sh { color: #2AA198 } /* Literal.String.Heredoc */
+.highlight .si { color: #2AA198 } /* Literal.String.Interpol */
+.highlight .sx { color: #2AA198 } /* Literal.String.Other */
+.highlight .sr { color: #CB4B16 } /* Literal.String.Regex */
+.highlight .s1 { color: #2AA198 } /* Literal.String.Single */
+.highlight .ss { color: #2AA198 } /* Literal.String.Symbol */
+.highlight .bp { color: #268BD2 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #268BD2 } /* Name.Function.Magic */
+.highlight .vc { color: #268BD2 } /* Name.Variable.Class */
+.highlight .vg { color: #268BD2 } /* Name.Variable.Global */
+.highlight .vi { color: #268BD2 } /* Name.Variable.Instance */
+.highlight .vm { color: #268BD2 } /* Name.Variable.Magic */
+.highlight .il { color: #2AA198 } /* Literal.Number.Integer.Long */
+
+body{
+    color: #c9d1d9;
+    background: #0d1117;
+    font-family: monospace;
+    font-size: 16px;
+}
+
+td.lines span{
+    display: block;
+    padding-right: 8px;
+    line-height: 125%;
+}
+
+.notCovered{
+    border-right: 5px solid darkred;
+}
+.partiallyCovered{
+    border-right: 5px solid orangered;
+}
+.fullyCovered{
+    border-right: 5px solid darkgreen;
+}
+.notRelevant{
+    border-right: 5px solid transparent;
+}
+
+</style>
+</head>
+<body>
+<h1>Pynguin coverage report for module 'credit_scoring.credit_history'</h1>
+<p>Achieved 33.90% branch coverage:
+2/2 branchless code objects covered.
+38/116 branches covered.</p>
+<table>
+    <tbody>
+        <tr>
+            <td style="width: 40px; text-align: right;" class="lines">
+                <span class="fullyCovered" title="1/1 branchless code objects covered">1</span>
+                  <span class="notRelevant">2</span>
+                  <span class="notRelevant">3</span>
+                  <span class="notRelevant">4</span>
+                  <span class="notRelevant">5</span>
+                  <span class="notRelevant">6</span>
+                  <span class="notRelevant">7</span>
+                  <span class="notRelevant">8</span>
+                  <span class="notRelevant">9</span>
+                  <span class="notRelevant">10</span>
+                  <span class="notRelevant">11</span>
+                  <span class="notRelevant">12</span>
+                  <span class="notRelevant">13</span>
+                  <span class="fullyCovered" title="1/1 branchless code objects covered">14</span>
+                  <span class="notRelevant">15</span>
+                  <span class="notRelevant">16</span>
+                  <span class="notRelevant">17</span>
+                  <span class="notRelevant">18</span>
+                  <span class="notRelevant">19</span>
+                  <span class="notRelevant">20</span>
+                  <span class="notRelevant">21</span>
+                  <span class="notRelevant">22</span>
+                  <span class="notRelevant">23</span>
+                  <span class="notRelevant">24</span>
+                  <span class="notRelevant">25</span>
+                  <span class="notRelevant">26</span>
+                  <span class="notRelevant">27</span>
+                  <span class="notRelevant">28</span>
+                  <span class="notRelevant">29</span>
+                  <span class="notRelevant">30</span>
+                  <span class="partiallyCovered" title="1/6 branches covered">31</span>
+                  <span class="notRelevant">32</span>
+                  <span class="notRelevant">33</span>
+                  <span class="notCovered" title="0/2 branches covered">34</span>
+                  <span class="notRelevant">35</span>
+                  <span class="notRelevant">36</span>
+                  <span class="notCovered" title="0/2 branches covered">37</span>
+                  <span class="notRelevant">38</span>
+                  <span class="notRelevant">39</span>
+                  <span class="notRelevant">40</span>
+                  <span class="notRelevant">41</span>
+                  <span class="notRelevant">42</span>
+                  <span class="notRelevant">43</span>
+                  <span class="notRelevant">44</span>
+                  <span class="notRelevant">45</span>
+                  <span class="notRelevant">46</span>
+                  <span class="notRelevant">47</span>
+                  <span class="notRelevant">48</span>
+                  <span class="notRelevant">49</span>
+                  <span class="notRelevant">50</span>
+                  <span class="notRelevant">51</span>
+                  <span class="partiallyCovered" title="2/4 branches covered">52</span>
+                  <span class="notRelevant">53</span>
+                  <span class="notCovered" title="0/2 branches covered">54</span>
+                  <span class="notCovered" title="0/2 branches covered">55</span>
+                  <span class="notRelevant">56</span>
+                  <span class="notRelevant">57</span>
+                  <span class="notRelevant">58</span>
+                  <span class="notRelevant">59</span>
+                  <span class="notRelevant">60</span>
+                  <span class="notRelevant">61</span>
+                  <span class="notRelevant">62</span>
+                  <span class="notRelevant">63</span>
+                  <span class="notRelevant">64</span>
+                  <span class="notRelevant">65</span>
+                  <span class="notRelevant">66</span>
+                  <span class="notRelevant">67</span>
+                  <span class="fullyCovered" title="2/2 branches covered">68</span>
+                  <span class="notRelevant">69</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">70</span>
+                  <span class="notRelevant">71</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">72</span>
+                  <span class="notRelevant">73</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">74</span>
+                  <span class="notRelevant">75</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">76</span>
+                  <span class="notRelevant">77</span>
+                  <span class="fullyCovered" title="2/2 branches covered">78</span>
+                  <span class="notRelevant">79</span>
+                  <span class="notRelevant">80</span>
+                  <span class="notRelevant">81</span>
+                  <span class="notRelevant">82</span>
+                  <span class="notRelevant">83</span>
+                  <span class="notRelevant">84</span>
+                  <span class="notRelevant">85</span>
+                  <span class="notRelevant">86</span>
+                  <span class="notRelevant">87</span>
+                  <span class="notRelevant">88</span>
+                  <span class="notRelevant">89</span>
+                  <span class="notRelevant">90</span>
+                  <span class="notRelevant">91</span>
+                  <span class="notRelevant">92</span>
+                  <span class="partiallyCovered" title="1/4 branches covered">93</span>
+                  <span class="notRelevant">94</span>
+                  <span class="notCovered" title="0/2 branches covered">95</span>
+                  <span class="notRelevant">96</span>
+                  <span class="notCovered" title="0/2 branches covered">97</span>
+                  <span class="notRelevant">98</span>
+                  <span class="notCovered" title="0/2 branches covered">99</span>
+                  <span class="notRelevant">100</span>
+                  <span class="notCovered" title="0/2 branches covered">101</span>
+                  <span class="notRelevant">102</span>
+                  <span class="notCovered" title="0/2 branches covered">103</span>
+                  <span class="notRelevant">104</span>
+                  <span class="notRelevant">105</span>
+                  <span class="notRelevant">106</span>
+                  <span class="notCovered" title="0/2 branches covered">107</span>
+                  <span class="notRelevant">108</span>
+                  <span class="notRelevant">109</span>
+                  <span class="notRelevant">110</span>
+                  <span class="notRelevant">111</span>
+                  <span class="notRelevant">112</span>
+                  <span class="notRelevant">113</span>
+                  <span class="notRelevant">114</span>
+                  <span class="notRelevant">115</span>
+                  <span class="notRelevant">116</span>
+                  <span class="notRelevant">117</span>
+                  <span class="notRelevant">118</span>
+                  <span class="notRelevant">119</span>
+                  <span class="notRelevant">120</span>
+                  <span class="partiallyCovered" title="2/4 branches covered">121</span>
+                  <span class="notRelevant">122</span>
+                  <span class="notCovered" title="0/2 branches covered">123</span>
+                  <span class="notRelevant">124</span>
+                  <span class="notCovered" title="0/2 branches covered">125</span>
+                  <span class="notRelevant">126</span>
+                  <span class="notRelevant">127</span>
+                  <span class="notRelevant">128</span>
+                  <span class="notCovered" title="0/2 branches covered">129</span>
+                  <span class="notRelevant">130</span>
+                  <span class="notRelevant">131</span>
+                  <span class="notRelevant">132</span>
+                  <span class="notRelevant">133</span>
+                  <span class="notRelevant">134</span>
+                  <span class="notRelevant">135</span>
+                  <span class="notRelevant">136</span>
+                  <span class="notRelevant">137</span>
+                  <span class="notRelevant">138</span>
+                  <span class="notRelevant">139</span>
+                  <span class="notRelevant">140</span>
+                  <span class="notRelevant">141</span>
+                  <span class="notRelevant">142</span>
+                  <span class="notRelevant">143</span>
+                  <span class="notRelevant">144</span>
+                  <span class="notRelevant">145</span>
+                  <span class="fullyCovered" title="4/4 branches covered">146</span>
+                  <span class="notRelevant">147</span>
+                  <span class="partiallyCovered" title="1/4 branches covered">148</span>
+                  <span class="notRelevant">149</span>
+                  <span class="partiallyCovered" title="2/4 branches covered">150</span>
+                  <span class="notRelevant">151</span>
+                  <span class="notCovered" title="0/4 branches covered">152</span>
+                  <span class="notRelevant">153</span>
+                  <span class="notRelevant">154</span>
+                  <span class="notRelevant">155</span>
+                  <span class="notRelevant">156</span>
+                  <span class="notRelevant">157</span>
+                  <span class="notRelevant">158</span>
+                  <span class="notRelevant">159</span>
+                  <span class="notRelevant">160</span>
+                  <span class="notRelevant">161</span>
+                  <span class="notRelevant">162</span>
+                  <span class="notRelevant">163</span>
+                  <span class="notRelevant">164</span>
+                  <span class="notRelevant">165</span>
+                  <span class="notRelevant">166</span>
+                  <span class="notRelevant">167</span>
+                  <span class="fullyCovered" title="2/2 branches covered">168</span>
+                  <span class="notRelevant">169</span>
+                  <span class="partiallyCovered" title="3/4 branches covered">170</span>
+                  <span class="notRelevant">171</span>
+                  <span class="fullyCovered" title="2/2 branches covered">172</span>
+                  <span class="notRelevant">173</span>
+                  <span class="fullyCovered" title="2/2 branches covered">174</span>
+                  <span class="notRelevant">175</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">176</span>
+                  <span class="notRelevant">177</span>
+                  <span class="notRelevant">178</span>
+                  <span class="notRelevant">179</span>
+                  <span class="notRelevant">180</span>
+                  <span class="notRelevant">181</span>
+                  <span class="notRelevant">182</span>
+                  <span class="notRelevant">183</span>
+                  <span class="notRelevant">184</span>
+                  <span class="notRelevant">185</span>
+                  <span class="notRelevant">186</span>
+                  <span class="notRelevant">187</span>
+                  <span class="partiallyCovered" title="2/6 branches covered">188</span>
+                  <span class="notRelevant">189</span>
+                  <span class="notRelevant">190</span>
+                  <span class="notCovered" title="0/2 branches covered">191</span>
+                  <span class="notRelevant">192</span>
+                  <span class="notCovered" title="0/2 branches covered">193</span>
+                  <span class="notRelevant">194</span>
+                  <span class="notCovered" title="0/2 branches covered">195</span>
+                  <span class="notRelevant">196</span>
+                  <span class="notRelevant">197</span>
+                  <span class="notRelevant">198</span>
+                  <span class="notRelevant">199</span>
+                  <span class="notRelevant">200</span>
+                  <span class="notRelevant">201</span>
+                  <span class="notRelevant">202</span>
+                  <span class="notRelevant">203</span>
+                  <span class="notRelevant">204</span>
+                  <span class="notRelevant">205</span>
+                  <span class="notRelevant">206</span>
+                  <span class="notRelevant">207</span>
+                  <span class="notRelevant">208</span>
+                  <span class="notRelevant">209</span>
+                  <span class="notRelevant">210</span>
+                  <span class="notRelevant">211</span>
+                  <span class="notRelevant">212</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">213</span>
+                  <span class="fullyCovered" title="4/4 branches covered">214</span>
+                  <span class="notRelevant">215</span>
+                  <span class="notCovered" title="0/2 branches covered">216</span>
+                  <span class="notRelevant">217</span>
+                  <span class="notRelevant">218</span>
+                  <span class="notRelevant">219</span>
+                  <span class="notCovered" title="0/2 branches covered">220</span>
+                  <span class="notCovered" title="0/2 branches covered">221</span>
+                  <span class="notRelevant">222</span>
+                  <span class="notCovered" title="0/2 branches covered">223</span>
+                  <span class="notRelevant">224</span>
+                  <span class="notCovered" title="0/2 branches covered">225</span>
+                  <span class="notRelevant">226</span>
+                  <span class="notCovered" title="0/2 branches covered">227</span>
+                  <span class="notRelevant">228</span>
+                  <span class="notCovered" title="0/2 branches covered">229</span>
+                  <span class="notRelevant">230</span>
+                  <span class="notRelevant">231</span>
+                  </td>
+            <td style="width: 100%;"><div class="highlight"><pre><span></span><span class="sd">"""Credit history factors: payments, utilisation, history length, searches,</span>
+<span class="sd">defaults, bankruptcy and account mix.</span>
+
+<span class="sd">Owner: Kashish Nihlani (kdn5)</span>
+<span class="sd">User stories: US-10 to US-18</span>
+
+<span class="sd">Every factor is turned into points (0-100) or a category, and US-18</span>
+<span class="sd">combines them into a single credit history score.</span>
+<span class="sd">"""</span>
+
+<span class="n">DEFAULT_CATEGORIES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"CLEAN"</span><span class="p">,</span> <span class="s2">"HISTORIC"</span><span class="p">,</span> <span class="s2">"RECENT"</span><span class="p">,</span> <span class="s2">"SEVERE"</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CreditHistoryScorer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Credit history scoring rules (US-10 to US-18, kdn5).</span>
+
+<span class="sd">    Every user story is one static method, so each piece of code has a</span>
+<span class="sd">    "file -&gt; class -&gt; function" path.</span>
+<span class="sd">    """</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_payment_history_score</span><span class="p">(</span><span class="n">on_time_payments</span><span class="p">,</span> <span class="n">late_payments</span><span class="p">,</span> <span class="n">missed_payments</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-10: Score the applicant's repayment record (0-100).</span>
+
+<span class="sd">        The score is the percentage of on-time payments minus 5 points per late</span>
+<span class="sd">        payment and 15 points per missed payment, floored at 0. An applicant</span>
+<span class="sd">        with no payment history gets a neutral 50.</span>
+
+<span class="sd">        Raises ValueError if any count is negative.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">on_time_payments</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">late_payments</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">missed_payments</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Payment counts cannot be negative"</span><span class="p">)</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">on_time_payments</span> <span class="o">+</span> <span class="n">late_payments</span> <span class="o">+</span> <span class="n">missed_payments</span>
+        <span class="k">if</span> <span class="n">total</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">50</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="n">on_time_payments</span> <span class="o">/</span> <span class="n">total</span> <span class="o">-</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">late_payments</span> <span class="o">-</span> <span class="mi">15</span> <span class="o">*</span> <span class="n">missed_payments</span>
+        <span class="k">if</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">score</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_credit_utilisation</span><span class="p">(</span><span class="n">total_balance</span><span class="p">,</span> <span class="n">total_limit</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-11: Return the credit utilisation ratio (balance / limit).</span>
+
+<span class="sd">        With no credit limit and no balance the utilisation is 0.0. A balance on</span>
+<span class="sd">        a zero limit is impossible and is rejected. Ratios above 1.0 (over the</span>
+<span class="sd">        limit) are allowed.</span>
+
+<span class="sd">        Raises ValueError for negative values or a balance with a zero limit.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">total_balance</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">total_limit</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Balance and limit cannot be negative"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">total_limit</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">total_balance</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"A balance cannot exist on a zero credit limit"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="mf">0.0</span>
+        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">total_balance</span> <span class="o">/</span> <span class="n">total_limit</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">score_credit_utilisation</span><span class="p">(</span><span class="n">utilisation</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-12: Convert a utilisation ratio into points (0-100).</span>
+
+<span class="sd">        &lt;=10%: 100, &lt;=30%: 80, &lt;=50%: 60, &lt;=75%: 30, &lt;=100%: 10, over limit: 0.</span>
+<span class="sd">        Raises ValueError for a negative ratio.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">utilisation</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Utilisation cannot be negative"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">utilisation</span> <span class="o">&lt;=</span> <span class="mf">0.10</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">100</span>
+        <span class="k">if</span> <span class="n">utilisation</span> <span class="o">&lt;=</span> <span class="mf">0.30</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">80</span>
+        <span class="k">if</span> <span class="n">utilisation</span> <span class="o">&lt;=</span> <span class="mf">0.50</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">60</span>
+        <span class="k">if</span> <span class="n">utilisation</span> <span class="o">&lt;=</span> <span class="mf">0.75</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">30</span>
+        <span class="k">if</span> <span class="n">utilisation</span> <span class="o">&lt;=</span> <span class="mf">1.00</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">10</span>
+        <span class="k">return</span> <span class="mi">0</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">score_credit_history_length</span><span class="p">(</span><span class="n">oldest_account_months</span><span class="p">,</span> <span class="n">average_account_months</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-13: Score the length of the applicant's credit history (0-100).</span>
+
+<span class="sd">        Under 6 months of history scores 0. Otherwise the oldest account gives</span>
+<span class="sd">        100 (10+ years), 75 (5+ years), 50 (2+ years) or 25, and an average</span>
+<span class="sd">        account age under 12 months removes 15 points.</span>
+
+<span class="sd">        Raises ValueError for negative ages or an average older than the oldest.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">oldest_account_months</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">average_account_months</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Account ages cannot be negative"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">average_account_months</span> <span class="o">&gt;</span> <span class="n">oldest_account_months</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Average account age cannot exceed the oldest account age"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">oldest_account_months</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">oldest_account_months</span> <span class="o">&gt;=</span> <span class="mi">120</span><span class="p">:</span>
+            <span class="n">points</span> <span class="o">=</span> <span class="mi">100</span>
+        <span class="k">elif</span> <span class="n">oldest_account_months</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+            <span class="n">points</span> <span class="o">=</span> <span class="mi">75</span>
+        <span class="k">elif</span> <span class="n">oldest_account_months</span> <span class="o">&gt;=</span> <span class="mi">24</span><span class="p">:</span>
+            <span class="n">points</span> <span class="o">=</span> <span class="mi">50</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">points</span> <span class="o">=</span> <span class="mi">25</span>
+        <span class="k">if</span> <span class="n">average_account_months</span> <span class="o">&lt;</span> <span class="mi">12</span><span class="p">:</span>
+            <span class="n">points</span> <span class="o">-=</span> <span class="mi">15</span>
+        <span class="k">return</span> <span class="n">points</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_enquiry_penalty</span><span class="p">(</span><span class="n">hard_searches_6m</span><span class="p">,</span> <span class="n">months_since_last_search</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-14: Penalty points for recent hard credit searches (0-50).</span>
+
+<span class="sd">        No searches: 0. Up to 5 searches: 10 points each, more than 5: 50.</span>
+<span class="sd">        If the last search was 3 or more months ago the penalty is halved.</span>
+
+<span class="sd">        Raises ValueError for negative inputs.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">hard_searches_6m</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">months_since_last_search</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Search counts and months cannot be negative"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">hard_searches_6m</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">hard_searches_6m</span> <span class="o">&lt;=</span> <span class="mi">5</span><span class="p">:</span>
+            <span class="n">penalty</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">hard_searches_6m</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">penalty</span> <span class="o">=</span> <span class="mi">50</span>
+        <span class="k">if</span> <span class="n">months_since_last_search</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="n">penalty</span> <span class="o">=</span> <span class="n">penalty</span> <span class="o">//</span> <span class="mi">2</span>
+        <span class="k">return</span> <span class="n">penalty</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">assess_default_record</span><span class="p">(</span><span class="n">defaults_count</span><span class="p">,</span> <span class="n">months_since_last_adverse</span><span class="p">,</span> <span class="n">has_ccj</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-15: Classify the applicant's adverse credit record.</span>
+
+<span class="sd">        Returns one of:</span>
+<span class="sd">          "CLEAN"    - no defaults and no County Court Judgment (CCJ)</span>
+<span class="sd">          "SEVERE"   - a CCJ registered in the last 72 months (6 years)</span>
+<span class="sd">          "RECENT"   - 3+ defaults, or the latest adverse event under 12 months ago</span>
+<span class="sd">          "HISTORIC" - older, isolated adverse events</span>
+
+<span class="sd">        Raises ValueError for negative inputs.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">defaults_count</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">months_since_last_adverse</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Defaults and months cannot be negative"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">defaults_count</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">has_ccj</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"CLEAN"</span>
+        <span class="k">if</span> <span class="n">has_ccj</span> <span class="ow">and</span> <span class="n">months_since_last_adverse</span> <span class="o">&lt;</span> <span class="mi">72</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"SEVERE"</span>
+        <span class="k">if</span> <span class="n">defaults_count</span> <span class="o">&gt;=</span> <span class="mi">3</span> <span class="ow">or</span> <span class="n">months_since_last_adverse</span> <span class="o">&lt;</span> <span class="mi">12</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"RECENT"</span>
+        <span class="k">return</span> <span class="s2">"HISTORIC"</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_bankruptcy_status</span><span class="p">(</span><span class="n">is_bankrupt</span><span class="p">,</span> <span class="n">is_discharged</span><span class="p">,</span> <span class="n">years_since_discharge</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-16: Decide how a bankruptcy record affects lending.</span>
+
+<span class="sd">        "BLOCK"     - undischarged bankrupt (cannot lend)</span>
+<span class="sd">        "HIGH_RISK" - discharged less than 6 years ago</span>
+<span class="sd">        "CLEAR"     - never bankrupt, or discharged 6+ years ago (UK records</span>
+<span class="sd">                      drop off the credit file after 6 years)</span>
+
+<span class="sd">        Raises ValueError for negative years or a discharge without a bankruptcy.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">years_since_discharge</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Years since discharge cannot be negative"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">is_discharged</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_bankrupt</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Cannot be discharged without a bankruptcy record"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">is_bankrupt</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"CLEAR"</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">is_discharged</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"BLOCK"</span>
+        <span class="k">if</span> <span class="n">years_since_discharge</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"HIGH_RISK"</span>
+        <span class="k">return</span> <span class="s2">"CLEAR"</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_account_mix_score</span><span class="p">(</span><span class="n">credit_cards</span><span class="p">,</span> <span class="n">loans</span><span class="p">,</span> <span class="n">mortgages</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-17: Score the variety of credit types held (0-100).</span>
+
+<span class="sd">        Holding 0 types scores 0, 1 type 50, 2 types 80 and all 3 types 100.</span>
+<span class="sd">        Raises ValueError for negative counts.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">credit_cards</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">loans</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">mortgages</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Account counts cannot be negative"</span><span class="p">)</span>
+        <span class="n">types_held</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">credit_cards</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">types_held</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">loans</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">types_held</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">mortgages</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">types_held</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">100</span><span class="p">)[</span><span class="n">types_held</span><span class="p">]</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_credit_history_score</span><span class="p">(</span><span class="n">payment_score</span><span class="p">,</span> <span class="n">utilisation_score</span><span class="p">,</span> <span class="n">length_score</span><span class="p">,</span>
+                                       <span class="n">enquiry_penalty</span><span class="p">,</span> <span class="n">default_category</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-18: Combine the credit history factors into one score (0-100).</span>
+
+<span class="sd">        Weighted sum: 45% payment history, 30% utilisation, 25% history length,</span>
+<span class="sd">        minus 20% of the enquiry penalty. Adverse records then adjust it:</span>
+<span class="sd">        SEVERE caps the score at 20, RECENT removes 25 and HISTORIC removes 10.</span>
+<span class="sd">        The result is floored at 0.</span>
+
+<span class="sd">        Raises ValueError for factor scores outside 0-100, a negative penalty or</span>
+<span class="sd">        an unknown default category.</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="n">payment_score</span><span class="p">,</span> <span class="n">utilisation_score</span><span class="p">,</span> <span class="n">length_score</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Factor scores must be between 0 and 100"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">enquiry_penalty</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Enquiry penalty cannot be negative"</span><span class="p">)</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.45</span> <span class="o">*</span> <span class="n">payment_score</span> <span class="o">+</span> <span class="mf">0.30</span> <span class="o">*</span> <span class="n">utilisation_score</span>
+                 <span class="o">+</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">length_score</span> <span class="o">-</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">enquiry_penalty</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">default_category</span> <span class="o">==</span> <span class="s2">"SEVERE"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;</span> <span class="mi">20</span><span class="p">:</span>
+                <span class="n">score</span> <span class="o">=</span> <span class="mi">20</span>
+        <span class="k">elif</span> <span class="n">default_category</span> <span class="o">==</span> <span class="s2">"RECENT"</span><span class="p">:</span>
+            <span class="n">score</span> <span class="o">-=</span> <span class="mi">25</span>
+        <span class="k">elif</span> <span class="n">default_category</span> <span class="o">==</span> <span class="s2">"HISTORIC"</span><span class="p">:</span>
+            <span class="n">score</span> <span class="o">-=</span> <span class="mi">10</span>
+        <span class="k">elif</span> <span class="n">default_category</span> <span class="o">!=</span> <span class="s2">"CLEAN"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unknown default category: "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">default_category</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">score</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">score</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</td>
+        </tr>
+    </tbody>
+</table>
+<footer>
+  <p>Created at 2026-12-24 03:52:30.408758</p>
+</footer>
+</body>
+</html>

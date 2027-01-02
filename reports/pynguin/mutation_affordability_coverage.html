@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pynguin coverage report</title>
+  <style>
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #586e75; background-color: #073642; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #586e75; background-color: #073642; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #073642 }
+.highlight { background: #002b36; color: #839496 }
+.highlight .c { color: #586E75; font-style: italic } /* Comment */
+.highlight .err { color: #839496; background-color: #DC322F } /* Error */
+.highlight .esc { color: #839496 } /* Escape */
+.highlight .g { color: #839496 } /* Generic */
+.highlight .k { color: #859900 } /* Keyword */
+.highlight .l { color: #839496 } /* Literal */
+.highlight .n { color: #839496 } /* Name */
+.highlight .o { color: #586E75 } /* Operator */
+.highlight .x { color: #839496 } /* Other */
+.highlight .p { color: #839496 } /* Punctuation */
+.highlight .ch { color: #586E75; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #586E75; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #D33682 } /* Comment.Preproc */
+.highlight .cpf { color: #586E75 } /* Comment.PreprocFile */
+.highlight .c1 { color: #586E75; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #586E75; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #DC322F } /* Generic.Deleted */
+.highlight .ge { color: #839496; font-style: italic } /* Generic.Emph */
+.highlight .ges { color: #839496; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #DC322F } /* Generic.Error */
+.highlight .gh { color: #839496; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #859900 } /* Generic.Inserted */
+.highlight .go { color: #839496 } /* Generic.Output */
+.highlight .gp { color: #268BD2; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { color: #839496; font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #839496; text-decoration: underline } /* Generic.Subheading */
+.highlight .gt { color: #268BD2 } /* Generic.Traceback */
+.highlight .kc { color: #2AA198 } /* Keyword.Constant */
+.highlight .kd { color: #2AA198 } /* Keyword.Declaration */
+.highlight .kn { color: #CB4B16 } /* Keyword.Namespace */
+.highlight .kp { color: #859900 } /* Keyword.Pseudo */
+.highlight .kr { color: #859900 } /* Keyword.Reserved */
+.highlight .kt { color: #B58900 } /* Keyword.Type */
+.highlight .ld { color: #839496 } /* Literal.Date */
+.highlight .m { color: #2AA198 } /* Literal.Number */
+.highlight .s { color: #2AA198 } /* Literal.String */
+.highlight .na { color: #839496 } /* Name.Attribute */
+.highlight .nb { color: #268BD2 } /* Name.Builtin */
+.highlight .nc { color: #268BD2 } /* Name.Class */
+.highlight .no { color: #268BD2 } /* Name.Constant */
+.highlight .nd { color: #268BD2 } /* Name.Decorator */
+.highlight .ni { color: #268BD2 } /* Name.Entity */
+.highlight .ne { color: #268BD2 } /* Name.Exception */
+.highlight .nf { color: #268BD2 } /* Name.Function */
+.highlight .nl { color: #268BD2 } /* Name.Label */
+.highlight .nn { color: #268BD2 } /* Name.Namespace */
+.highlight .nx { color: #839496 } /* Name.Other */
+.highlight .py { color: #839496 } /* Name.Property */
+.highlight .nt { color: #268BD2 } /* Name.Tag */
+.highlight .nv { color: #268BD2 } /* Name.Variable */
+.highlight .ow { color: #859900 } /* Operator.Word */
+.highlight .pm { color: #839496 } /* Punctuation.Marker */
+.highlight .w { color: #839496 } /* Text.Whitespace */
+.highlight .mb { color: #2AA198 } /* Literal.Number.Bin */
+.highlight .mf { color: #2AA198 } /* Literal.Number.Float */
+.highlight .mh { color: #2AA198 } /* Literal.Number.Hex */
+.highlight .mi { color: #2AA198 } /* Literal.Number.Integer */
+.highlight .mo { color: #2AA198 } /* Literal.Number.Oct */
+.highlight .sa { color: #2AA198 } /* Literal.String.Affix */
+.highlight .sb { color: #2AA198 } /* Literal.String.Backtick */
+.highlight .sc { color: #2AA198 } /* Literal.String.Char */
+.highlight .dl { color: #2AA198 } /* Literal.String.Delimiter */
+.highlight .sd { color: #586E75 } /* Literal.String.Doc */
+.highlight .s2 { color: #2AA198 } /* Literal.String.Double */
+.highlight .se { color: #2AA198 } /* Literal.String.Escape */
+.highlight .sh { color: #2AA198 } /* Literal.String.Heredoc */
+.highlight .si { color: #2AA198 } /* Literal.String.Interpol */
+.highlight .sx { color: #2AA198 } /* Literal.String.Other */
+.highlight .sr { color: #CB4B16 } /* Literal.String.Regex */
+.highlight .s1 { color: #2AA198 } /* Literal.String.Single */
+.highlight .ss { color: #2AA198 } /* Literal.String.Symbol */
+.highlight .bp { color: #268BD2 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #268BD2 } /* Name.Function.Magic */
+.highlight .vc { color: #268BD2 } /* Name.Variable.Class */
+.highlight .vg { color: #268BD2 } /* Name.Variable.Global */
+.highlight .vi { color: #268BD2 } /* Name.Variable.Instance */
+.highlight .vm { color: #268BD2 } /* Name.Variable.Magic */
+.highlight .il { color: #2AA198 } /* Literal.Number.Integer.Long */
+
+body{
+    color: #c9d1d9;
+    background: #0d1117;
+    font-family: monospace;
+    font-size: 16px;
+}
+
+td.lines span{
+    display: block;
+    padding-right: 8px;
+    line-height: 125%;
+}
+
+.notCovered{
+    border-right: 5px solid darkred;
+}
+.partiallyCovered{
+    border-right: 5px solid orangered;
+}
+.fullyCovered{
+    border-right: 5px solid darkgreen;
+}
+.notRelevant{
+    border-right: 5px solid transparent;
+}
+
+</style>
+</head>
+<body>
+<h1>Pynguin coverage report for module 'credit_scoring.affordability'</h1>
+<p>Achieved 41.23% branch coverage:
+2/2 branchless code objects covered.
+45/112 branches covered.</p>
+<table>
+    <tbody>
+        <tr>
+            <td style="width: 40px; text-align: right;" class="lines">
+                <span class="fullyCovered" title="1/1 branchless code objects covered">1</span>
+                  <span class="notRelevant">2</span>
+                  <span class="notRelevant">3</span>
+                  <span class="notRelevant">4</span>
+                  <span class="notRelevant">5</span>
+                  <span class="notRelevant">6</span>
+                  <span class="notRelevant">7</span>
+                  <span class="notRelevant">8</span>
+                  <span class="notRelevant">9</span>
+                  <span class="notRelevant">10</span>
+                  <span class="notRelevant">11</span>
+                  <span class="notRelevant">12</span>
+                  <span class="notRelevant">13</span>
+                  <span class="notRelevant">14</span>
+                  <span class="notRelevant">15</span>
+                  <span class="notRelevant">16</span>
+                  <span class="notRelevant">17</span>
+                  <span class="notRelevant">18</span>
+                  <span class="notRelevant">19</span>
+                  <span class="notRelevant">20</span>
+                  <span class="notRelevant">21</span>
+                  <span class="notRelevant">22</span>
+                  <span class="notRelevant">23</span>
+                  <span class="notRelevant">24</span>
+                  <span class="notRelevant">25</span>
+                  <span class="notRelevant">26</span>
+                  <span class="notRelevant">27</span>
+                  <span class="notRelevant">28</span>
+                  <span class="notRelevant">29</span>
+                  <span class="notRelevant">30</span>
+                  <span class="notRelevant">31</span>
+                  <span class="notRelevant">32</span>
+                  <span class="notRelevant">33</span>
+                  <span class="notRelevant">34</span>
+                  <span class="fullyCovered" title="1/1 branchless code objects covered">35</span>
+                  <span class="notRelevant">36</span>
+                  <span class="notRelevant">37</span>
+                  <span class="notRelevant">38</span>
+                  <span class="notRelevant">39</span>
+                  <span class="notRelevant">40</span>
+                  <span class="notRelevant">41</span>
+                  <span class="notRelevant">42</span>
+                  <span class="notRelevant">43</span>
+                  <span class="notRelevant">44</span>
+                  <span class="notRelevant">45</span>
+                  <span class="notRelevant">46</span>
+                  <span class="notRelevant">47</span>
+                  <span class="notRelevant">48</span>
+                  <span class="notRelevant">49</span>
+                  <span class="notRelevant">50</span>
+                  <span class="notRelevant">51</span>
+                  <span class="notRelevant">52</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">53</span>
+                  <span class="notRelevant">54</span>
+                  <span class="notCovered" title="0/4 branches covered">55</span>
+                  <span class="notRelevant">56</span>
+                  <span class="notCovered" title="0/4 branches covered">57</span>
+                  <span class="notRelevant">58</span>
+                  <span class="notCovered" title="0/4 branches covered">59</span>
+                  <span class="notRelevant">60</span>
+                  <span class="notCovered" title="0/4 branches covered">61</span>
+                  <span class="notRelevant">62</span>
+                  <span class="notRelevant">63</span>
+                  <span class="notRelevant">64</span>
+                  <span class="notRelevant">65</span>
+                  <span class="notRelevant">66</span>
+                  <span class="notRelevant">67</span>
+                  <span class="notRelevant">68</span>
+                  <span class="notRelevant">69</span>
+                  <span class="notRelevant">70</span>
+                  <span class="notRelevant">71</span>
+                  <span class="notRelevant">72</span>
+                  <span class="notRelevant">73</span>
+                  <span class="notRelevant">74</span>
+                  <span class="notRelevant">75</span>
+                  <span class="notRelevant">76</span>
+                  <span class="fullyCovered" title="2/2 branches covered">77</span>
+                  <span class="notRelevant">78</span>
+                  <span class="notRelevant">79</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">80</span>
+                  <span class="notRelevant">81</span>
+                  <span class="notRelevant">82</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">83</span>
+                  <span class="notRelevant">84</span>
+                  <span class="notCovered" title="0/2 branches covered">85</span>
+                  <span class="notRelevant">86</span>
+                  <span class="notRelevant">87</span>
+                  <span class="notRelevant">88</span>
+                  <span class="notRelevant">89</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">90</span>
+                  <span class="notRelevant">91</span>
+                  <span class="notCovered" title="0/2 branches covered">92</span>
+                  <span class="notRelevant">93</span>
+                  <span class="notRelevant">94</span>
+                  <span class="notRelevant">95</span>
+                  <span class="notRelevant">96</span>
+                  <span class="notRelevant">97</span>
+                  <span class="notRelevant">98</span>
+                  <span class="notRelevant">99</span>
+                  <span class="notRelevant">100</span>
+                  <span class="notRelevant">101</span>
+                  <span class="notRelevant">102</span>
+                  <span class="notRelevant">103</span>
+                  <span class="notRelevant">104</span>
+                  <span class="notRelevant">105</span>
+                  <span class="notRelevant">106</span>
+                  <span class="notRelevant">107</span>
+                  <span class="notRelevant">108</span>
+                  <span class="notRelevant">109</span>
+                  <span class="fullyCovered" title="2/2 branches covered">110</span>
+                  <span class="notRelevant">111</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">112</span>
+                  <span class="notRelevant">113</span>
+                  <span class="notRelevant">114</span>
+                  <span class="notCovered" title="0/2 branches covered">115</span>
+                  <span class="notRelevant">116</span>
+                  <span class="notCovered" title="0/2 branches covered">117</span>
+                  <span class="notRelevant">118</span>
+                  <span class="notCovered" title="0/2 branches covered">119</span>
+                  <span class="notRelevant">120</span>
+                  <span class="notCovered" title="0/2 branches covered">121</span>
+                  <span class="notRelevant">122</span>
+                  <span class="notCovered" title="0/4 branches covered">123</span>
+                  <span class="notRelevant">124</span>
+                  <span class="notRelevant">125</span>
+                  <span class="notRelevant">126</span>
+                  <span class="notRelevant">127</span>
+                  <span class="notRelevant">128</span>
+                  <span class="notRelevant">129</span>
+                  <span class="notRelevant">130</span>
+                  <span class="notRelevant">131</span>
+                  <span class="notRelevant">132</span>
+                  <span class="notRelevant">133</span>
+                  <span class="notRelevant">134</span>
+                  <span class="notRelevant">135</span>
+                  <span class="notRelevant">136</span>
+                  <span class="fullyCovered" title="4/4 branches covered">137</span>
+                  <span class="notRelevant">138</span>
+                  <span class="fullyCovered" title="2/2 branches covered">139</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">140</span>
+                  <span class="notRelevant">141</span>
+                  <span class="notRelevant">142</span>
+                  <span class="notRelevant">143</span>
+                  <span class="fullyCovered" title="2/2 branches covered">144</span>
+                  <span class="notRelevant">145</span>
+                  <span class="notRelevant">146</span>
+                  <span class="notRelevant">147</span>
+                  <span class="notRelevant">148</span>
+                  <span class="notRelevant">149</span>
+                  <span class="notRelevant">150</span>
+                  <span class="notRelevant">151</span>
+                  <span class="notRelevant">152</span>
+                  <span class="notRelevant">153</span>
+                  <span class="notRelevant">154</span>
+                  <span class="notRelevant">155</span>
+                  <span class="fullyCovered" title="2/2 branches covered">156</span>
+                  <span class="notRelevant">157</span>
+                  <span class="fullyCovered" title="2/2 branches covered">158</span>
+                  <span class="notRelevant">159</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">160</span>
+                  <span class="notRelevant">161</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">162</span>
+                  <span class="notRelevant">163</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">164</span>
+                  <span class="notRelevant">165</span>
+                  <span class="notRelevant">166</span>
+                  <span class="notRelevant">167</span>
+                  <span class="notRelevant">168</span>
+                  <span class="notRelevant">169</span>
+                  <span class="notRelevant">170</span>
+                  <span class="notRelevant">171</span>
+                  <span class="notRelevant">172</span>
+                  <span class="notRelevant">173</span>
+                  <span class="notRelevant">174</span>
+                  <span class="notRelevant">175</span>
+                  <span class="notRelevant">176</span>
+                  <span class="notRelevant">177</span>
+                  <span class="notRelevant">178</span>
+                  <span class="notRelevant">179</span>
+                  <span class="partiallyCovered" title="4/6 branches covered">180</span>
+                  <span class="notRelevant">181</span>
+                  <span class="notCovered" title="0/4 branches covered">182</span>
+                  <span class="notRelevant">183</span>
+                  <span class="notRelevant">184</span>
+                  <span class="notCovered" title="0/2 branches covered">185</span>
+                  <span class="notCovered" title="0/2 branches covered">186</span>
+                  <span class="notRelevant">187</span>
+                  <span class="notRelevant">188</span>
+                  <span class="notRelevant">189</span>
+                  <span class="notRelevant">190</span>
+                  <span class="notRelevant">191</span>
+                  <span class="notRelevant">192</span>
+                  <span class="notRelevant">193</span>
+                  <span class="notRelevant">194</span>
+                  <span class="notRelevant">195</span>
+                  <span class="notRelevant">196</span>
+                  <span class="notRelevant">197</span>
+                  <span class="notRelevant">198</span>
+                  <span class="notRelevant">199</span>
+                  <span class="notRelevant">200</span>
+                  <span class="notRelevant">201</span>
+                  <span class="fullyCovered" title="4/4 branches covered">202</span>
+                  <span class="notRelevant">203</span>
+                  <span class="fullyCovered" title="2/2 branches covered">204</span>
+                  <span class="notRelevant">205</span>
+                  <span class="notRelevant">206</span>
+                  <span class="fullyCovered" title="2/2 branches covered">207</span>
+                  <span class="notRelevant">208</span>
+                  <span class="notRelevant">209</span>
+                  <span class="notRelevant">210</span>
+                  <span class="notRelevant">211</span>
+                  <span class="notRelevant">212</span>
+                  <span class="notRelevant">213</span>
+                  <span class="notRelevant">214</span>
+                  <span class="notRelevant">215</span>
+                  <span class="notRelevant">216</span>
+                  <span class="notRelevant">217</span>
+                  <span class="notRelevant">218</span>
+                  <span class="notRelevant">219</span>
+                  <span class="notRelevant">220</span>
+                  <span class="notRelevant">221</span>
+                  <span class="partiallyCovered" title="3/4 branches covered">222</span>
+                  <span class="notRelevant">223</span>
+                  <span class="notCovered" title="0/4 branches covered">224</span>
+                  <span class="notRelevant">225</span>
+                  <span class="notCovered" title="0/2 branches covered">226</span>
+                  <span class="notRelevant">227</span>
+                  <span class="notRelevant">228</span>
+                  <span class="notRelevant">229</span>
+                  <span class="notRelevant">230</span>
+                  <span class="notRelevant">231</span>
+                  <span class="notRelevant">232</span>
+                  <span class="notRelevant">233</span>
+                  <span class="notRelevant">234</span>
+                  <span class="notRelevant">235</span>
+                  <span class="notRelevant">236</span>
+                  <span class="notRelevant">237</span>
+                  <span class="notRelevant">238</span>
+                  <span class="notRelevant">239</span>
+                  <span class="notRelevant">240</span>
+                  <span class="notRelevant">241</span>
+                  <span class="notRelevant">242</span>
+                  <span class="partiallyCovered" title="4/6 branches covered">243</span>
+                  <span class="notRelevant">244</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">245</span>
+                  <span class="notRelevant">246</span>
+                  <span class="notCovered" title="0/4 branches covered">247</span>
+                  <span class="notRelevant">248</span>
+                  <span class="notCovered" title="0/2 branches covered">249</span>
+                  <span class="notRelevant">250</span>
+                  <span class="notRelevant">251</span>
+                  </td>
+            <td style="width: 100%;"><div class="highlight"><pre><span></span><span class="sd">"""Income, employment and affordability checks.</span>
+
+<span class="sd">Owner: Shivleela Kadamanchi (sk1188)</span>
+<span class="sd">User stories: US-19 to US-27</span>
+
+<span class="sd">Tax and National Insurance use simplified UK rules (England, 2026/27</span>
+<span class="sd">thresholds) - good enough for a credit decision, not for payroll.</span>
+<span class="sd">"""</span>
+
+<span class="n">EMPLOYMENT_STATUSES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"EMPLOYED"</span><span class="p">,</span> <span class="s2">"SELF_EMPLOYED"</span><span class="p">,</span> <span class="s2">"RETIRED"</span><span class="p">,</span> <span class="s2">"STUDENT"</span><span class="p">,</span> <span class="s2">"UNEMPLOYED"</span><span class="p">)</span>
+<span class="n">MAX_ANNUAL_INCOME</span> <span class="o">=</span> <span class="mi">10000000</span>
+
+<span class="n">PERSONAL_ALLOWANCE</span> <span class="o">=</span> <span class="mi">12570</span>
+<span class="n">TAPER_THRESHOLD</span> <span class="o">=</span> <span class="mi">100000</span>
+<span class="n">BASIC_BAND</span> <span class="o">=</span> <span class="mi">37700</span>                 <span class="c1"># taxable income taxed at 20%</span>
+<span class="n">ADDITIONAL_RATE_THRESHOLD</span> <span class="o">=</span> <span class="mi">125140</span>  <span class="c1"># taxable income above this is taxed at 45%</span>
+<span class="n">NI_LOWER</span> <span class="o">=</span> <span class="mi">12570</span>
+<span class="n">NI_UPPER</span> <span class="o">=</span> <span class="mi">50270</span>
+
+<span class="n">EMPLOYMENT_BASE_POINTS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"PERMANENT"</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span>
+    <span class="s2">"CONTRACT"</span><span class="p">:</span> <span class="mi">40</span><span class="p">,</span>
+    <span class="s2">"SELF_EMPLOYED"</span><span class="p">:</span> <span class="mi">35</span><span class="p">,</span>
+    <span class="s2">"TEMPORARY"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span>
+    <span class="s2">"RETIRED"</span><span class="p">:</span> <span class="mi">70</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">MAX_DTI</span> <span class="o">=</span> <span class="mf">10.0</span>
+<span class="n">LIVING_COST_SINGLE</span> <span class="o">=</span> <span class="mi">750</span>
+<span class="n">LIVING_COST_PER_DEPENDANT</span> <span class="o">=</span> <span class="mi">300</span>
+<span class="n">MAX_DEPENDANTS</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">MIN_LENDABLE_PAYMENT</span> <span class="o">=</span> <span class="mi">25</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">AffordabilityCalculator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Income and affordability calculations (US-19 to US-27, sk1188).</span>
+
+<span class="sd">    Every user story is one static method, so each piece of code has a</span>
+<span class="sd">    "file -&gt; class -&gt; function" path.</span>
+<span class="sd">    """</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate_annual_income</span><span class="p">(</span><span class="n">annual_income</span><span class="p">,</span> <span class="n">employment_status</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-19: Check that a declared income is believable for the job status.</span>
+
+<span class="sd">        Returns "VALID", "VERIFY" (payslips/accounts needed) or "INVALID".</span>
+<span class="sd">        Unemployed applicants declaring over 20,000, employed or self-employed</span>
+<span class="sd">        applicants declaring under 1,000, and self-employed applicants declaring</span>
+<span class="sd">        over 150,000 must be verified.</span>
+
+<span class="sd">        Raises ValueError for an unknown employment status.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">employment_status</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">EMPLOYMENT_STATUSES</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unknown employment status: "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">employment_status</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">annual_income</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">annual_income</span> <span class="o">&gt;</span> <span class="n">MAX_ANNUAL_INCOME</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"INVALID"</span>
+        <span class="k">if</span> <span class="n">employment_status</span> <span class="o">==</span> <span class="s2">"UNEMPLOYED"</span> <span class="ow">and</span> <span class="n">annual_income</span> <span class="o">&gt;</span> <span class="mi">20000</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"VERIFY"</span>
+        <span class="k">if</span> <span class="n">employment_status</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"EMPLOYED"</span><span class="p">,</span> <span class="s2">"SELF_EMPLOYED"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">annual_income</span> <span class="o">&lt;</span> <span class="mi">1000</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"VERIFY"</span>
+        <span class="k">if</span> <span class="n">employment_status</span> <span class="o">==</span> <span class="s2">"SELF_EMPLOYED"</span> <span class="ow">and</span> <span class="n">annual_income</span> <span class="o">&gt;</span> <span class="mi">150000</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"VERIFY"</span>
+        <span class="k">return</span> <span class="s2">"VALID"</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_monthly_net_income</span><span class="p">(</span><span class="n">annual_gross</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-20: Estimate monthly take-home pay from annual gross salary.</span>
+
+<span class="sd">        Income tax: personal allowance 12,570 (reduced by 1 for every 2 earned</span>
+<span class="sd">        over 100,000), 20% on the first 37,700 of taxable income, 40% up to</span>
+<span class="sd">        125,140 and 45% above. National Insurance: 8% between 12,570 and 50,270</span>
+<span class="sd">        and 2% above.</span>
+
+<span class="sd">        Raises ValueError for a negative salary.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">annual_gross</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Salary cannot be negative"</span><span class="p">)</span>
+        <span class="n">allowance</span> <span class="o">=</span> <span class="n">PERSONAL_ALLOWANCE</span>
+        <span class="k">if</span> <span class="n">annual_gross</span> <span class="o">&gt;</span> <span class="n">TAPER_THRESHOLD</span><span class="p">:</span>
+            <span class="n">allowance</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">PERSONAL_ALLOWANCE</span> <span class="o">-</span> <span class="p">(</span><span class="n">annual_gross</span> <span class="o">-</span> <span class="n">TAPER_THRESHOLD</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">taxable</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">annual_gross</span> <span class="o">-</span> <span class="n">allowance</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">taxable</span> <span class="o">&lt;=</span> <span class="n">BASIC_BAND</span><span class="p">:</span>
+            <span class="n">tax</span> <span class="o">=</span> <span class="mf">0.20</span> <span class="o">*</span> <span class="n">taxable</span>
+        <span class="k">elif</span> <span class="n">taxable</span> <span class="o">&lt;=</span> <span class="n">ADDITIONAL_RATE_THRESHOLD</span><span class="p">:</span>
+            <span class="n">tax</span> <span class="o">=</span> <span class="mf">0.20</span> <span class="o">*</span> <span class="n">BASIC_BAND</span> <span class="o">+</span> <span class="mf">0.40</span> <span class="o">*</span> <span class="p">(</span><span class="n">taxable</span> <span class="o">-</span> <span class="n">BASIC_BAND</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">tax</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.20</span> <span class="o">*</span> <span class="n">BASIC_BAND</span> <span class="o">+</span> <span class="mf">0.40</span> <span class="o">*</span> <span class="p">(</span><span class="n">ADDITIONAL_RATE_THRESHOLD</span> <span class="o">-</span> <span class="n">BASIC_BAND</span><span class="p">)</span>
+                   <span class="o">+</span> <span class="mf">0.45</span> <span class="o">*</span> <span class="p">(</span><span class="n">taxable</span> <span class="o">-</span> <span class="n">ADDITIONAL_RATE_THRESHOLD</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">annual_gross</span> <span class="o">&lt;=</span> <span class="n">NI_LOWER</span><span class="p">:</span>
+            <span class="n">national_insurance</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">elif</span> <span class="n">annual_gross</span> <span class="o">&lt;=</span> <span class="n">NI_UPPER</span><span class="p">:</span>
+            <span class="n">national_insurance</span> <span class="o">=</span> <span class="mf">0.08</span> <span class="o">*</span> <span class="p">(</span><span class="n">annual_gross</span> <span class="o">-</span> <span class="n">NI_LOWER</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">national_insurance</span> <span class="o">=</span> <span class="mf">0.08</span> <span class="o">*</span> <span class="p">(</span><span class="n">NI_UPPER</span> <span class="o">-</span> <span class="n">NI_LOWER</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.02</span> <span class="o">*</span> <span class="p">(</span><span class="n">annual_gross</span> <span class="o">-</span> <span class="n">NI_UPPER</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">round</span><span class="p">((</span><span class="n">annual_gross</span> <span class="o">-</span> <span class="n">tax</span> <span class="o">-</span> <span class="n">national_insurance</span><span class="p">)</span> <span class="o">/</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">score_employment_stability</span><span class="p">(</span><span class="n">employment_type</span><span class="p">,</span> <span class="n">months_in_role</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-21: Score job stability (0-100).</span>
+
+<span class="sd">        Base points by contract type; retired applicants keep their base. Others</span>
+<span class="sd">        gain 30 points after 36 months, 15 after 12 months, or lose 15 under 3</span>
+<span class="sd">        months. Self-employed applicants trading under 24 months lose 10 more.</span>
+<span class="sd">        The result is floored at 0.</span>
+
+<span class="sd">        Raises ValueError for negative months or an unknown type.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">months_in_role</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Months in role cannot be negative"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">employment_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">EMPLOYMENT_BASE_POINTS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unknown employment type: "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">employment_type</span><span class="p">))</span>
+        <span class="n">points</span> <span class="o">=</span> <span class="n">EMPLOYMENT_BASE_POINTS</span><span class="p">[</span><span class="n">employment_type</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">employment_type</span> <span class="o">==</span> <span class="s2">"RETIRED"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">points</span>
+        <span class="k">if</span> <span class="n">months_in_role</span> <span class="o">&gt;=</span> <span class="mi">36</span><span class="p">:</span>
+            <span class="n">points</span> <span class="o">+=</span> <span class="mi">30</span>
+        <span class="k">elif</span> <span class="n">months_in_role</span> <span class="o">&gt;=</span> <span class="mi">12</span><span class="p">:</span>
+            <span class="n">points</span> <span class="o">+=</span> <span class="mi">15</span>
+        <span class="k">elif</span> <span class="n">months_in_role</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="n">points</span> <span class="o">-=</span> <span class="mi">15</span>
+        <span class="k">if</span> <span class="n">employment_type</span> <span class="o">==</span> <span class="s2">"SELF_EMPLOYED"</span> <span class="ow">and</span> <span class="n">months_in_role</span> <span class="o">&lt;</span> <span class="mi">24</span><span class="p">:</span>
+            <span class="n">points</span> <span class="o">-=</span> <span class="mi">10</span>
+        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">points</span><span class="p">)</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_debt_to_income_ratio</span><span class="p">(</span><span class="n">monthly_debt_payments</span><span class="p">,</span> <span class="n">gross_monthly_income</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-22: Debt-to-income ratio (monthly debts / gross monthly income).</span>
+
+<span class="sd">        No income and no debt gives 0.0; debt with no income, or any ratio above</span>
+<span class="sd">        10, is capped at 10.0.</span>
+
+<span class="sd">        Raises ValueError for negative amounts.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">monthly_debt_payments</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">gross_monthly_income</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Amounts cannot be negative"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">gross_monthly_income</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">monthly_debt_payments</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">return</span> <span class="mf">0.0</span>
+            <span class="k">return</span> <span class="n">MAX_DTI</span>
+        <span class="n">ratio</span> <span class="o">=</span> <span class="n">monthly_debt_payments</span> <span class="o">/</span> <span class="n">gross_monthly_income</span>
+        <span class="k">if</span> <span class="n">ratio</span> <span class="o">&gt;</span> <span class="n">MAX_DTI</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">MAX_DTI</span>
+        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">score_debt_to_income</span><span class="p">(</span><span class="n">dti</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-23: Convert a debt-to-income ratio into points (0-100).</span>
+
+<span class="sd">        &lt;20%: 100, &lt;35%: 75, &lt;45%: 45, &lt;60%: 20, 60%+: 0.</span>
+<span class="sd">        Raises ValueError for a negative ratio.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">dti</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Debt-to-income ratio cannot be negative"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">dti</span> <span class="o">&lt;</span> <span class="mf">0.20</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">100</span>
+        <span class="k">if</span> <span class="n">dti</span> <span class="o">&lt;</span> <span class="mf">0.35</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">75</span>
+        <span class="k">if</span> <span class="n">dti</span> <span class="o">&lt;</span> <span class="mf">0.45</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">45</span>
+        <span class="k">if</span> <span class="n">dti</span> <span class="o">&lt;</span> <span class="mf">0.60</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">20</span>
+        <span class="k">return</span> <span class="mi">0</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_disposable_income</span><span class="p">(</span><span class="n">net_monthly_income</span><span class="p">,</span> <span class="n">housing_cost</span><span class="p">,</span> <span class="n">monthly_debt_payments</span><span class="p">,</span>
+                                    <span class="n">dependants</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-24: Money left each month after housing, debts and living costs.</span>
+
+<span class="sd">        Living costs start at 750 for the household. The loop adds 300 for each</span>
+<span class="sd">        of the first two dependants and 200 for every dependant after that. The result can be</span>
+<span class="sd">        negative.</span>
+
+<span class="sd">        Raises ValueError for negative amounts or dependants outside 0-10.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">net_monthly_income</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">housing_cost</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">monthly_debt_payments</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Amounts cannot be negative"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">dependants</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">dependants</span> <span class="o">&gt;</span> <span class="n">MAX_DEPENDANTS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Dependants must be between 0 and 10"</span><span class="p">)</span>
+        <span class="n">living_costs</span> <span class="o">=</span> <span class="n">LIVING_COST_SINGLE</span>
+        <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">dependants</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">child</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="n">living_costs</span> <span class="o">+=</span> <span class="n">LIVING_COST_PER_DEPENDANT</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">living_costs</span> <span class="o">+=</span> <span class="n">LIVING_COST_PER_DEPENDANT</span> <span class="o">-</span> <span class="mi">100</span>
+        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">net_monthly_income</span> <span class="o">-</span> <span class="n">housing_cost</span> <span class="o">-</span> <span class="n">monthly_debt_payments</span> <span class="o">-</span> <span class="n">living_costs</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_max_affordable_payment</span><span class="p">(</span><span class="n">disposable_income</span><span class="p">,</span> <span class="n">buffer_percent</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-25: Largest monthly repayment the applicant can afford.</span>
+
+<span class="sd">        A stress buffer (0-50%) of disposable income is kept back. Results under</span>
+<span class="sd">        25 are treated as 0 because the loan would be too small to offer.</span>
+
+<span class="sd">        Raises ValueError for a buffer outside 0-50%.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">buffer_percent</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">buffer_percent</span> <span class="o">&gt;</span> <span class="mi">50</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Buffer must be between 0 and 50 percent"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">disposable_income</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">0.0</span>
+        <span class="n">affordable</span> <span class="o">=</span> <span class="n">disposable_income</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">buffer_percent</span> <span class="o">/</span> <span class="mf">100.0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">affordable</span> <span class="o">&lt;</span> <span class="n">MIN_LENDABLE_PAYMENT</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">0.0</span>
+        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">affordable</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_monthly_repayment</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">annual_rate_percent</span><span class="p">,</span> <span class="n">term_months</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-26: Monthly repayment of an amortising loan.</span>
+
+<span class="sd">        payment = P * r / (1 - (1 + r) ** -n), where r is the monthly rate and n</span>
+<span class="sd">        the number of months. A 0% loan is simply P / n.</span>
+
+<span class="sd">        Raises ValueError for a non-positive principal or term, or a rate outside</span>
+<span class="sd">        0-100%.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">principal</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">term_months</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Principal and term must be positive"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">annual_rate_percent</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">annual_rate_percent</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Rate must be between 0 and 100 percent"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">annual_rate_percent</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">principal</span> <span class="o">/</span> <span class="n">term_months</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">monthly_rate</span> <span class="o">=</span> <span class="n">annual_rate_percent</span> <span class="o">/</span> <span class="mf">100.0</span> <span class="o">/</span> <span class="mi">12</span>
+        <span class="n">payment</span> <span class="o">=</span> <span class="n">principal</span> <span class="o">*</span> <span class="n">monthly_rate</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">monthly_rate</span><span class="p">)</span> <span class="o">**</span> <span class="o">-</span><span class="n">term_months</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">payment</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">assess_affordability</span><span class="p">(</span><span class="n">requested_payment</span><span class="p">,</span> <span class="n">max_affordable_payment</span><span class="p">,</span> <span class="n">dti</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""US-27: Decide whether the requested repayment is affordable.</span>
+
+<span class="sd">        "UNAFFORDABLE" - DTI of 60%+ or the payment exceeds the affordable maximum</span>
+<span class="sd">        "AFFORDABLE"   - payment within 80% of the maximum and DTI under 35%</span>
+<span class="sd">        "STRETCHED"    - affordable, but with little headroom</span>
+
+<span class="sd">        Raises ValueError for a non-positive payment or negative values.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">requested_payment</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">max_affordable_payment</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">dti</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid affordability inputs"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">dti</span> <span class="o">&gt;=</span> <span class="mf">0.60</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"UNAFFORDABLE"</span>
+        <span class="k">if</span> <span class="n">requested_payment</span> <span class="o">&lt;=</span> <span class="n">max_affordable_payment</span> <span class="o">*</span> <span class="mf">0.8</span> <span class="ow">and</span> <span class="n">dti</span> <span class="o">&lt;</span> <span class="mf">0.35</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"AFFORDABLE"</span>
+        <span class="k">if</span> <span class="n">requested_payment</span> <span class="o">&lt;=</span> <span class="n">max_affordable_payment</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"STRETCHED"</span>
+        <span class="k">return</span> <span class="s2">"UNAFFORDABLE"</span>
+</pre></div>
+</td>
+        </tr>
+    </tbody>
+</table>
+<footer>
+  <p>Created at 2026-12-24 03:56:15.522367</p>
+</footer>
+</body>
+</html>

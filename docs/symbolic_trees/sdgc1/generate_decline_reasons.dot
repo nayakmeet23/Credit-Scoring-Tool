@@ -1,0 +1,36 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", labelloc=t, fontsize=16, label="Symbolic execution tree: generate_decline_reasons(x, t, d)\nx = score, t = dti, d = default_category"];
+  node [fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=10];
+  start [shape=oval, style=filled, fillcolor="#e8eef7", label="generate_decline_reasons\nPC = true"];
+  n0 [shape=diamond, style=filled, fillcolor="#fff6d6", label="x < 561"];
+  start -> n0 [label=""];
+  n1 [shape=diamond, style=filled, fillcolor="#fff6d6", label="t >= 0.45"];
+  n0 -> n1 [label="T"];
+  n2 [shape=diamond, style=filled, fillcolor="#fff6d6", label="d in ('RECENT', 'SEVERE')"];
+  n1 -> n2 [label="T"];
+  leaf_P1 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P1\nreturn [LOW, HIGH, ADVERSE]"];
+  n2 -> leaf_P1 [label="T"];
+  leaf_P2 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P2\nreturn [LOW, HIGH]"];
+  n2 -> leaf_P2 [label="F"];
+  n3 [shape=diamond, style=filled, fillcolor="#fff6d6", label="d in ('RECENT', 'SEVERE')"];
+  n1 -> n3 [label="F"];
+  leaf_P3 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P3\nreturn [LOW, ADVERSE]"];
+  n3 -> leaf_P3 [label="T"];
+  leaf_P4 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P4\nreturn [LOW]"];
+  n3 -> leaf_P4 [label="F"];
+  n4 [shape=diamond, style=filled, fillcolor="#fff6d6", label="t >= 0.45"];
+  n0 -> n4 [label="F"];
+  n5 [shape=diamond, style=filled, fillcolor="#fff6d6", label="d in ('RECENT', 'SEVERE')"];
+  n4 -> n5 [label="T"];
+  leaf_P5 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P5\nreturn [HIGH, ADVERSE]"];
+  n5 -> leaf_P5 [label="T"];
+  leaf_P6 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P6\nreturn [HIGH]"];
+  n5 -> leaf_P6 [label="F"];
+  n6 [shape=diamond, style=filled, fillcolor="#fff6d6", label="d in ('RECENT', 'SEVERE')"];
+  n4 -> n6 [label="F"];
+  leaf_P7 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P7\nreturn [ADVERSE]"];
+  n6 -> leaf_P7 [label="T"];
+  leaf_P8 [shape=box, style="rounded,filled", fillcolor="#d7f0d7", label="P8\nreturn ['POLICY_RULES']"];
+  n6 -> leaf_P8 [label="F"];
+}
